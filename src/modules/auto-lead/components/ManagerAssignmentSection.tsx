@@ -93,7 +93,7 @@ export const ManagerAssignmentSection: React.FC<Props> = ({ campaigns }) => {
       )}
 
       <div className="space-y-5">
-        <div className="bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-900 text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-purple-600/50 overflow-hidden relative">
+        <div className="bg-gradient-to-r from-green-700 via-green-800 to-green-900 text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-green-600/50 overflow-hidden relative">
           <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-x-4 translate-y-4">
             <UserCheck className="w-40 h-40 text-white" />
           </div>
@@ -127,11 +127,11 @@ export const ManagerAssignmentSection: React.FC<Props> = ({ campaigns }) => {
                 <div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100/80 border border-purple-200/50 flex items-center justify-center flex-shrink-0 text-purple-700 font-bold text-[17px] shadow-xs">
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-green-50 to-green-100/80 border border-green-200/50 flex items-center justify-center flex-shrink-0 text-green-700 font-bold text-[17px] shadow-xs">
                         {(manager.userName || 'M')[0].toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <Text weight="bold" className="text-gray-800 block truncate group-hover:text-purple-700 transition-colors" style={{ fontSize: '15px' }}>
+                        <Text weight="bold" className="text-gray-800 block truncate group-hover:text-green-700 transition-colors" style={{ fontSize: '15px' }}>
                           {manager.userName || 'Manager'}
                         </Text>
                         <Text className="text-gray-400 block mt-0.5 font-medium truncate" style={{ fontSize: '12px' }}>
@@ -143,7 +143,7 @@ export const ManagerAssignmentSection: React.FC<Props> = ({ campaigns }) => {
                     <div
                       className={`px-2.5 py-1 rounded-lg text-[12px] font-bold tracking-wide shrink-0 self-start sm:self-auto ${
                         assignedCount > 0
-                          ? 'bg-purple-50 text-purple-700 border border-purple-200/60 shadow-xs'
+                          ? 'bg-green-50 text-green-700 border border-green-200/60 shadow-xs'
                           : 'bg-gray-50 text-gray-400 border border-gray-100'
                       }`}
                     >
@@ -156,28 +156,28 @@ export const ManagerAssignmentSection: React.FC<Props> = ({ campaigns }) => {
                       {assignedNames.map(name => (
                         <span
                           key={name}
-                          className="text-[10px] font-bold bg-purple-50/50 text-purple-700 border border-purple-200/50 px-2 py-0.5 rounded-md truncate max-w-[125px] hover:bg-purple-100 transition-colors"
+                          className="text-[10px] font-bold bg-green-50/50 text-green-700 border border-green-200/50 px-2 py-0.5 rounded-md truncate max-w-[125px] hover:bg-green-100 transition-colors"
                           title={name}
                         >
                           {name}
                         </span>
                       ))}
                       {assignedCount > 3 && (
-                        <span className="text-[10px] text-purple-400 font-bold bg-purple-50/30 border border-dashed border-purple-200/50 px-1.5 py-0.5 rounded-md">
+                        <span className="text-[10px] text-green-400 font-bold bg-green-50/30 border border-dashed border-green-200/50 px-1.5 py-0.5 rounded-md">
                           +{assignedCount - 3} more
                         </span>
                       )}
                     </div>
                   )}
 
-                  <div className="mt-4 p-3 rounded-xl border border-purple-100/50 bg-purple-50/20 transition-all duration-300 flex items-center justify-between gap-3">
+                  <div className="mt-4 p-3 rounded-xl border border-green-100/50 bg-green-50/20 transition-all duration-300 flex items-center justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-xs">💼</span>
                         <Text weight="bold" className="text-gray-700 block" style={{ fontSize: '12.5px' }}>
                           Portfolio Status
                         </Text>
-                        <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-full border bg-purple-100/60 text-purple-700 border-purple-200/40">
+                        <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-full border bg-green-100/60 text-green-700 border-green-200/40">
                           Active
                         </span>
                       </div>
@@ -190,7 +190,7 @@ export const ManagerAssignmentSection: React.FC<Props> = ({ campaigns }) => {
 
                 <button
                   onClick={() => setModalManager(manager)}
-                  className="mt-4 w-full py-2.5 bg-white border border-gray-200 text-purple-700 hover:bg-purple-700 hover:text-white text-[12.5px] sm:text-[13px] font-bold rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-purple-700/10 cursor-pointer transform hover:scale-[1.01]"
+                  className="mt-4 w-full py-2.5 bg-white border border-gray-200 text-green-700 hover:bg-green-700 hover:text-white text-[12.5px] sm:text-[13px] font-bold rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-green-700/10 cursor-pointer transform hover:scale-[1.01]"
                 >
                   {assignedCount > 0 ? 'Manage Assigned Ads' : 'Assign Campaigns'}
                 </button>

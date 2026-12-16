@@ -7,11 +7,11 @@ export const AutoLeadHeader: React.FC = () => {
 
   return (
     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 w-full mb-5">
-      <div className="flex bg-[#8FA7CC] rounded-full p-1 w-full max-w-[400px]">
+      <div className="flex bg-[#6EE7B7] rounded-full p-1 w-full max-w-[400px]">
         <button
           onClick={() => setActiveTab('global')}
           className={`flex-1 flex items-center justify-center gap-2 rounded-full py-2.5 text-[14px] sm:text-[15px] font-semibold transition-all ${
-            activeTab === 'global' ? 'bg-[#1C3A76] text-white shadow-md shadow-[#1C3A76]/20' : 'text-white/90 hover:text-white'
+            activeTab === 'global' ? 'bg-[#064E3B] text-white shadow-md shadow-[#064E3B]/20' : 'text-white/90 hover:text-white'
           }`}
         >
           <Globe className="w-4 h-4" /> Global
@@ -19,7 +19,7 @@ export const AutoLeadHeader: React.FC = () => {
         <button
           onClick={() => setActiveTab('team')}
           className={`flex-1 flex items-center justify-center gap-2 rounded-full py-2.5 text-[14px] sm:text-[15px] font-semibold transition-all ${
-            activeTab === 'team' ? 'bg-[#1C3A76] text-white shadow-md shadow-[#1C3A76]/20' : 'text-white/90 hover:text-white'
+            activeTab === 'team' ? 'bg-[#064E3B] text-white shadow-md shadow-[#064E3B]/20' : 'text-white/90 hover:text-white'
           }`}
         >
           <Users className="w-4 h-4" /> Team Based

@@ -25,17 +25,17 @@ export function ReplyQuote({
       className={cn(
         "flex items-start gap-2 border-l-2 px-2.5 py-1.5 transition-all rounded-md",
         isChip
-          ? "bg-[#EEF4FB] border-[#1E56A0] border"
+          ? "bg-[#F3FBF7] border-[#064E3B] border"
           : isOutbound
             ? "mb-1.5 bg-black/25 border-white/90"
-            : "mb-1.5 bg-slate-100/90 border-[#1E56A0]",
+            : "mb-1.5 bg-slate-100/90 border-[#064E3B]",
       )}
     >
       <div className="min-w-0 flex-1 overflow-hidden">
         <div
           className={cn(
             "truncate text-[11px] font-semibold",
-            isChip || !isOutbound ? "text-[#1E56A0]" : "text-white font-bold"
+            isChip || !isOutbound ? "text-[#064E3B]" : "text-white font-bold"
           )}
         >
           {authorLabel}
@@ -43,7 +43,7 @@ export function ReplyQuote({
         <div
           className={cn(
             "whitespace-pre-wrap break-words text-xs",
-            isChip || !isOutbound ? "text-[#5A7190]" : "text-white/90 font-medium"
+            isChip || !isOutbound ? "text-[#3D6B59]" : "text-white/90 font-medium"
           )}
         >
           {preview}
@@ -54,7 +54,7 @@ export function ReplyQuote({
           type="button"
           onClick={onDismiss}
           aria-label="Cancel reply"
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#5A7190] hover:bg-[#D6E4F0] hover:text-[#0D1B3E]"
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#3D6B59] hover:bg-[#D1FAE5] hover:text-[#022C22]"
         >
           <X className="h-3.5 w-3.5" />
         </button>

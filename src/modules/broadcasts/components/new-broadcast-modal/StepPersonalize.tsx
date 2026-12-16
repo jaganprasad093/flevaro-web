@@ -76,8 +76,8 @@ export function StepPersonalize({
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold flex items-center gap-1.5" style={{ color: COLORS.text }}>
-              {headerFormat === "IMAGE" && <Image className="h-4 w-4 text-blue-500" />}
-              {headerFormat === "VIDEO" && <Video className="h-4 w-4 text-purple-500" />}
+              {headerFormat === "IMAGE" && <Image className="h-4 w-4 text-green-500" />}
+              {headerFormat === "VIDEO" && <Video className="h-4 w-4 text-green-500" />}
               {headerFormat === "DOCUMENT" && <FileText className="h-4 w-4 text-amber-500" />}
               Header {headerFormat} Attachment <span style={{ color: "#EF4444" }}>*</span>
             </label>
@@ -85,7 +85,7 @@ export function StepPersonalize({
               <button
                 type="button"
                 onClick={() => onHeaderMediaUrlChange?.(templateExampleHeader)}
-                className="text-[11px] font-semibold text-blue-600 hover:underline"
+                className="text-[11px] font-semibold text-green-600 hover:underline"
               >
                 Use Template Default
               </button>
@@ -96,7 +96,7 @@ export function StepPersonalize({
             placeholder={`Enter public ${headerFormat} URL (e.g. https://example.com/banner.png)`}
             value={headerMediaUrl}
             onChange={(e) => onHeaderMediaUrlChange?.(e.target.value)}
-            className="rounded-xl border px-3.5 py-2.5 text-xs focus:border-blue-500 focus:outline-none"
+            className="rounded-xl border px-3.5 py-2.5 text-xs focus:border-green-500 focus:outline-none"
             style={{ borderColor: "#D1D5DB" }}
           />
           <p className="text-[10px]" style={{ color: COLORS.muted }}>
@@ -127,7 +127,7 @@ export function StepPersonalize({
                     placeholder={`Value for ${ph}…`}
                     value={headerVariables[key] || ""}
                     onChange={(e) => onHeaderVariableChange?.(key, e.target.value)}
-                    className="flex-1 rounded-xl border px-3 py-1.5 text-xs focus:border-blue-500 focus:outline-none bg-white"
+                    className="flex-1 rounded-xl border px-3 py-1.5 text-xs focus:border-green-500 focus:outline-none bg-white"
                     style={{ borderColor: "#D1D5DB" }}
                   />
                 </div>
@@ -159,7 +159,7 @@ export function StepPersonalize({
                     placeholder={`Value for ${ph}…`}
                     value={bodyVariables[key] || ""}
                     onChange={(e) => onVariableChange(key, e.target.value)}
-                    className="flex-1 rounded-xl border px-3 py-1.5 text-xs focus:border-blue-500 focus:outline-none bg-white"
+                    className="flex-1 rounded-xl border px-3 py-1.5 text-xs focus:border-green-500 focus:outline-none bg-white"
                     style={{ borderColor: "#D1D5DB" }}
                   />
                 </div>
@@ -221,7 +221,7 @@ export function StepPersonalize({
                 {buttonsComponent.buttons.map((btn, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border p-1.5 text-center text-xs font-semibold text-blue-600 bg-gray-50"
+                    className="rounded-lg border p-1.5 text-center text-xs font-semibold text-green-600 bg-gray-50"
                   >
                     {btn.text}
                   </div>
@@ -238,7 +238,7 @@ export function StepPersonalize({
           type="checkbox"
           checked={sendImmediately}
           onChange={(e) => onSendImmediatelyChange(e.target.checked)}
-          className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+          className="h-4 w-4 rounded border-gray-300 text-green-600 focus:ring-green-500"
         />
         <div>
           <p className="text-xs font-semibold" style={{ color: COLORS.text }}>

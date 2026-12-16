@@ -149,7 +149,7 @@ export const AutoLeadDashboard: React.FC = () => {
 
       <div className="px-3 sm:px-4 lg:px-6 pt-2 w-full max-w-[1400px] mx-auto space-y-4 sm:space-y-5">
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-4 sm:px-5 py-4 sm:py-5 bg-gradient-to-r from-[#1C3A76] to-[#2B5299]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-4 sm:px-5 py-4 sm:py-5 bg-gradient-to-r from-[#064E3B] to-[#064E3B]">
             <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
               <Bot className="w-5 h-5 text-white" />
             </div>
@@ -188,8 +188,8 @@ export const AutoLeadDashboard: React.FC = () => {
           {autoAssign && (
             <div className="divide-y divide-gray-50">
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-4 sm:px-5 py-4">
-                <div className="w-9 h-9 rounded-xl bg-[#1C3A76]/10 flex items-center justify-center flex-shrink-0">
-                  <CalendarCheck className="w-4 h-4 text-[#1C3A76]" />
+                <div className="w-9 h-9 rounded-xl bg-[#064E3B]/10 flex items-center justify-center flex-shrink-0">
+                  <CalendarCheck className="w-4 h-4 text-[#064E3B]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <Text weight="semibold" className="text-gray-800 block" style={{ fontSize: '14px' }}>
@@ -204,7 +204,7 @@ export const AutoLeadDashboard: React.FC = () => {
                 <button
                   onClick={handleToggleAttendance}
                   className={`relative w-11 h-6 rounded-full transition-all duration-300 flex-shrink-0 ${
-                    attendanceReq ? 'bg-[#1C3A76]' : 'bg-gray-200'
+                    attendanceReq ? 'bg-[#064E3B]' : 'bg-gray-200'
                   }`}
                 >
                   <span
@@ -225,7 +225,7 @@ export const AutoLeadDashboard: React.FC = () => {
         >
           {!autoAssign && (
             <div className="absolute inset-0 bg-gray-50/10 backdrop-blur-[0.5px] rounded-2xl z-10 flex flex-col items-center justify-center p-4">
-              <div className="bg-[#1C3A76] text-white text-[12.5px] font-bold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transform transition-transform hover:scale-105 pointer-events-auto">
+              <div className="bg-[#064E3B] text-white text-[12.5px] font-bold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transform transition-transform hover:scale-105 pointer-events-auto">
                 <Lock className="w-3.5 h-3.5" />
                 <span>Enable &quot;Smart Auto Assign&quot; above to configure campaigns</span>
               </div>
@@ -236,7 +236,7 @@ export const AutoLeadDashboard: React.FC = () => {
             <div className="flex items-start sm:items-center gap-3 min-w-0">
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                  autoAssign ? 'bg-[#1C3A76]/10 text-[#1C3A76]' : 'bg-gray-100 text-gray-400'
+                  autoAssign ? 'bg-[#064E3B]/10 text-[#064E3B]' : 'bg-gray-100 text-gray-400'
                 }`}
               >
                 <Folder className="w-4.5 h-4.5" />
@@ -286,7 +286,7 @@ export const AutoLeadDashboard: React.FC = () => {
                   isApplying
                     ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
                     : hasUnsavedChanges
-                      ? 'bg-[#1C3A76] hover:bg-[#2B5299] text-white shadow-lg shadow-[#1C3A76]/15 hover:shadow-xl hover:shadow-[#1C3A76]/25 cursor-pointer transform active:scale-[0.98]'
+                      ? 'bg-[#064E3B] hover:bg-[#064E3B] text-white shadow-lg shadow-[#064E3B]/15 hover:shadow-xl hover:shadow-[#064E3B]/25 cursor-pointer transform active:scale-[0.98]'
                       : 'bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm shadow-emerald-50/50 hover:bg-emerald-100/60 cursor-pointer'
                 }`}
               >
@@ -315,7 +315,7 @@ export const AutoLeadDashboard: React.FC = () => {
         >
           {!autoAssign && (
             <div className="absolute inset-0 bg-gray-50/10 backdrop-blur-[0.5px] rounded-2xl z-10 flex flex-col items-center justify-center p-4">
-              <div className="bg-purple-900 text-white text-[12.5px] font-bold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transform transition-transform hover:scale-105 pointer-events-auto">
+              <div className="bg-green-900 text-white text-[12.5px] font-bold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transform transition-transform hover:scale-105 pointer-events-auto">
                 <Lock className="w-3.5 h-3.5" />
                 <span>Enable &quot;Smart Auto Assign&quot; above to configure routing strategy</span>
               </div>
@@ -333,10 +333,10 @@ export const AutoLeadDashboard: React.FC = () => {
                 !autoAssign || selectedAdIds.length === 0
                   ? 'bg-gray-100 text-gray-400'
                   : routingStrategy === 'manager'
-                    ? 'bg-purple-100 text-purple-600'
+                    ? 'bg-green-100 text-green-600'
                     : routingStrategy === 'attendance'
-                      ? 'bg-blue-100 text-blue-600'
-                      : 'bg-[#1C3A76]/10 text-[#1C3A76]'
+                      ? 'bg-green-100 text-green-600'
+                      : 'bg-[#064E3B]/10 text-[#064E3B]'
               }`}
             >
               <span className="text-lg">
@@ -352,9 +352,9 @@ export const AutoLeadDashboard: React.FC = () => {
                   <span
                     className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
                       routingStrategy === 'manager'
-                        ? 'bg-purple-50 text-purple-600 border-purple-100'
+                        ? 'bg-green-50 text-green-600 border-green-100'
                         : routingStrategy === 'attendance'
-                          ? 'bg-blue-50 text-blue-600 border-blue-100'
+                          ? 'bg-green-50 text-green-600 border-green-100'
                           : 'bg-green-50 text-green-700 border-green-100'
                     }`}
                   >
@@ -404,7 +404,7 @@ export const AutoLeadDashboard: React.FC = () => {
                     onClick={() => handleSwitchRoutingStrategy('attendance')}
                     className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-[13px] font-bold transition-all duration-200 cursor-pointer active:scale-[0.985] transform ${
                       routingStrategy === 'attendance'
-                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/15'
+                        ? 'bg-green-600 text-white shadow-md shadow-green-600/15'
                         : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100/50'
                     }`}
                   >
@@ -414,7 +414,7 @@ export const AutoLeadDashboard: React.FC = () => {
                     onClick={() => handleSwitchRoutingStrategy('team')}
                     className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-[13px] font-bold transition-all duration-200 cursor-pointer active:scale-[0.985] transform ${
                       routingStrategy === 'team'
-                        ? 'bg-[#1C3A76] text-white shadow-md shadow-[#1C3A76]/15'
+                        ? 'bg-[#064E3B] text-white shadow-md shadow-[#064E3B]/15'
                         : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100/50'
                     }`}
                   >
@@ -424,7 +424,7 @@ export const AutoLeadDashboard: React.FC = () => {
                     onClick={() => handleSwitchRoutingStrategy('manager')}
                     className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-[13px] font-bold transition-all duration-200 cursor-pointer active:scale-[0.985] transform ${
                       routingStrategy === 'manager'
-                        ? 'bg-purple-600 text-white shadow-md shadow-purple-600/15'
+                        ? 'bg-green-600 text-white shadow-md shadow-green-600/15'
                         : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100/50'
                     }`}
                   >

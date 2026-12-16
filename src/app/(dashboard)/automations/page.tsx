@@ -273,8 +273,8 @@ export default function AutomationsPage() {
       ruleType: "keyword",
       channel: "all",
       trigger: "hello, hi, hey, greetings",
-      reply: "Hi there! 👋 Thanks for contacting ANAD. How can we help you today?",
-      icon: <MessageCircle className="h-5 w-5 text-blue-500" />,
+      reply: "Hi there! 👋 Thanks for contacting Flevaro. How can we help you today?",
+      icon: <MessageCircle className="h-5 w-5 text-green-500" />,
     },
     {
       name: "Out of Office",
@@ -291,7 +291,7 @@ export default function AutomationsPage() {
       ruleType: "keyword",
       channel: "all",
       trigger: "price, cost, rates, package",
-      reply: "Thanks for inquiring! 🌟 Here are our standard packages: https://anad.ae/pricing",
+      reply: "Thanks for inquiring! 🌟 Here are our standard packages: https://flevaro.com/pricing",
       icon: <Info className="h-5 w-5 text-emerald-500" />,
     },
   ];
@@ -412,7 +412,7 @@ export default function AutomationsPage() {
                         {/* Rule type badge */}
                         <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${isScheduled
                             ? "bg-pink-100 text-pink-700 border border-pink-200"
-                            : "bg-blue-100 text-blue-700 border border-blue-200"
+                            : "bg-green-100 text-green-700 border border-green-200"
                           }`}>
                           {isScheduled ? `Scheduled (${formatDelay(rule.delayHours, rule.delayMinutes, rule.delaySeconds)} Delay)` : "Keyword Trigger"}
                         </span>
@@ -424,13 +424,13 @@ export default function AutomationsPage() {
                         )}
 
                         {isScheduled && (rule.intervalHours || rule.intervalMinutes || rule.intervalSeconds) ? (
-                          <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                          <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-green-50 text-green-700 border border-green-200">
                             Repeat Every: {formatDelay(rule.intervalHours, rule.intervalMinutes, rule.intervalSeconds)}
                           </span>
                         ) : null}
 
                         {isScheduled && rule.sendAfterAiChat && (
-                          <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1">
+                          <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-green-50 text-green-700 border border-green-200 flex items-center gap-1">
                             🤖 After AI Chat Done
                           </span>
                         )}
@@ -455,13 +455,13 @@ export default function AutomationsPage() {
 
                       {/* Media URL badge if exists */}
                       {rule.mediaUrl && (
-                        <div className="flex items-center gap-1.5 text-xs text-blue-600 font-medium bg-blue-50/70 border border-blue-100 px-2.5 py-1 rounded-lg w-fit">
-                          {rule.mediaType === 'image' && <ImageIcon className="h-3.5 w-3.5 text-blue-600" />}
-                          {rule.mediaType === 'video' && <Video className="h-3.5 w-3.5 text-blue-600" />}
-                          {rule.mediaType === 'audio' && <Music className="h-3.5 w-3.5 text-blue-600" />}
-                          {rule.mediaType === 'document' && <FileText className="h-3.5 w-3.5 text-blue-600" />}
-                          {(!rule.mediaType || rule.mediaType === 'text') && <LinkIcon className="h-3.5 w-3.5 text-blue-600" />}
-                          <span className="capitalize font-bold text-[11px] text-blue-800">{rule.mediaType || 'Link'}:</span>
+                        <div className="flex items-center gap-1.5 text-xs text-green-600 font-medium bg-green-50/70 border border-green-100 px-2.5 py-1 rounded-lg w-fit">
+                          {rule.mediaType === 'image' && <ImageIcon className="h-3.5 w-3.5 text-green-600" />}
+                          {rule.mediaType === 'video' && <Video className="h-3.5 w-3.5 text-green-600" />}
+                          {rule.mediaType === 'audio' && <Music className="h-3.5 w-3.5 text-green-600" />}
+                          {rule.mediaType === 'document' && <FileText className="h-3.5 w-3.5 text-green-600" />}
+                          {(!rule.mediaType || rule.mediaType === 'text') && <LinkIcon className="h-3.5 w-3.5 text-green-600" />}
+                          <span className="capitalize font-bold text-[11px] text-green-800">{rule.mediaType || 'Link'}:</span>
                           <a href={rule.mediaUrl} target="_blank" rel="noreferrer" className="hover:underline truncate max-w-xs">
                             {rule.mediaUrl}
                           </a>
@@ -490,7 +490,7 @@ export default function AutomationsPage() {
                         onChange={(e) => persistToggle(rule, e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                      <div className="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                     </label>
 
                     {/* Edit/Delete actions */}
@@ -556,7 +556,7 @@ export default function AutomationsPage() {
                     type="button"
                     onClick={() => setRuleType('keyword')}
                     className={`flex items-center justify-center gap-2 rounded-xl p-3 border text-xs font-bold transition-all ${ruleType === 'keyword'
-                        ? 'border-blue-500 bg-blue-50/50 text-blue-700 shadow-sm'
+                        ? 'border-green-500 bg-green-50/50 text-green-700 shadow-sm'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                   >
@@ -630,7 +630,7 @@ export default function AutomationsPage() {
                   placeholder={ruleType === 'keyword' ? "e.g. price, package (comma separated)" : "e.g. 22-Hour Reel Promo Follow-up"}
                   value={trigger}
                   onChange={(e) => setTrigger(e.target.value)}
-                  className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm transition-all focus:border-blue-500 focus:outline-none"
+                  className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm transition-all focus:border-green-500 focus:outline-none"
                 />
                 <span className="text-[11px] text-slate-500">
                   {ruleType === 'keyword'
@@ -804,14 +804,14 @@ export default function AutomationsPage() {
                   placeholder="Type your automated response, description or link message..."
                   value={replyMessage}
                   onChange={(e) => setReplyMessage(e.target.value)}
-                  className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm transition-all focus:border-blue-500 focus:outline-none resize-none"
+                  className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm transition-all focus:border-green-500 focus:outline-none resize-none"
                 />
               </div>
 
               {/* Media Type & Payload Attachment */}
-              <div className="flex flex-col gap-2 rounded-2xl bg-blue-50/50 p-3.5 border border-blue-100">
+              <div className="flex flex-col gap-2 rounded-2xl bg-green-50/50 p-3.5 border border-green-100">
                 <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <LinkIcon className="h-3.5 w-3.5 text-blue-600" />
+                  <LinkIcon className="h-3.5 w-3.5 text-green-600" />
                   Media Attachment & Payload (Optional)
                 </label>
 
@@ -821,7 +821,7 @@ export default function AutomationsPage() {
                     type="button"
                     onClick={() => setMediaType('text')}
                     className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-[10px] font-bold transition-all ${mediaType === 'text'
-                        ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+                        ? 'border-green-600 bg-green-600 text-white shadow-sm'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                   >
@@ -833,7 +833,7 @@ export default function AutomationsPage() {
                     type="button"
                     onClick={() => setMediaType('image')}
                     className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-[10px] font-bold transition-all ${mediaType === 'image'
-                        ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+                        ? 'border-green-600 bg-green-600 text-white shadow-sm'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                   >
@@ -845,7 +845,7 @@ export default function AutomationsPage() {
                     type="button"
                     onClick={() => setMediaType('video')}
                     className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-[10px] font-bold transition-all ${mediaType === 'video'
-                        ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+                        ? 'border-green-600 bg-green-600 text-white shadow-sm'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                   >
@@ -857,7 +857,7 @@ export default function AutomationsPage() {
                     type="button"
                     onClick={() => setMediaType('audio')}
                     className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-[10px] font-bold transition-all ${mediaType === 'audio'
-                        ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+                        ? 'border-green-600 bg-green-600 text-white shadow-sm'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                   >
@@ -869,7 +869,7 @@ export default function AutomationsPage() {
                     type="button"
                     onClick={() => setMediaType('document')}
                     className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-[10px] font-bold transition-all ${mediaType === 'document'
-                        ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+                        ? 'border-green-600 bg-green-600 text-white shadow-sm'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                   >
@@ -890,7 +890,7 @@ export default function AutomationsPage() {
                   }
                   value={mediaUrl}
                   onChange={(e) => setMediaUrl(e.target.value)}
-                  className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs bg-white focus:outline-none focus:border-blue-500 shadow-sm"
+                  className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs bg-white focus:outline-none focus:border-green-500 shadow-sm"
                 />
               </div>
 

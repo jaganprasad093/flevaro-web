@@ -75,7 +75,7 @@ export function SubscriptionView() {
               style={{
                 backgroundColor: isSelected ? COLORS.primary : "white",
                 borderColor: isSelected ? COLORS.primary : COLORS.border,
-                boxShadow: isSelected ? "0 4px 20px rgba(30,86,160,0.15)" : "none",
+                boxShadow: isSelected ? "0 4px 20px rgba(6,78,59,0.15)" : "none",
               }}
             >
               {plan.popular && (

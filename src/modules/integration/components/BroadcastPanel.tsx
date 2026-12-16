@@ -26,7 +26,7 @@ const STATUS_FILTER_OPTIONS = [
 
 const STATUS_COLORS: Record<string, string> = {
   draft: 'bg-gray-100 text-gray-600',
-  running: 'bg-blue-100 text-blue-700',
+  running: 'bg-green-100 text-green-700',
   completed: 'bg-green-100 text-green-700',
   failed: 'bg-red-100 text-red-700',
   cancelled: 'bg-orange-100 text-orange-700',
@@ -147,14 +147,14 @@ export const BroadcastPanel: React.FC = () => {
   };
 
   return (
-    <div className="rounded-[24px] bg-white shadow-[0_18px_34px_rgba(35,58,120,0.10)] overflow-hidden">
+    <div className="rounded-[24px] bg-white shadow-[0_18px_34px_rgba(2,44,34,0.10)] overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E]">
           <Megaphone className="h-5 w-5 text-white" />
         </div>
         <div className="flex-1">
-          <Text as="h2" weight="bold" className="text-[#0D1B3E]" style={{ fontSize: '16px' }}>
+          <Text as="h2" weight="bold" className="text-[#022C22]" style={{ fontSize: '16px' }}>
             Broadcast Campaigns
           </Text>
           <Text size="xs" className="text-[#64748B]">
@@ -171,7 +171,7 @@ export const BroadcastPanel: React.FC = () => {
             onClick={() => setTab(t)}
             className={`flex-1 py-3 text-[13px] font-semibold capitalize transition-all border-b-2 ${
               tab === t
-                ? 'border-[#0D1B3E] text-[#0D1B3E]'
+                ? 'border-[#022C22] text-[#022C22]'
                 : 'border-transparent text-[#94A3B8] hover:text-[#64748B]'
             }`}
           >
@@ -195,7 +195,7 @@ export const BroadcastPanel: React.FC = () => {
               value={campaignName}
               onChange={e => setCampaignName(e.target.value)}
               placeholder="e.g. June Promotion"
-              className="w-full rounded-[12px] border border-gray-200 bg-gray-50 px-4 py-2.5 text-[13px] text-[#374151] placeholder:text-[#9CA3AF] focus:border-[#0D1B3E] focus:outline-none transition-colors"
+              className="w-full rounded-[12px] border border-gray-200 bg-gray-50 px-4 py-2.5 text-[13px] text-[#374151] placeholder:text-[#9CA3AF] focus:border-[#022C22] focus:outline-none transition-colors"
             />
           </div>
 
@@ -203,7 +203,7 @@ export const BroadcastPanel: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <Text size="xs" weight="semibold" className="text-[#374151]">Message Template</Text>
-              <button onClick={loadTemplates} className="text-[#64748B] hover:text-[#0D1B3E]">
+              <button onClick={loadTemplates} className="text-[#64748B] hover:text-[#022C22]">
                 <RefreshCw className={`h-3.5 w-3.5 ${loadingTemplates ? 'animate-spin' : ''}`} />
               </button>
             </div>
@@ -218,7 +218,7 @@ export const BroadcastPanel: React.FC = () => {
                 <AlertCircle className="h-5 w-5 text-[#94A3B8] mx-auto mb-1.5" />
                 <Text size="xs" className="text-[#64748B]">
                   No approved templates found. Create and get templates approved in your
-                  <a href="https://business.facebook.com/wa/manage/message-templates" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline ml-1">
+                  <a href="https://business.facebook.com/wa/manage/message-templates" target="_blank" rel="noopener noreferrer" className="text-green-600 underline ml-1">
                     WhatsApp Manager
                   </a>.
                 </Text>
@@ -230,20 +230,20 @@ export const BroadcastPanel: React.FC = () => {
                     key={t.id}
                     className={`flex cursor-pointer gap-3 rounded-[12px] border-2 p-3 transition-all ${
                       selectedTemplate?.id === t.id
-                        ? 'border-[#0D1B3E] bg-blue-50'
+                        ? 'border-[#022C22] bg-green-50'
                         : 'border-gray-200 bg-white hover:border-gray-300'
                     }`}
                   >
                     <input
                       type="radio"
                       name="template"
-                      className="mt-0.5 accent-[#0D1B3E]"
+                      className="mt-0.5 accent-[#022C22]"
                       checked={selectedTemplate?.id === t.id}
                       onChange={() => setSelectedTemplate(t)}
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <Text weight="semibold" size="xs" className="text-[#0D1B3E]">{t.name}</Text>
+                        <Text weight="semibold" size="xs" className="text-[#022C22]">{t.name}</Text>
                         <span className="rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">{t.language}</span>
                         <span className="rounded-full bg-green-100 px-1.5 py-0.5 text-[10px] font-medium text-green-700">{t.category}</span>
                       </div>
@@ -273,7 +273,7 @@ export const BroadcastPanel: React.FC = () => {
               <select
                 value={filterByStatus}
                 onChange={e => setFilterByStatus(e.target.value)}
-                className="w-full appearance-none rounded-[12px] border border-gray-200 bg-gray-50 px-4 py-2.5 text-[13px] text-[#374151] focus:border-[#0D1B3E] focus:outline-none pr-8"
+                className="w-full appearance-none rounded-[12px] border border-gray-200 bg-gray-50 px-4 py-2.5 text-[13px] text-[#374151] focus:border-[#022C22] focus:outline-none pr-8"
               >
                 {STATUS_FILTER_OPTIONS.map(opt => (
                   <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -329,17 +329,17 @@ export const BroadcastPanel: React.FC = () => {
       {tab === 'history' && (
         <div className="p-5">
           <div className="flex items-center justify-between mb-4">
-            <Text weight="semibold" className="text-[#0D1B3E]" style={{ fontSize: '14px' }}>
+            <Text weight="semibold" className="text-[#022C22]" style={{ fontSize: '14px' }}>
               Campaign History
             </Text>
-            <button onClick={() => loadHistory(historyPage)} className="text-[#64748B] hover:text-[#0D1B3E]">
+            <button onClick={() => loadHistory(historyPage)} className="text-[#64748B] hover:text-[#022C22]">
               <RefreshCw className={`h-4 w-4 ${loadingHistory ? 'animate-spin' : ''}`} />
             </button>
           </div>
 
           {loadingHistory ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-5 w-5 animate-spin text-[#0D1B3E]" />
+              <Loader2 className="h-5 w-5 animate-spin text-[#022C22]" />
             </div>
           ) : history.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
@@ -357,7 +357,7 @@ export const BroadcastPanel: React.FC = () => {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <Text weight="semibold" size="sm" className="text-[#0D1B3E] truncate">{campaign.campaignName}</Text>
+                        <Text weight="semibold" size="sm" className="text-[#022C22] truncate">{campaign.campaignName}</Text>
                         <span className={`flex items-center gap-1 flex-shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${STATUS_COLORS[campaign.status] || STATUS_COLORS.draft}`}>
                           {STATUS_ICONS[campaign.status]}
                           {campaign.status}

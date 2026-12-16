@@ -50,16 +50,16 @@ export const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
 
   return (
     <div className="flex flex-col gap-1 w-full" ref={dropdownRef}>
-      {label && <label className="text-[13px] font-semibold text-[#0D1B3E] px-1 block">{label}</label>}
+      {label && <label className="text-[13px] font-semibold text-[#022C22] px-1 block">{label}</label>}
       
       <div className="relative">
         <button
           type="button"
           onClick={() => !disabled && setIsOpen(!isOpen)}
-          className={`w-full h-[48px] flex items-center justify-between bg-white text-[#0D1B3E] rounded-[14px] px-4 text-[15px] text-left transition-all duration-200 ${disabled ? 'opacity-50 cursor-not-allowed' : 'active:scale-[0.99]'}`}
+          className={`w-full h-[48px] flex items-center justify-between bg-white text-[#022C22] rounded-[14px] px-4 text-[15px] text-left transition-all duration-200 ${disabled ? 'opacity-50 cursor-not-allowed' : 'active:scale-[0.99]'}`}
           style={{ boxShadow: error ? '0 0 0 2px #ef4444' : undefined }}
         >
-          <span className={selectedOption ? 'text-[#0D1B3E]' : 'text-gray-400'}>
+          <span className={selectedOption ? 'text-[#022C22]' : 'text-gray-400'}>
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
@@ -90,10 +90,10 @@ export const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
                       setIsOpen(false);
                       setSearchTerm('');
                     }}
-                    className={`w-full flex items-center justify-between px-4 py-2.5 text-[13px] transition-colors hover:bg-gray-50 group border-b border-gray-50 last:border-none my-0.5 ${value === option.id ? 'bg-[#F0F4FF]' : ''}`}
+                    className={`w-full flex items-center justify-between px-4 py-2.5 text-[13px] transition-colors hover:bg-gray-50 group border-b border-gray-50 last:border-none my-0.5 ${value === option.id ? 'bg-[#F3FBF7]' : ''}`}
                   >
                     <div className="flex flex-col items-start gap-0.5">
-                      <span className={`font-medium ${value === option.id ? 'text-[#163172]' : 'text-gray-700'}`}>
+                      <span className={`font-medium ${value === option.id ? 'text-[#022C22]' : 'text-gray-700'}`}>
                         {option.label}
                       </span>
                       {option.subLabel && (
@@ -102,7 +102,7 @@ export const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
                         </span>
                       )}
                     </div>
-                    {value === option.id && <Check className="w-4 h-4 text-[#163172]" />}
+                    {value === option.id && <Check className="w-4 h-4 text-[#022C22]" />}
                   </button>
                 ))
               ) : (

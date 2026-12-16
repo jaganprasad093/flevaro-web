@@ -54,7 +54,7 @@ export default function FollowUpDetailModal({ followUp, onClose }: FollowUpDetai
       case "contacted": return { bg: "bg-yellow-100", text: "text-yellow-700", border: "border-yellow-200" };
       case "not interested": return { bg: "bg-red-100", text: "text-red-700", border: "border-red-200" };
       case "closed": return { bg: "bg-teal-100", text: "text-teal-700", border: "border-teal-200" };
-      case "follow up": return { bg: "bg-blue-100", text: "text-blue-700", border: "border-blue-200" };
+      case "follow up": return { bg: "bg-green-100", text: "text-green-700", border: "border-green-200" };
       default: return { bg: "bg-gray-100", text: "text-gray-600", border: "border-gray-200" };
     }
   };
@@ -64,7 +64,7 @@ export default function FollowUpDetailModal({ followUp, onClose }: FollowUpDetai
       case "PENDING": return { bg: "bg-orange-100", text: "text-orange-700", border: "border-orange-200" };
       case "COMPLETED": return { bg: "bg-green-100", text: "text-green-700", border: "border-green-200" };
       case "MISSED": return { bg: "bg-red-100", text: "text-red-700", border: "border-red-200" };
-      case "RESCHEDULED": return { bg: "bg-purple-100", text: "text-purple-700", border: "border-purple-200" };
+      case "RESCHEDULED": return { bg: "bg-green-100", text: "text-green-700", border: "border-green-200" };
       default: return { bg: "bg-gray-100", text: "text-gray-600", border: "border-gray-200" };
     }
   };

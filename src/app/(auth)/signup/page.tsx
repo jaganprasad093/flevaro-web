@@ -141,7 +141,7 @@ function PhoneField({
           border-radius: 9999px !important;
           font-family: 'Poppins', sans-serif !important;
           font-size: 15px !important;
-          color: #0D1B3E !important;
+          color: #022C22 !important;
           padding-left: 80px !important;
           font-weight: 500 !important;
         }
@@ -163,7 +163,7 @@ function PhoneField({
           margin-top: 8px !important;
           overflow: hidden !important;
           border: 1px solid #eee !important;
-          color: #0D1B3E !important;
+          color: #022C22 !important;
           font-family: 'Poppins', sans-serif !important;
         }
         .phone-dropdown-custom li {
@@ -171,8 +171,8 @@ function PhoneField({
           transition: background 0.2s !important;
         }
         .phone-dropdown-custom li.active, .phone-dropdown-custom li:hover {
-          background: #EEF4FB !important;
-          color: #2D63ED !important;
+          background: #F3FBF7 !important;
+          color: #059669 !important;
         }
         .phone-search-custom {
           width: 100% !important;
@@ -189,12 +189,12 @@ function PhoneField({
           padding: 0 12px !important;
           font-family: 'Poppins', sans-serif !important;
           font-size: 14px !important;
-          color: #0D1B3E !important;
+          color: #022C22 !important;
           outline: none !important;
         }
         .phone-search-custom input:focus {
-          border-color: #2D63ED !important;
-          box-shadow: 0 0 0 2px rgba(45,99,237,0.1) !important;
+          border-color: #059669 !important;
+          box-shadow: 0 0 0 2px rgba(5,150,105, 0.12) !important;
         }
       `}</style>
     </div>
@@ -257,7 +257,7 @@ function TimeField({
           type="time"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full h-[48px] pl-10 pr-4 text-[14px] rounded-full bg-white text-[#0D1B3E] outline-none focus:ring-2 focus:ring-white/20 font-poppins cursor-pointer border-none"
+          className="w-full h-[48px] pl-10 pr-4 text-[14px] rounded-full bg-white text-[#022C22] outline-none focus:ring-2 focus:ring-white/20 font-poppins cursor-pointer border-none"
         />
       </div>
     </div>

@@ -53,16 +53,16 @@ function AttachmentPreview({
   const sizeKb = Math.round(file.size / 1024);
   const Icon = type === "image" ? ImageIcon : type === "audio" ? Music : FileText;
   return (
-    <div className="mb-2 flex items-center gap-2 rounded-lg border border-[#D6E4F0] bg-white px-3 py-2 shadow-sm">
-      <Icon className="h-4 w-4 shrink-0 text-[#1E56A0]" />
+    <div className="mb-2 flex items-center gap-2 rounded-lg border border-[#D1FAE5] bg-white px-3 py-2 shadow-sm">
+      <Icon className="h-4 w-4 shrink-0 text-[#064E3B]" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-medium text-[#0D1B3E]">{file.name}</p>
-        <p className="text-[10px] text-[#5A7190]">{sizeKb} KB</p>
+        <p className="truncate text-xs font-medium text-[#022C22]">{file.name}</p>
+        <p className="text-[10px] text-[#3D6B59]">{sizeKb} KB</p>
       </div>
       <button
         type="button"
         onClick={onRemove}
-        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[#5A7190] hover:bg-[#EEF4FB] hover:text-red-500"
+        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[#3D6B59] hover:bg-[#F3FBF7] hover:text-red-500"
       >
         <X className="h-3.5 w-3.5" />
       </button>
@@ -355,7 +355,7 @@ export function MessageComposer({
               variant="ghost"
               size="sm"
               title="Insert template"
-              className="h-9 w-9 shrink-0 rounded-xl p-0 text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+              className="h-9 w-9 shrink-0 rounded-xl p-0 text-slate-400 hover:text-green-600 hover:bg-green-50 transition-colors"
               onClick={onOpenTemplates}
               disabled={readOnly || isRecording}
             >
@@ -370,7 +370,7 @@ export function MessageComposer({
                 variant="ghost"
                 size="sm"
                 title="Attach file"
-                className="h-9 w-9 shrink-0 rounded-xl p-0 text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                className="h-9 w-9 shrink-0 rounded-xl p-0 text-slate-400 hover:text-green-600 hover:bg-green-50 transition-colors"
                 onClick={handleAttachmentClick}
                 disabled={readOnly || isRecording || sending}
               >
@@ -405,7 +405,7 @@ export function MessageComposer({
             rows={1}
             className={cn(
               "flex-1 resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all",
-              "focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100",
+              "focus:border-green-400 focus:bg-white focus:ring-2 focus:ring-green-100",
               readOnly && "cursor-not-allowed opacity-50"
             )}
           />
@@ -423,7 +423,7 @@ export function MessageComposer({
               "h-9 w-9 shrink-0 rounded-xl p-0 transition-colors pb-0.5",
               isRecording
                 ? "text-red-500 hover:text-red-600 hover:bg-red-50"
-                : "text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                : "text-slate-400 hover:text-green-600 hover:bg-green-50"
             )}
           >
             {isRecording ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -436,7 +436,7 @@ export function MessageComposer({
             size="sm"
             disabled={readOnly || sending}
             onClick={handleSend}
-            className="h-9 w-9 shrink-0 rounded-xl p-0 bg-gradient-to-br from-[#1E56A0] to-[#2563EB] text-white shadow-md hover:shadow-lg hover:from-[#163e78] hover:to-[#1d4ed8] transition-all duration-150 disabled:opacity-50"
+            className="h-9 w-9 shrink-0 rounded-xl p-0 bg-gradient-to-br from-[#064E3B] to-[#059669] text-white shadow-md hover:shadow-lg hover:from-[#022C22] hover:to-[#064E3B] transition-all duration-150 disabled:opacity-50"
           >
             {sending ? (
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

@@ -53,7 +53,7 @@ export default function DetailedFollowUpList({
     switch (status?.toUpperCase()) {
       case "COMPLETED": return "bg-emerald-50 text-emerald-700 border-emerald-200";
       case "MISSED": return "bg-red-50 text-red-600 border-red-200";
-      case "RESCHEDULED": return "bg-purple-50 text-purple-600 border-purple-200";
+      case "RESCHEDULED": return "bg-green-50 text-green-600 border-green-200";
       default: return "bg-amber-50 text-amber-700 border-amber-200";
     }
   };

@@ -158,7 +158,7 @@ export function AddMemberModal({ teamId, onClose, onSuccess }: AddMemberModalPro
                     key={staff.id as string}
                     onClick={() => handleToggleSelect(staff.id as string)}
                     className={`flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${isSelected
-                      ? 'bg-blue-50/50 border-blue-200 shadow-sm'
+                      ? 'bg-green-50/50 border-green-200 shadow-sm'
                       : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
                       }`}
                   >

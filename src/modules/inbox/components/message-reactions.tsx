@@ -70,7 +70,7 @@ export function MessageReactions({
             "hover:scale-110 active:scale-95",
             // Highlight own reaction with blue tint (like WhatsApp)
             g.byCurrentUser
-              ? "border-[#1E56A0]/50 bg-[#DCE8F8] text-[#1E56A0] font-semibold"
+              ? "border-[#064E3B]/50 bg-[#D1FAE5] text-[#064E3B] font-semibold"
               : "border-[#D0D7DE] bg-white/95 text-[#444] font-medium",
           )}
         >
@@ -78,7 +78,7 @@ export function MessageReactions({
           {g.count > 1 && (
             <span className={cn(
               "text-[9px] font-bold leading-none",
-              g.byCurrentUser ? "text-[#1E56A0]" : "text-[#666]",
+              g.byCurrentUser ? "text-[#064E3B]" : "text-[#666]",
             )}>
               {g.count}
             </span>

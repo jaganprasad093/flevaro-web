@@ -311,7 +311,7 @@ export function StepAudience({
                 placeholder="Search leads by name or phone..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-xl border pl-9 pr-3 py-2 text-xs focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border pl-9 pr-3 py-2 text-xs focus:border-green-500 focus:outline-none"
                 style={{ borderColor: "#D1D5DB" }}
               />
             </div>
@@ -338,7 +338,7 @@ export function StepAudience({
                     key={lead.id}
                     type="button"
                     onClick={() => toggleSelectLead(lead.id)}
-                    className="flex items-center justify-between rounded-lg p-2.5 bg-white border text-left transition-colors hover:bg-blue-50/50"
+                    className="flex items-center justify-between rounded-lg p-2.5 bg-white border text-left transition-colors hover:bg-green-50/50"
                     style={{ borderColor: isChecked ? COLORS.primary : "#E5E7EB" }}
                   >
                     <div className="flex items-center gap-3">
@@ -378,14 +378,14 @@ export function StepAudience({
         <div className="flex flex-col gap-3">
           {/* File Upload Dropzone */}
           <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-4 text-center bg-gray-50/60 transition-colors hover:bg-gray-50 border-gray-300">
-            <Upload className="h-6 w-6 text-blue-500 mb-1" />
+            <Upload className="h-6 w-6 text-green-500 mb-1" />
             <p className="text-xs font-semibold" style={{ color: COLORS.text }}>
               Upload CSV or TXT File
             </p>
             <p className="text-[10px] text-gray-400 mb-2">
               File should contain phone numbers (e.g. +1234567890) or comma-separated Name, Phone
             </p>
-            <label className="cursor-pointer rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90">
+            <label className="cursor-pointer rounded-xl bg-green-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90">
               Browse File
               <input type="file" accept=".csv,.txt" onChange={handleFileUpload} className="hidden" />
             </label>
@@ -403,14 +403,14 @@ export function StepAudience({
                 rows={2}
                 value={rawTextInput}
                 onChange={(e) => setRawTextInput(e.target.value)}
-                className="flex-1 rounded-xl border px-3 py-2 text-xs focus:border-blue-500 focus:outline-none resize-none bg-white"
+                className="flex-1 rounded-xl border px-3 py-2 text-xs focus:border-green-500 focus:outline-none resize-none bg-white"
                 style={{ borderColor: "#D1D5DB" }}
               />
               <button
                 type="button"
                 onClick={handleAddRawInput}
                 disabled={!rawTextInput.trim()}
-                className="rounded-xl px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 flex items-center gap-1 self-end"
+                className="rounded-xl px-4 py-2 text-xs font-semibold text-white bg-green-600 hover:bg-green-700 disabled:opacity-50 flex items-center gap-1 self-end"
               >
                 <Plus className="h-4 w-4" /> Add
               </button>
@@ -441,7 +441,7 @@ export function StepAudience({
                     style={{ borderColor: "#E5E7EB" }}
                   >
                     <div className="flex items-center gap-2">
-                      <FileText className="h-3.5 w-3.5 text-blue-500" />
+                      <FileText className="h-3.5 w-3.5 text-green-500" />
                       <span className="font-semibold text-gray-800">{contact.phone}</span>
                       {contact.name && (
                         <span className="text-[10px] text-gray-400">({contact.name})</span>
@@ -463,9 +463,9 @@ export function StepAudience({
       )}
 
       {/* Audience Summary Card */}
-      <div className="flex items-center justify-between rounded-2xl border p-4 bg-blue-50/40" style={{ borderColor: "#BFDBFE" }}>
+      <div className="flex items-center justify-between rounded-2xl border p-4 bg-green-50/40" style={{ borderColor: "#A7F3D0" }}>
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-green-500/10 text-green-600">
             <Users className="h-5 w-5" />
           </div>
           <div>
@@ -485,7 +485,7 @@ export function StepAudience({
         </div>
 
         <div className="text-right">
-          <span className="text-lg font-extrabold text-blue-600">
+          <span className="text-lg font-extrabold text-green-600">
             {loadingLeads && mode !== "csv" ? "..." : recipientCount.toLocaleString()}
           </span>
           <span className="block text-[10px] font-medium text-gray-500">Recipients</span>

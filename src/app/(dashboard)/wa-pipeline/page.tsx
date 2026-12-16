@@ -23,8 +23,8 @@ const COLUMNS: Column[] = [
   {
     id: "new",
     title: "New Leads",
-    color: "#2563EB",
-    bg: "rgba(37,99,235,0.06)",
+    color: "#059669",
+    bg: "rgba(5,150,105,0.06)",
     statuses: ["New Lead"],
     defaultStatus: "New Lead",
   },
@@ -39,8 +39,8 @@ const COLUMNS: Column[] = [
   {
     id: "followup",
     title: "Follow Up",
-    color: "#7C3AED",
-    bg: "rgba(124,58,237,0.06)",
+    color: "#064E3B",
+    bg: "rgba(6,78,59,0.06)",
     statuses: ["Follow Up"],
     defaultStatus: "Follow Up",
   },
@@ -55,8 +55,8 @@ const COLUMNS: Column[] = [
   {
     id: "won",
     title: "Won / Deals",
-    color: "#16A34A",
-    bg: "rgba(22,163,74,0.06)",
+    color: "#059669",
+    bg: "rgba(5,150,105,0.06)",
     statuses: ["Closed", "Customer"],
     defaultStatus: "Closed",
   },
@@ -414,7 +414,7 @@ export default function WaPipelinePage() {
                   <select
                     value={leadStatus}
                     onChange={(e) => setLeadStatus(e.target.value as LeadStatus)}
-                    className="rounded-xl border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                    className="rounded-xl border px-3 py-2 text-sm focus:border-green-500 focus:outline-none"
                     style={{ borderColor: "#D1D5DB", backgroundColor: "white" }}
                   >
                     {COLUMNS.flatMap((c) => c.statuses).map((status) => (
@@ -434,7 +434,7 @@ export default function WaPipelinePage() {
                     placeholder="Add a remark for this lead..."
                     value={leadRemark}
                     onChange={(e) => setLeadRemark(e.target.value)}
-                    className="rounded-xl border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none resize-none"
+                    className="rounded-xl border px-3 py-2 text-sm focus:border-green-500 focus:outline-none resize-none"
                     style={{ borderColor: "#D1D5DB" }}
                   />
                 </div>

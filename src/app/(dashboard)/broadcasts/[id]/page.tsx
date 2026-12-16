@@ -297,7 +297,7 @@ export default function BroadcastDetailPage() {
               placeholder="Search by name or phone..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border pl-9 pr-4 py-2 text-xs focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border pl-9 pr-4 py-2 text-xs focus:border-green-500 focus:outline-none"
               style={{ borderColor: "#D1D5DB" }}
             />
           </div>
@@ -323,7 +323,7 @@ export default function BroadcastDetailPage() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {filteredRecipients.map((rec) => (
-                  <tr key={rec.id} className="hover:bg-blue-50/20 transition-colors">
+                  <tr key={rec.id} className="hover:bg-green-50/20 transition-colors">
                     <td className="px-6 py-4">
                       <p className="font-semibold" style={{ color: COLORS.text }}>
                         {rec.lead?.userName || "Unknown Contact"}

@@ -6,7 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { COLORS } from "@/core/components/theme/colors";
 import { Text } from "@/core/components/ui/Text";
 
-const TERMS_CONTENT = `These Terms and Conditions ("Terms") govern your use of the ANAD CRM platform, including our web application and mobile applications. By accessing or using ANAD CRM, you agree to be bound by these Terms.
+const TERMS_CONTENT = `These Terms and Conditions ("Terms") govern your use of the Flevaro platform, including our web application and mobile applications. By accessing or using Flevaro, you agree to be bound by these Terms.
 
 1. Acceptance of Terms
 By creating an account or using any of our services, you acknowledge that you have read, understood, and agree to these Terms and our Privacy Policy. If you do not agree, please do not use our services.
@@ -21,13 +21,13 @@ You may use our services only as permitted by law and in accordance with these T
 You are responsible for maintaining the confidentiality of your account credentials. Any activity occurring under your account is your responsibility. Notify us immediately of any unauthorized access.
 
 4. Data & Privacy
-Our collection and use of personal information is governed by our Privacy Policy. By using ANAD CRM, you consent to the collection and processing of data as described therein.
+Our collection and use of personal information is governed by our Privacy Policy. By using Flevaro, you consent to the collection and processing of data as described therein.
 
 5. Intellectual Property
-All content, features, and functionality of ANAD CRM — including software, text, graphics, and logos — are owned by ANAD and protected by applicable intellectual property laws.
+All content, features, and functionality of Flevaro — including software, text, graphics, and logos — are owned by Flevaro and protected by applicable intellectual property laws.
 
 6. Limitation of Liability
-ANAD CRM is provided "as is." We make no warranties, expressed or implied, regarding the platform's reliability or fitness for a particular purpose. To the fullest extent permitted by law, ANAD shall not be liable for any indirect, incidental, or consequential damages.
+Flevaro is provided "as is." We make no warranties, expressed or implied, regarding the platform's reliability or fitness for a particular purpose. To the fullest extent permitted by law, Flevaro shall not be liable for any indirect, incidental, or consequential damages.
 
 7. Termination
 We reserve the right to suspend or terminate your access to the platform at our discretion, without notice, for conduct that we determine violates these Terms or is harmful to other users, us, or third parties.
@@ -36,10 +36,10 @@ We reserve the right to suspend or terminate your access to the platform at our 
 We may update these Terms from time to time. Continued use of the platform after changes constitutes acceptance of the updated Terms. We will notify users of significant changes via email or in-app notifications.
 
 9. Governing Law
-These Terms are governed by the applicable laws of the jurisdiction in which ANAD operates. Any disputes shall be resolved in the competent courts of that jurisdiction.
+These Terms are governed by the applicable laws of the jurisdiction in which Flevaro operates. Any disputes shall be resolved in the competent courts of that jurisdiction.
 
 10. Contact
-If you have questions about these Terms, please contact us at anadsupport@gmail.com.`;
+If you have questions about these Terms, please contact us at support@flevaro.com.`;
 
 export function TermsView() {
   const router = useRouter();
@@ -76,8 +76,8 @@ export function TermsView() {
 
         <div className="mt-8 pt-6 border-t flex flex-col gap-1" style={{ borderColor: COLORS.border }}>
           <Text size="custom" className="text-[13px]" style={{ color: COLORS.muted }}>For support, contact us at:</Text>
-          <a href="mailto:anadsupport@gmail.com" className="text-sm font-semibold underline" style={{ color: COLORS.primary }}>
-            anadsupport@gmail.com
+          <a href="mailto:support@flevaro.com" className="text-sm font-semibold underline" style={{ color: COLORS.primary }}>
+            support@flevaro.com
           </a>
         </div>
       </div>

@@ -114,14 +114,14 @@ export default function NotificationList() {
     } else if (t.includes('message') || t.includes('chat')) {
       return {
         path: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
-        color: "text-blue-500",
-        bg: "bg-blue-50"
+        color: "text-green-500",
+        bg: "bg-green-50"
       };
     }
     return {
       path: "M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9",
-      color: "text-[#1E56A0]",
-      bg: "bg-[#1E56A0]/10"
+      color: "text-[#064E3B]",
+      bg: "bg-[#064E3B]/10"
     };
   };
 
@@ -172,7 +172,7 @@ export default function NotificationList() {
         </div>
       ) : notifications.length === 0 ? (
         <div className="bg-white rounded-3xl p-10 sm:p-20 flex flex-col items-center justify-center text-center shadow-sm border border-gray-100">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#F8F9FD] rounded-full flex items-center justify-center mb-6">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#F3FBF7] rounded-full flex items-center justify-center mb-6">
             <svg className="w-10 h-10 sm:w-12 sm:h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>

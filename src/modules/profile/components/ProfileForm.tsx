@@ -185,7 +185,7 @@ export default function ProfileForm() {
       <form onSubmit={handleSubmit} className="space-y-8">
         <div className="flex flex-col items-center mb-8">
           <div className="relative">
-            <div className="relative w-[120px] h-[120px] rounded-full border-4 border-[#1E56A0]/20 overflow-hidden bg-gray-100 flex items-center justify-center">
+            <div className="relative w-[120px] h-[120px] rounded-full border-4 border-[#064E3B]/20 overflow-hidden bg-gray-100 flex items-center justify-center">
               {avatarPreview ? (
                 <Image src={avatarPreview} alt="Profile" fill className="object-cover" unoptimized />
               ) : (user as User)?.avatar ? (
@@ -209,7 +209,7 @@ export default function ProfileForm() {
             <button 
               type="button" 
               onClick={() => fileInputRef.current?.click()}
-              className="absolute bottom-0 right-0 w-10 h-10 bg-[#1E56A0] rounded-full border-4 border-white flex items-center justify-center cursor-pointer hover:bg-[#15427d] transition-colors"
+              className="absolute bottom-0 right-0 w-10 h-10 bg-[#064E3B] rounded-full border-4 border-white flex items-center justify-center cursor-pointer hover:bg-[#022C22] transition-colors"
             >
               <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
@@ -236,8 +236,8 @@ export default function ProfileForm() {
 
         <div>
           <div className="flex items-center gap-2 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-[#1E56A0]/10 flex items-center justify-center">
-              <svg className="w-5 h-5 text-[#1E56A0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 rounded-lg bg-[#064E3B]/10 flex items-center justify-center">
+              <svg className="w-5 h-5 text-[#064E3B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
               </svg>
             </div>
@@ -279,8 +279,8 @@ export default function ProfileForm() {
         {isAdmin && (
           <div className="pt-8 border-t border-gray-100">
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-lg bg-[#1E56A0]/10 flex items-center justify-center">
-                <svg className="w-5 h-5 text-[#1E56A0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-8 h-8 rounded-lg bg-[#064E3B]/10 flex items-center justify-center">
+                <svg className="w-5 h-5 text-[#064E3B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                 </svg>
               </div>
@@ -329,7 +329,7 @@ export default function ProfileForm() {
                   name="businessCategory"
                   value={formData.businessCategory || ""}
                   onChange={handleChange}
-                  className="w-full h-[48px] px-4 rounded-[14px] bg-white text-[15px] text-[#0D1B3E] border border-gray-200 outline-none transition-all duration-200 focus:border-[#1E56A0] focus:ring-1 focus:ring-[#1E56A0]/10 hover:border-gray-300"
+                  className="w-full h-[48px] px-4 rounded-[14px] bg-white text-[15px] text-[#022C22] border border-gray-200 outline-none transition-all duration-200 focus:border-[#064E3B] focus:ring-1 focus:ring-[#064E3B]/10 hover:border-gray-300"
                 >
                   <option value="" disabled>--Select Category--</option>
                   {BUSINESS_CATEGORIES.map(category => (

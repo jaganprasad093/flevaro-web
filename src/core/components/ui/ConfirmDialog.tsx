@@ -41,7 +41,7 @@ export function ConfirmDialog({
           </button>
           <button
             onClick={onConfirm}
-            className="flex-1 py-2.5 rounded-xl transition-all hover:opacity-90 shadow-md shadow-blue-500/20"
+            className="flex-1 py-2.5 rounded-xl transition-all hover:opacity-90 shadow-md shadow-green-500/20"
             style={{ background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryDark})` }}
           >
             <Text weight="bold" className="text-white" style={{ fontSize: '13px' }}>Confirm</Text>

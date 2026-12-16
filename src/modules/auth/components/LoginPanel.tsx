@@ -156,9 +156,9 @@ export default function LoginPanel({ onCreateAccount }: LoginPanelProps) {
                   onClick={() => selectAccount(acc)}
                   className="w-full flex items-center gap-3 px-5 py-3 hover:bg-gray-50 transition-colors text-left border-b border-gray-50 last:border-none"
                 >
-                  <UserCircle size={20} className="text-[#1E56A0] opacity-70" />
+                  <UserCircle size={20} className="text-[#064E3B] opacity-70" />
                   <div className="flex flex-col">
-                    <Text as="span" weight="medium" className="text-[13px] text-[#0D1B3E] truncate max-w-[200px]">
+                    <Text as="span" weight="medium" className="text-[13px] text-[#022C22] truncate max-w-[200px]">
                       {acc.email}
                     </Text>
                     <Text as="span" className="text-[10px] text-gray-400">
@@ -188,7 +188,7 @@ export default function LoginPanel({ onCreateAccount }: LoginPanelProps) {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-6 top-1/2 -translate-y-1/2 text-[#5E5E5E] hover:text-[#1E56A0] transition-colors z-10 bg-transparent border-none"
+            className="absolute right-6 top-1/2 -translate-y-1/2 text-[#5E5E5E] hover:text-[#064E3B] transition-colors z-10 bg-transparent border-none"
           >
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
@@ -200,7 +200,7 @@ export default function LoginPanel({ onCreateAccount }: LoginPanelProps) {
               type="checkbox" 
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="w-3.5 h-3.5 rounded-sm border-white/40 bg-transparent text-[#1E56A0] focus:ring-0 cursor-pointer" 
+              className="w-3.5 h-3.5 rounded-sm border-white/40 bg-transparent text-[#064E3B] focus:ring-0 cursor-pointer" 
             />
             <Text 
               as="span"

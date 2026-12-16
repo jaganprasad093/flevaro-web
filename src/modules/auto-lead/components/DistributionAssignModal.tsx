@@ -93,7 +93,7 @@ export const DistributionAssignModal: React.FC<Props> = ({
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search campaigns..."
-              className="w-full border border-gray-200 rounded-full py-2 pl-9 pr-4 text-[13px] focus:outline-none focus:border-[#1C3A76] text-black"
+              className="w-full border border-gray-200 rounded-full py-2 pl-9 pr-4 text-[13px] focus:outline-none focus:border-[#064E3B] text-black"
             />
             <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
           </div>
@@ -102,14 +102,14 @@ export const DistributionAssignModal: React.FC<Props> = ({
             <button type="button" className="flex items-center gap-2 cursor-pointer text-left" onClick={handleSelectAll}>
               <div
                 className={`w-5 h-5 rounded-[4px] flex items-center justify-center transition-colors ${
-                  allSelected ? 'bg-[#1C3A76]' : 'border-2 border-gray-300'
+                  allSelected ? 'bg-[#064E3B]' : 'border-2 border-gray-300'
                 }`}
               >
                 {allSelected && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
               </div>
               <span className="text-[13px] text-gray-500 font-medium">Select All</span>
             </button>
-            <span className="text-[12px] text-[#1C3A76] font-medium">{selectedIds.length} selected</span>
+            <span className="text-[12px] text-[#064E3B] font-medium">{selectedIds.length} selected</span>
           </div>
         </div>
 
@@ -131,12 +131,12 @@ export const DistributionAssignModal: React.FC<Props> = ({
                   key={camp.id}
                   onClick={() => toggleId(camp.id)}
                   className={`flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl border-[1.5px] cursor-pointer transition-all ${
-                    isSelected ? 'bg-[#EEF3FC] border-[#1C3A76]/40 shadow-sm' : 'bg-white border-gray-100 hover:border-gray-200'
+                    isSelected ? 'bg-[#F3FBF7] border-[#064E3B]/40 shadow-sm' : 'bg-white border-gray-100 hover:border-gray-200'
                   }`}
                 >
                   <div
                     className={`w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center text-[11px] font-bold ${
-                      isSelected ? 'bg-[#1C3A76]/10 text-[#1C3A76]' : 'bg-gray-100 text-gray-500'
+                      isSelected ? 'bg-[#064E3B]/10 text-[#064E3B]' : 'bg-gray-100 text-gray-500'
                     }`}
                   >
                     {camp.platform ? camp.platform.slice(0, 2).toUpperCase() : 'AD'}
@@ -151,7 +151,7 @@ export const DistributionAssignModal: React.FC<Props> = ({
                   </div>
                   <div
                     className={`w-6 h-6 rounded-[5px] flex-shrink-0 flex items-center justify-center transition-colors ${
-                      isSelected ? 'bg-[#1C3A76]' : 'border-2 border-gray-300'
+                      isSelected ? 'bg-[#064E3B]' : 'border-2 border-gray-300'
                     }`}
                   >
                     {isSelected && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
@@ -168,7 +168,7 @@ export const DistributionAssignModal: React.FC<Props> = ({
             disabled={!hasChanges || applying}
             className={`w-full py-3.5 rounded-2xl font-semibold text-[14px] transition-all ${
               hasChanges && !applying
-                ? 'bg-[#1C3A76] text-white shadow-lg shadow-[#1C3A76]/20 hover:shadow-xl'
+                ? 'bg-[#064E3B] text-white shadow-lg shadow-[#064E3B]/20 hover:shadow-xl'
                 : 'bg-gray-100 text-gray-400 cursor-not-allowed'
             }`}
           >

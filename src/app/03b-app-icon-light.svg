@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><g id="App-Icon"><rect x="0" y="0" width="1024" height="1024" rx="230.4" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="6"/><g id="Symbol" transform="translate(174.08 174.08) scale(5.6320)">
+  <g transform="translate(-2.5 2)">
+    <path id="Arm-Mid" d="M34 78 H50 L64 64" fill="none" stroke="#059669" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="Stem-and-Arm-Top" d="M34 104 V40 H62 L88 14" fill="none" stroke="#064E3B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="Node-Top" cx="88" cy="14" r="9" fill="#10B981"/>
+    <circle id="Node-Mid" cx="66" cy="62" r="7" fill="#10B981"/>
+  </g>
+</g></g></svg>

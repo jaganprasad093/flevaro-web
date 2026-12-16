@@ -243,8 +243,8 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
                 key={f}
                 onClick={() => setSelFilter(f)}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold border-[1.5px] transition-all ${active
-                  ? "bg-[#1C3A76] text-white border-[#1C3A76] shadow-md"
-                  : "bg-white text-[#1E293B] border-gray-200 hover:border-[#1C3A76]"
+                  ? "bg-[#064E3B] text-white border-[#064E3B] shadow-md"
+                  : "bg-white text-[#1E293B] border-gray-200 hover:border-[#064E3B]"
                   }`}
               >
                 {active && <Check size={11} strokeWidth={3} />}
@@ -264,7 +264,7 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
                 <label className="text-[11px] font-semibold text-slate-400 mb-1 block">{label}</label>
                 <input
                   type="date"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-[13px] text-[#1E293B] outline-none focus:border-[#1C3A76] transition-colors"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-[13px] text-[#1E293B] outline-none focus:border-[#064E3B] transition-colors"
                   value={value}
                   onChange={(e) => onChange(e.target.value)}
                   {...rest}
@@ -286,8 +286,8 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
                 key={f}
                 onClick={() => setSelCallFilter(active ? "" : f)}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold border-[1.5px] transition-all ${active
-                  ? "bg-[#1C3A76] text-white border-[#1C3A76] shadow-md"
-                  : "bg-white text-[#1E293B] border-gray-200 hover:border-[#1C3A76]"
+                  ? "bg-[#064E3B] text-white border-[#064E3B] shadow-md"
+                  : "bg-white text-[#1E293B] border-gray-200 hover:border-[#064E3B]"
                   }`}
               >
                 {active && <Check size={11} strokeWidth={3} />}
@@ -302,11 +302,11 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
         <div className="mb-6 px-1">
           {/* Time display */}
           <div className="flex justify-between items-center mb-3">
-            <span className="text-[13px] font-bold text-[#1C3A76] bg-[#EEF4FB] border border-[#A5BCD1] rounded-lg px-3 py-1">
+            <span className="text-[13px] font-bold text-[#064E3B] bg-[#F3FBF7] border border-[#A7F3D0] rounded-lg px-3 py-1">
               {formatDuration(durationMin)}
             </span>
             <span className="text-[11px] text-slate-400 font-medium">to</span>
-            <span className="text-[13px] font-bold text-[#1C3A76] bg-[#EEF4FB] border border-[#A5BCD1] rounded-lg px-3 py-1">
+            <span className="text-[13px] font-bold text-[#064E3B] bg-[#F3FBF7] border border-[#A7F3D0] rounded-lg px-3 py-1">
               {formatDuration(durationMax)}
             </span>
           </div>
@@ -320,7 +320,7 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
               style={{
                 left: `${(durationMin / DURATION_MAX_SEC) * 100}%`,
                 width: `${((durationMax - durationMin) / DURATION_MAX_SEC) * 100}%`,
-                background: "linear-gradient(90deg, #1C3A76, #1E56A0)",
+                background: "linear-gradient(90deg, #064E3B, #064E3B)",
               }}
             />
             {/* Min handle */}
@@ -353,12 +353,12 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
             />
             {/* Visual min thumb */}
             <div
-              className="absolute w-5 h-5 rounded-full bg-white border-[3px] border-[#1C3A76] shadow-md z-10 -translate-x-1/2"
+              className="absolute w-5 h-5 rounded-full bg-white border-[3px] border-[#064E3B] shadow-md z-10 -translate-x-1/2"
               style={{ left: `${(durationMin / DURATION_MAX_SEC) * 100}%` }}
             />
             {/* Visual max thumb */}
             <div
-              className="absolute w-5 h-5 rounded-full bg-white border-[3px] border-[#1C3A76] shadow-md z-10 -translate-x-1/2"
+              className="absolute w-5 h-5 rounded-full bg-white border-[3px] border-[#064E3B] shadow-md z-10 -translate-x-1/2"
               style={{ left: `${(durationMax / DURATION_MAX_SEC) * 100}%` }}
             />
           </div>
@@ -382,8 +382,8 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
                 key={label}
                 onClick={() => setSelDateSort(active ? "" : label)}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold border-[1.5px] transition-all ${active
-                  ? "bg-[#1C3A76] text-white border-[#1C3A76] shadow-md"
-                  : "bg-white text-[#1E293B] border-gray-200 hover:border-[#1C3A76]"
+                  ? "bg-[#064E3B] text-white border-[#064E3B] shadow-md"
+                  : "bg-white text-[#1E293B] border-gray-200 hover:border-[#064E3B]"
                   }`}
               >
                 {active && <Check size={11} strokeWidth={3} />}
@@ -401,7 +401,7 @@ function FilterModal({ open, currentFilter, currentStartDate, currentEndDate, cu
           <button
             onClick={handleApply}
             className="flex-2 flex-grow py-3 rounded-2xl text-white font-bold text-[14px] shadow-lg transition-all hover:opacity-90"
-            style={{ background: "linear-gradient(135deg, #1C3A76 0%, #1E56A0 100%)" }}
+            style={{ background: "linear-gradient(135deg, #064E3B 0%, #064E3B 100%)" }}
           >
             Apply Filter
           </button>
@@ -455,8 +455,8 @@ export default function LeadStatsSection({ data, filter, customStartDate, custom
           id="lead-filter-btn"
           onClick={() => setModalOpen(true)}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-semibold border transition-all shadow-sm ${isFiltered
-            ? "bg-[#1C3A76] text-white border-[#1C3A76]"
-            : "bg-white text-[#1C3A76] border-[#E2E8F0] hover:border-[#1C3A76]"
+            ? "bg-[#064E3B] text-white border-[#064E3B]"
+            : "bg-white text-[#064E3B] border-[#E2E8F0] hover:border-[#064E3B]"
             }`}
         >
           <SlidersHorizontal size={14} />
@@ -510,7 +510,7 @@ export default function LeadStatsSection({ data, filter, customStartDate, custom
           <Link
             href={leadsHref(null, filter)}
             className="flex-1 lg:flex-none rounded-2xl p-5 flex flex-col justify-between no-underline hover:opacity-90 transition-opacity shadow-md group"
-            style={{ background: "linear-gradient(135deg, #1C3A76 0%, #1E56A0 100%)" }}
+            style={{ background: "linear-gradient(135deg, #064E3B 0%, #064E3B 100%)" }}
           >
             <span className="text-[11px] font-semibold text-white/70 uppercase tracking-widest">All Leads</span>
             <Text as="span" size="custom" weight="bold" className="text-[42px] font-extrabold text-white leading-none mt-2 group-hover:scale-105 transition-transform inline-block">
@@ -520,10 +520,10 @@ export default function LeadStatsSection({ data, filter, customStartDate, custom
 
           <Link
             href={`/leads_list?unassigned=true${filter && filter !== "Overall" ? `&filter=${filter}` : ""}`}
-            className="flex-1 lg:flex-none bg-[#EEF4FB] border border-[#A5BCD1] rounded-2xl p-5 flex flex-col justify-between no-underline hover:bg-[#ddeaf8] transition-colors shadow-sm group"
+            className="flex-1 lg:flex-none bg-[#F3FBF7] border border-[#A7F3D0] rounded-2xl p-5 flex flex-col justify-between no-underline hover:bg-[#D1FAE5] transition-colors shadow-sm group"
           >
-            <span className="text-[11px] font-semibold text-[#1C3A76]/70 uppercase tracking-widest">Unassigned</span>
-            <Text as="span" size="custom" weight="bold" className="text-[42px] font-extrabold text-[#1C3A76] leading-none mt-2 group-hover:scale-105 transition-transform inline-block">
+            <span className="text-[11px] font-semibold text-[#064E3B]/70 uppercase tracking-widest">Unassigned</span>
+            <Text as="span" size="custom" weight="bold" className="text-[42px] font-extrabold text-[#064E3B] leading-none mt-2 group-hover:scale-105 transition-transform inline-block">
               {unassigned}
             </Text>
           </Link>
@@ -536,7 +536,7 @@ export default function LeadStatsSection({ data, filter, customStartDate, custom
           <Link
             key={card.label}
             href={leadsHref(card.status, filter)}
-            className="bg-white border border-[#E2E8F0] rounded-2xl p-4 flex flex-col items-center justify-center shadow-sm no-underline hover:shadow-md hover:border-[#A5BCD1] transition-all group"
+            className="bg-white border border-[#E2E8F0] rounded-2xl p-4 flex flex-col items-center justify-center shadow-sm no-underline hover:shadow-md hover:border-[#A7F3D0] transition-all group"
           >
             <Text
               as="span"

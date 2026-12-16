@@ -165,8 +165,8 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
 
   if (!contact) {
     return (
-      <div className="flex h-full w-70 items-center justify-center border-l border-[#D6E4F0] bg-[#F6F6F6]">
-        <p className="text-sm text-[#5A7190] font-medium">Select a conversation</p>
+      <div className="flex h-full w-70 items-center justify-center border-l border-[#D1FAE5] bg-[#F6F6F6]">
+        <p className="text-sm text-[#3D6B59] font-medium">Select a conversation</p>
       </div>
     );
   }
@@ -175,12 +175,12 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
   const initials = displayName ? displayName.charAt(0).toUpperCase() : "?";
 
   return (
-    <div className="flex h-full w-70 flex-col border-l border-[#D6E4F0] bg-[#F6F6F6]">
+    <div className="flex h-full w-70 flex-col border-l border-[#D1FAE5] bg-[#F6F6F6]">
       <ScrollArea className="flex-1">
         <div className="p-4">
           {/* Contact Info */}
           <div className="flex flex-col items-center text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#1E56A0] text-lg font-semibold text-white shadow-sm">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#064E3B] text-lg font-semibold text-white shadow-sm">
               {contact.avatar_url ? (
                 <img
                   src={contact.avatar_url}
@@ -191,11 +191,11 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
                 initials
               )}
             </div>
-            <h3 className="mt-3 text-sm font-semibold text-[#0D1B3E]">
+            <h3 className="mt-3 text-sm font-semibold text-[#022C22]">
               {displayName}
             </h3>
             {contact.company && (
-              <p className="text-xs text-[#5A7190]">{contact.company}</p>
+              <p className="text-xs text-[#3D6B59]">{contact.company}</p>
             )}
           </div>
 
@@ -203,42 +203,42 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
           <div className="mt-4 space-y-2">
             <button
               onClick={handleCopyPhone}
-              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#0D1B3E] transition-colors hover:bg-[#EEF4FB]"
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#022C22] transition-colors hover:bg-[#F3FBF7]"
             >
-              <Phone className="h-4 w-4 text-[#5A7190]" />
+              <Phone className="h-4 w-4 text-[#3D6B59]" />
               <span className="flex-1 text-left">{contact.phone || contact.phone_number}</span>
               {copied ? (
-                <Check className="h-3.5 w-3.5 text-[#1E56A0]" />
+                <Check className="h-3.5 w-3.5 text-[#064E3B]" />
               ) : (
-                <Copy className="h-3 w-3 text-[#8BA5C0]" />
+                <Copy className="h-3 w-3 text-[#6B9484]" />
               )}
             </button>
 
             {contact.email && (
-              <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#0D1B3E]">
-                <Mail className="h-4 w-4 text-[#5A7190]" />
+              <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#022C22]">
+                <Mail className="h-4 w-4 text-[#3D6B59]" />
                 <span className="truncate">{contact.email}</span>
               </div>
             )}
           </div>
 
           {/* Divider */}
-          <div className="my-4 border-t border-[#D6E4F0]" />
+          <div className="my-4 border-t border-[#D1FAE5]" />
 
           {/* Tags */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#5A7190]">
+            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#3D6B59]">
               <TagIcon className="h-3 w-3" />
               Tags
             </div>
             <div className="mt-2 flex flex-wrap gap-1">
               {tags.length === 0 ? (
-                <p className="px-1 text-xs text-[#8BA5C0]">No tags</p>
+                <p className="px-1 text-xs text-[#6B9484]">No tags</p>
               ) : (
                 tags.map((tag) => (
                   <span
                     key={tag.contact_tag_id}
-                    className="rounded-full px-2 py-0.5 text-[10px] font-medium shadow-sm border border-[#D6E4F0]"
+                    className="rounded-full px-2 py-0.5 text-[10px] font-medium shadow-sm border border-[#D1FAE5]"
                     style={{
                       backgroundColor: `${tag.color}15`,
                       color: tag.color,
@@ -253,34 +253,34 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
           </div>
 
           {/* Divider */}
-          <div className="my-4 border-t border-[#D6E4F0]" />
+          <div className="my-4 border-t border-[#D1FAE5]" />
 
           {/* Active Deals */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#5A7190]">
+            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#3D6B59]">
               <DollarSign className="h-3 w-3" />
               Active Deals
             </div>
             <div className="mt-2 space-y-2">
               {deals.length === 0 ? (
-                <p className="px-1 text-xs text-[#8BA5C0]">No deals</p>
+                <p className="px-1 text-xs text-[#6B9484]">No deals</p>
               ) : (
                 deals.map((deal) => (
                   <div
                     key={deal.id}
-                    className="rounded-lg bg-white border border-[#D6E4F0] px-3 py-2 shadow-sm"
+                    className="rounded-lg bg-white border border-[#D1FAE5] px-3 py-2 shadow-sm"
                   >
-                    <p className="text-sm font-semibold text-[#0D1B3E]">
+                    <p className="text-sm font-semibold text-[#022C22]">
                       {deal.title}
                     </p>
-                    <div className="mt-1 flex items-center justify-between text-xs text-[#5A7190]">
+                    <div className="mt-1 flex items-center justify-between text-xs text-[#3D6B59]">
                       <span className="font-medium">
                         {deal.currency ?? "$"}
                         {deal.value.toLocaleString()}
                       </span>
                       {deal.stage && (
                         <span
-                          className="rounded-full px-1.5 py-0.5 text-[10px] border border-[#D6E4F0]"
+                          className="rounded-full px-1.5 py-0.5 text-[10px] border border-[#D1FAE5]"
                           style={{
                             backgroundColor: `${deal.stage.color}15`,
                             color: deal.stage.color,
@@ -298,11 +298,11 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
           </div>
 
           {/* Divider */}
-          <div className="my-4 border-t border-[#D6E4F0]" />
+          <div className="my-4 border-t border-[#D1FAE5]" />
 
           {/* Notes */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#5A7190]">
+            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#3D6B59]">
               <StickyNote className="h-3 w-3" />
               Notes
             </div>
@@ -313,11 +313,11 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder="Add a note..."
                   rows={2}
-                  className="flex-1 resize-none rounded-lg border border-[#D6E4F0] bg-white px-3 py-2 text-xs text-[#0D1B3E] placeholder-slate-400 outline-none focus:border-[#1E56A0]"
+                  className="flex-1 resize-none rounded-lg border border-[#D1FAE5] bg-white px-3 py-2 text-xs text-[#022C22] placeholder-slate-400 outline-none focus:border-[#064E3B]"
                 />
                 <Button
                   size="sm"
-                  className="h-auto bg-[#1E56A0] text-white px-2 hover:bg-[#163172] rounded-lg"
+                  className="h-auto bg-[#064E3B] text-white px-2 hover:bg-[#022C22] rounded-lg"
                   onClick={handleAddNote}
                   disabled={!newNote.trim() || addingNote}
                 >
@@ -329,12 +329,12 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
                 {notes.map((note) => (
                   <div
                     key={note.id}
-                    className="rounded-lg bg-white border border-[#D6E4F0] px-3 py-2 shadow-sm"
+                    className="rounded-lg bg-white border border-[#D1FAE5] px-3 py-2 shadow-sm"
                   >
-                    <p className="whitespace-pre-wrap text-xs text-[#0D1B3E]">
+                    <p className="whitespace-pre-wrap text-xs text-[#022C22]">
                       {note.note_text}
                     </p>
-                    <p className="mt-1 text-[9px] text-[#8BA5C0] font-medium">
+                    <p className="mt-1 text-[9px] text-[#6B9484] font-medium">
                       {format(new Date(note.created_at), "MMM d, yyyy HH:mm")}
                     </p>
                   </div>
@@ -344,11 +344,11 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
           </div>
 
           {/* Divider */}
-          <div className="my-4 border-t border-[#D6E4F0]" />
+          <div className="my-4 border-t border-[#D1FAE5]" />
 
           {/* Chat Actions */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#5A7190]">
+            <div className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wider text-[#3D6B59]">
               <MessageSquareOff className="h-3 w-3" />
               Chat Actions
             </div>
@@ -357,13 +357,13 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
                 type="button"
                 onClick={() => setShowClearConfirm(true)}
                 disabled={isClearing || isDeleting}
-                className="flex w-full items-center justify-between rounded-lg border border-[#D6E4F0] bg-white px-3 py-2 text-xs font-medium text-[#0D1B3E] shadow-sm transition-all hover:bg-amber-50 hover:border-amber-200 hover:text-amber-700 disabled:opacity-50"
+                className="flex w-full items-center justify-between rounded-lg border border-[#D1FAE5] bg-white px-3 py-2 text-xs font-medium text-[#022C22] shadow-sm transition-all hover:bg-amber-50 hover:border-amber-200 hover:text-amber-700 disabled:opacity-50"
               >
                 <div className="flex items-center gap-2">
                   <Eraser className="h-4 w-4 text-amber-500" />
                   <span>Clear Chat</span>
                 </div>
-                <span className="text-[10px] text-[#8BA5C0]">Empty messages</span>
+                <span className="text-[10px] text-[#6B9484]">Empty messages</span>
               </button>
 
               <button
@@ -402,17 +402,17 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
       {/* Clear Chat Confirmation Modal */}
       {showClearConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-[#D6E4F0]">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-[#D1FAE5]">
             <div className="flex items-center gap-3 text-amber-600 mb-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100">
                 <Eraser className="h-5 w-5 text-amber-600" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#0D1B3E]">Clear Chat History?</h4>
-                <p className="text-xs text-[#5A7190]">Delete all messages in this thread</p>
+                <h4 className="text-sm font-bold text-[#022C22]">Clear Chat History?</h4>
+                <p className="text-xs text-[#3D6B59]">Delete all messages in this thread</p>
               </div>
             </div>
-            <p className="text-xs text-[#5A7190] mb-5 leading-relaxed">
+            <p className="text-xs text-[#3D6B59] mb-5 leading-relaxed">
               Are you sure you want to clear this chat? All messages sent and received will be permanently erased.
             </p>
             <div className="flex justify-end gap-2">
@@ -448,17 +448,17 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
       {/* Delete Chat Confirmation Modal */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-[#D6E4F0]">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-[#D1FAE5]">
             <div className="flex items-center gap-3 text-red-600 mb-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100">
                 <Trash2 className="h-5 w-5 text-red-600" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#0D1B3E]">Delete Conversation?</h4>
-                <p className="text-xs text-[#5A7190]">Remove conversation and messages</p>
+                <h4 className="text-sm font-bold text-[#022C22]">Delete Conversation?</h4>
+                <p className="text-xs text-[#3D6B59]">Remove conversation and messages</p>
               </div>
             </div>
-            <p className="text-xs text-[#5A7190] mb-5 leading-relaxed">
+            <p className="text-xs text-[#3D6B59] mb-5 leading-relaxed">
               Are you sure you want to delete this chat? All messages will be permanently deleted and the conversation will be closed.
             </p>
             <div className="flex justify-end gap-2">
@@ -494,17 +494,17 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
       {/* Delete Lead Confirmation Modal */}
       {showDeleteLeadConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-[#D6E4F0]">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-[#D1FAE5]">
             <div className="flex items-center gap-3 text-rose-600 mb-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100">
                 <UserX className="h-5 w-5 text-rose-600" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#0D1B3E]">Delete CRM Lead?</h4>
-                <p className="text-xs text-[#5A7190]">Permanently remove lead from CRM</p>
+                <h4 className="text-sm font-bold text-[#022C22]">Delete CRM Lead?</h4>
+                <p className="text-xs text-[#3D6B59]">Permanently remove lead from CRM</p>
               </div>
             </div>
-            <p className="text-xs text-[#5A7190] mb-4 leading-relaxed">
+            <p className="text-xs text-[#3D6B59] mb-4 leading-relaxed">
               Are you sure you want to delete this lead? The lead record will be permanently removed from your CRM database.
             </p>
 
@@ -517,8 +517,8 @@ export function ContactSidebar({ contact, onClearChat, onDeleteChat, onDeleteLea
                 className="mt-0.5 h-4 w-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500 accent-rose-600 cursor-pointer disabled:cursor-not-allowed"
               />
               <div className="text-xs">
-                <span className="font-semibold text-[#0D1B3E] block">Delete duplicate leads also</span>
-                <span className="text-[#5A7190] leading-normal block mt-0.5">
+                <span className="font-semibold text-[#022C22] block">Delete duplicate leads also</span>
+                <span className="text-[#3D6B59] leading-normal block mt-0.5">
                   Also remove all duplicate entries linked to this contact
                 </span>
               </div>

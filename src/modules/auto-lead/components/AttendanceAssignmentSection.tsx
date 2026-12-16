@@ -15,8 +15,8 @@ const skillLevels = [
   {
     label: 'Expert',
     weight: 3,
-    color: '#1C3A76',
-    bg: '#EFF3FB',
+    color: '#064E3B',
+    bg: '#F3FBF7',
     icon: Star,
     description: 'Receives 3x leads per cycle',
   },
@@ -59,10 +59,10 @@ const strategyOptions: StrategyOption[] = [
     badge: 'Skill Weighted',
     icon: '🧠',
     description: 'Leads are distributed directly to active present staff based on their skill level (Expert: 3x, Intermediate: 2x, Beginner: 1x). No team setup required.',
-    accentColor: '#2563EB',
-    activeBg: 'bg-blue-50/70',
-    activeBorder: 'border-blue-500 ring-2 ring-blue-500/20',
-    radioColor: 'bg-blue-600 border-blue-600',
+    accentColor: '#059669',
+    activeBg: 'bg-green-50/70',
+    activeBorder: 'border-green-500 ring-2 ring-green-500/20',
+    radioColor: 'bg-green-600 border-green-600',
   },
   {
     id: 'team',
@@ -71,10 +71,10 @@ const strategyOptions: StrategyOption[] = [
     badge: 'Team Leaders',
     icon: '👥',
     description: 'Leads are routed to team leaders or members. Supports team strength weighting proportional to team size and active attendance.',
-    accentColor: '#1C3A76',
-    activeBg: 'bg-[#1C3A76]/5',
-    activeBorder: 'border-[#1C3A76] ring-2 ring-[#1C3A76]/20',
-    radioColor: 'bg-[#1C3A76] border-[#1C3A76]',
+    accentColor: '#064E3B',
+    activeBg: 'bg-[#064E3B]/5',
+    activeBorder: 'border-[#064E3B] ring-2 ring-[#064E3B]/20',
+    radioColor: 'bg-[#064E3B] border-[#064E3B]',
   },
   {
     id: 'manager',
@@ -83,10 +83,10 @@ const strategyOptions: StrategyOption[] = [
     badge: 'Manager Assigned',
     icon: '👤',
     description: 'Leads are routed directly to designated department or campaign managers linked to specific ad campaigns.',
-    accentColor: '#9333EA',
-    activeBg: 'bg-purple-50/70',
-    activeBorder: 'border-purple-500 ring-2 ring-purple-500/20',
-    radioColor: 'bg-purple-600 border-purple-600',
+    accentColor: '#059669',
+    activeBg: 'bg-green-50/70',
+    activeBorder: 'border-green-500 ring-2 ring-green-500/20',
+    radioColor: 'bg-green-600 border-green-600',
   },
 ];
 
@@ -153,7 +153,7 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-blue-600" />
+            <Sparkles className="w-4 h-4 text-green-600" />
             <Text weight="bold" className="text-gray-800 block" style={{ fontSize: '14.5px' }}>
               Choose Lead Routing Strategy
             </Text>
@@ -240,8 +240,8 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
                     Currently Active
                   </span>
                 ) : isSelected ? (
-                  <span className="inline-flex items-center gap-1 font-bold text-blue-600">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                  <span className="inline-flex items-center gap-1 font-bold text-green-600">
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
                     Selected (Pending Save)
                   </span>
                 ) : (
@@ -298,7 +298,7 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
             isSaving
               ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
               : hasUnsavedChanges
-                ? 'bg-[#1C3A76] hover:bg-[#2B5299] text-white shadow-lg shadow-[#1C3A76]/15 hover:shadow-xl hover:shadow-[#1C3A76]/25 cursor-pointer transform active:scale-[0.98]'
+                ? 'bg-[#064E3B] hover:bg-[#064E3B] text-white shadow-lg shadow-[#064E3B]/15 hover:shadow-xl hover:shadow-[#064E3B]/25 cursor-pointer transform active:scale-[0.98]'
                 : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 cursor-default opacity-80'
           }`}
         >
@@ -325,10 +325,10 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
       {selectedStrategy === 'attendance' && (
         <div className="space-y-4 pt-2">
           {/* Header info card */}
-          <div className="rounded-2xl border border-blue-200/50 bg-gradient-to-br from-blue-50/50 via-indigo-50/30 to-white p-5">
+          <div className="rounded-2xl border border-green-200/50 bg-gradient-to-br from-green-50/50 via-green-50/30 to-white p-5">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <CalendarCheck className="w-5 h-5 text-blue-600" />
+              <div className="w-10 h-10 rounded-xl bg-green-600/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <CalendarCheck className="w-5 h-5 text-green-600" />
               </div>
               <div className="flex-1 min-w-0">
                 <Text weight="bold" className="text-gray-800 block" style={{ fontSize: '14px' }}>
@@ -417,7 +417,7 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
               <div className="flex items-center gap-2">
                 <div className="flex gap-1.5">
                   {[...Array(3)].map((_, i) => (
-                    <div key={i} className="w-2 h-2 rounded-full bg-[#1C3A76]" style={{ opacity: 0.3 + i * 0.3 }} />
+                    <div key={i} className="w-2 h-2 rounded-full bg-[#064E3B]" style={{ opacity: 0.3 + i * 0.3 }} />
                   ))}
                   {[...Array(2)].map((_, i) => (
                     <div key={i} className="w-2 h-2 rounded-full bg-[#2B7A4E]" style={{ opacity: 0.4 + i * 0.3 }} />
@@ -432,9 +432,9 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
           </div>
 
           {/* No config required note */}
-          <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-blue-50/60 border border-blue-100/80">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
-            <Text className="text-blue-600 block" style={{ fontSize: '12px' }}>
+          <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-green-50/60 border border-green-100/80">
+            <div className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0" />
+            <Text className="text-green-600 block" style={{ fontSize: '12px' }}>
               No team or manager setup needed. Staff just need to be assigned a skill level in their profile.
             </Text>
           </div>
@@ -442,9 +442,9 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
       )}
 
       {selectedStrategy === 'team' && (
-        <div className="p-5 rounded-2xl border border-dashed border-[#1C3A76]/30 bg-[#1C3A76]/5 text-center space-y-2">
+        <div className="p-5 rounded-2xl border border-dashed border-[#064E3B]/30 bg-[#064E3B]/5 text-center space-y-2">
           <span className="text-3xl">👥</span>
-          <Text weight="bold" className="text-[#1C3A76] block" style={{ fontSize: '14px' }}>
+          <Text weight="bold" className="text-[#064E3B] block" style={{ fontSize: '14px' }}>
             Team-Based Routing Selected
           </Text>
           <Text className="text-gray-500 block max-w-md mx-auto" style={{ fontSize: '12px', lineHeight: '1.55' }}>
@@ -454,9 +454,9 @@ export const AttendanceAssignmentSection: React.FC<Props> = ({
       )}
 
       {selectedStrategy === 'manager' && (
-        <div className="p-5 rounded-2xl border border-dashed border-purple-300 bg-purple-50/50 text-center space-y-2">
+        <div className="p-5 rounded-2xl border border-dashed border-green-300 bg-green-50/50 text-center space-y-2">
           <span className="text-3xl">👤</span>
-          <Text weight="bold" className="text-purple-800 block" style={{ fontSize: '14px' }}>
+          <Text weight="bold" className="text-green-800 block" style={{ fontSize: '14px' }}>
             Manager-Based Routing Selected
           </Text>
           <Text className="text-gray-500 block max-w-md mx-auto" style={{ fontSize: '12px', lineHeight: '1.55' }}>

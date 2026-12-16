@@ -326,7 +326,7 @@ function ConversationItem({
       {/* Blue Unread Dot on the far left (reference image style) */}
       <div className="w-2.5 flex items-center justify-center shrink-0">
         {isUnread && (
-          <span className="h-2.5 w-2.5 rounded-full bg-blue-500 shadow-sm" />
+          <span className="h-2.5 w-2.5 rounded-full bg-green-500 shadow-sm" />
         )}
       </div>
 

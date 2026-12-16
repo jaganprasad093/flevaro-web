@@ -35,8 +35,8 @@ function ActionLink({
     "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition-all duration-200";
   const styles =
     variant === "primary"
-      ? "bg-[#163172] text-white hover:bg-[#0D1B3E]"
-      : "bg-[#1E56A0] text-white hover:bg-[#163172]";
+      ? "bg-[#022C22] text-white hover:bg-[#022C22]"
+      : "bg-[#064E3B] text-white hover:bg-[#022C22]";
 
   return (
     <Link href={href} className={`${base} ${styles}`}>

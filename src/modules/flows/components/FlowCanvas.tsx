@@ -378,7 +378,7 @@ function FlowCanvasInner() {
             <div style={{ position: "relative" }}>
               <button
                 onClick={() => setShowAddMenu((v) => !v)}
-                style={{ background: "#4f46e5", color: "#fff", border: "none", borderRadius: 10, padding: "8px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, boxShadow: "0 4px 14px rgba(79,70,229,0.4)" }}
+                style={{ background: "#059669", color: "#fff", border: "none", borderRadius: 10, padding: "8px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, boxShadow: "0 4px 14px rgba(79,70,229,0.4)" }}
               >
                 <span style={{ fontSize: 18 }}>+</span> Add node
               </button>
@@ -430,7 +430,7 @@ function FlowCanvasInner() {
             {selectedNode.node_key !== entryNodeId ? (
               <button
                 onClick={() => setState((s) => ({ ...s, entry_node_id: selectedNode.node_key }))}
-                style={{ fontSize: 12, color: "#4f46e5", background: "#eef2ff", border: "none", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontWeight: 600 }}
+                style={{ fontSize: 12, color: "#059669", background: "#F3FBF7", border: "none", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontWeight: 600 }}
               >
                 Set as entry
               </button>

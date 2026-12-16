@@ -168,7 +168,7 @@ export const TeamAssignmentSection: React.FC<Props> = ({ campaigns, attendanceRe
       )}
 
       <div className="space-y-5">
-        <div className="bg-gradient-to-r from-[#1C3A76] via-[#244A91] to-[#2E5AA8] text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-[#2B5299]/50 overflow-hidden relative">
+        <div className="bg-gradient-to-r from-[#064E3B] via-[#064E3B] to-[#064E3B] text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-[#064E3B]/50 overflow-hidden relative">
           <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-x-4 translate-y-4">
             <Users className="w-40 h-40 text-white" />
           </div>
@@ -231,11 +231,11 @@ export const TeamAssignmentSection: React.FC<Props> = ({ campaigns, attendanceRe
                 <div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100/80 border border-indigo-200/50 flex items-center justify-center flex-shrink-0 text-indigo-700 font-bold text-[17px] shadow-xs">
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-green-50 to-green-100/80 border border-green-200/50 flex items-center justify-center flex-shrink-0 text-green-700 font-bold text-[17px] shadow-xs">
                         {(team.name || 'T')[0].toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <Text weight="bold" className="text-gray-800 block truncate group-hover:text-[#1C3A76] transition-colors" style={{ fontSize: '15px' }}>
+                        <Text weight="bold" className="text-gray-800 block truncate group-hover:text-[#064E3B] transition-colors" style={{ fontSize: '15px' }}>
                           {team.name}
                         </Text>
                         <Text className="text-gray-400 block mt-0.5 font-medium" style={{ fontSize: '12px' }}>
@@ -279,14 +279,14 @@ export const TeamAssignmentSection: React.FC<Props> = ({ campaigns, attendanceRe
                       <span className="text-sm">📈</span>
                       <span className="text-gray-500 font-medium">Distribution Weight</span>
                     </div>
-                    <span className="text-[#1C3A76] font-bold bg-[#1C3A76]/5 px-2.5 py-0.5 rounded-lg border border-[#1C3A76]/10">
+                    <span className="text-[#064E3B] font-bold bg-[#064E3B]/5 px-2.5 py-0.5 rounded-lg border border-[#064E3B]/10">
                       {attendanceRequired ? `${activeMembers} Active` : `${totalMembers} Members`}
                     </span>
                   </div>
 
                   <div
                     className={`mt-3.5 p-3 rounded-xl border transition-all duration-300 flex items-center justify-between gap-3 ${
-                      effectiveStrength ? 'bg-indigo-50/40 border-indigo-100' : 'bg-gray-50/30 border-gray-100'
+                      effectiveStrength ? 'bg-green-50/40 border-green-100' : 'bg-gray-50/30 border-gray-100'
                     }`}
                   >
                     <div className="flex-1 min-w-0">
@@ -298,7 +298,7 @@ export const TeamAssignmentSection: React.FC<Props> = ({ campaigns, attendanceRe
                           className={`text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${
                             strengthOverrideVal === null
                               ? 'bg-gray-100/80 text-gray-400 border-gray-200/60'
-                              : 'bg-indigo-100/60 text-indigo-700 border-indigo-200/40'
+                              : 'bg-green-100/60 text-green-700 border-green-200/40'
                           }`}
                         >
                           {strengthOverrideVal === null ? 'Inherited' : 'Override'}
@@ -313,7 +313,7 @@ export const TeamAssignmentSection: React.FC<Props> = ({ campaigns, attendanceRe
                       onClick={() => handleToggleTeamStrength(team.id)}
                       disabled={isUpdatingTeamStrength[team.id]}
                       className={`relative w-9 h-5 rounded-full transition-all duration-300 flex-shrink-0 flex items-center ${
-                        effectiveStrength ? 'bg-indigo-600' : 'bg-gray-200'
+                        effectiveStrength ? 'bg-green-600' : 'bg-gray-200'
                       } ${isUpdatingTeamStrength[team.id] ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
                     >
                       <span
@@ -330,7 +330,7 @@ export const TeamAssignmentSection: React.FC<Props> = ({ campaigns, attendanceRe
                     setModalTeam(team);
                     setModalLoading(false);
                   }}
-                  className="mt-4 w-full py-2.5 bg-white border border-gray-200 text-[#1C3A76] hover:bg-[#1C3A76] hover:text-white text-[12.5px] sm:text-[13px] font-bold rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-[#1C3A76]/10 cursor-pointer transform hover:scale-[1.01]"
+                  className="mt-4 w-full py-2.5 bg-white border border-gray-200 text-[#064E3B] hover:bg-[#064E3B] hover:text-white text-[12.5px] sm:text-[13px] font-bold rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-[#064E3B]/10 cursor-pointer transform hover:scale-[1.01]"
                 >
                   {assignedCount > 0 ? 'Manage Assigned Ads' : 'Assign Campaigns'}
                 </button>

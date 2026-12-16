@@ -82,8 +82,8 @@ export type MessageTemplate = {
   buttons?: Record<string, unknown>[];
 };
 
-/** ANAD backend quick-reply template — a saved text snippet (title + message). */
-export type AnadMessageTemplate = {
+/** Flevaro backend quick-reply template — a saved text snippet (title + message). */
+export type FlevaroMessageTemplate = {
   id: number;
   title: string;
   message: string;

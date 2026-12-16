@@ -92,7 +92,7 @@ export default function PasswordStep({ email, onSuccess }: PasswordStepProps) {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-6 top-1/2 -translate-y-1/2 text-[#5E5E5E] hover:text-[#1E56A0] transition-colors z-10 bg-transparent border-none"
+            className="absolute right-6 top-1/2 -translate-y-1/2 text-[#5E5E5E] hover:text-[#064E3B] transition-colors z-10 bg-transparent border-none"
           >
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
@@ -114,7 +114,7 @@ export default function PasswordStep({ email, onSuccess }: PasswordStepProps) {
           <button
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute right-6 top-1/2 -translate-y-1/2 text-[#5E5E5E] hover:text-[#1E56A0] transition-colors z-10 bg-transparent border-none"
+            className="absolute right-6 top-1/2 -translate-y-1/2 text-[#5E5E5E] hover:text-[#064E3B] transition-colors z-10 bg-transparent border-none"
           >
             {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>

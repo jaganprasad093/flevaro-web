@@ -142,9 +142,9 @@ export function FlowEditorHeader({
           onClick={save}
           disabled={!dirty || saving}
           style={{
-            background: dirty ? "#4f46e5" : "#f1f5f9",
+            background: dirty ? "#059669" : "#f1f5f9",
             color: dirty ? "#fff" : "#94a3b8",
-            border: `1px solid ${dirty ? "#4f46e5" : "#cbd5e1"}`,
+            border: `1px solid ${dirty ? "#059669" : "#cbd5e1"}`,
             borderRadius: 8,
             padding: "8px 16px",
             fontSize: 13,

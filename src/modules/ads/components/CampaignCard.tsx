@@ -81,7 +81,7 @@ export const CampaignCard = ({ data }: { data?: AdCampaign }) => {
 
         <div className="bg-white rounded-[20px] p-4 flex flex-col justify-between h-[96px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] ml-2 mb-2">
           <div className="flex items-center gap-2 w-full mb-2">
-            <div className="p-1.5 rounded-lg" style={{ backgroundColor: '#EEF2FF', color: COLORS.violet }}>
+            <div className="p-1.5 rounded-lg" style={{ backgroundColor: '#F3FBF7', color: COLORS.violet }}>
                 <Eye className="w-4 h-4" />
             </div>
             <Text size="xs" weight="bold" className="uppercase tracking-wider" style={{ color: COLORS.muted }}>Impressions</Text>
@@ -101,7 +101,7 @@ export const CampaignCard = ({ data }: { data?: AdCampaign }) => {
 
         <div className="bg-white rounded-[20px] p-4 flex flex-col justify-between h-[96px] shadow-[0_2px_10px_rgba(0,0,0,0.02)] ml-2 mt-2">
           <div className="flex items-center gap-2 w-full mb-2">
-            <div className="p-1.5 rounded-lg" style={{ backgroundColor: '#DCFCE7', color: COLORS.success }}>
+            <div className="p-1.5 rounded-lg" style={{ backgroundColor: '#D1FAE5', color: COLORS.success }}>
                 <Percent className="w-4 h-4" />
             </div>
             <Text size="xs" weight="bold" className="uppercase tracking-wider" style={{ color: COLORS.muted }}>CTR</Text>

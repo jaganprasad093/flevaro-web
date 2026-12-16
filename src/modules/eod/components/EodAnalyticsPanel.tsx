@@ -30,7 +30,7 @@ export const EodAnalyticsPanel = ({ data }: { data: EodStaffMember | null }) => 
 
   if (!data || (totalLeads === 0 && totalCalls === 0)) {
     return (
-      <div className="flex flex-col flex-1 min-h-[400px] sm:min-h-[600px] bg-[#163172] rounded-[24px] p-4 sm:p-6 text-white font-sans shadow-xl items-center justify-center opacity-90 border border-white/10 relative overflow-hidden group">
+      <div className="flex flex-col flex-1 min-h-[400px] sm:min-h-[600px] bg-[#022C22] rounded-[24px] p-4 sm:p-6 text-white font-sans shadow-xl items-center justify-center opacity-90 border border-white/10 relative overflow-hidden group">
         {/* Animated background hint */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50 group-hover:opacity-70 transition-opacity" />
         
@@ -53,7 +53,7 @@ export const EodAnalyticsPanel = ({ data }: { data: EodStaffMember | null }) => 
   }
 
   return (
-    <div className="flex flex-col min-h-[600px] bg-[#163172] rounded-[24px] p-6 text-white font-sans shadow-xl">
+    <div className="flex flex-col min-h-[600px] bg-[#022C22] rounded-[24px] p-6 text-white font-sans shadow-xl">
       
       <div className="flex flex-col flex-1 mb-6 sm:mb-8">
         <div className="flex items-center gap-3 mb-6 sm:mb-8">

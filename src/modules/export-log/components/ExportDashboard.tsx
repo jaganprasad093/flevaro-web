@@ -551,7 +551,7 @@ export function ExportDashboard() {
 
             {dataLoading ? (
               <div className="flex items-center gap-2 text-sm text-gray-400 py-3">
-                <div className="w-4 h-4 rounded-full border-2 border-gray-200 border-t-[#233A78] animate-spin" />
+                <div className="w-4 h-4 rounded-full border-2 border-gray-200 border-t-[#022C22] animate-spin" />
                 Loading filter options…
               </div>
             ) : (
@@ -572,7 +572,7 @@ export function ExportDashboard() {
                           color: active ? COLORS.primary : COLORS.text
                         }}
                       >
-                        <span className={active ? 'text-[#233A78]' : 'text-gray-400'}>{icon}</span>
+                        <span className={active ? 'text-[#022C22]' : 'text-gray-400'}>{icon}</span>
                         <span className="flex-1 text-sm font-medium">{label}</span>
                         {active ? (
                           <span 

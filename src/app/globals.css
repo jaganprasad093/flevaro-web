@@ -1,3 +1,14 @@
+:root {
+  --flevaro-primary: #064E3B;
+  --flevaro-secondary: #059669;
+  --flevaro-accent: #10B981;
+  --flevaro-white: #FFFFFF;
+
+  --flevaro-dark: #022C22;
+  --flevaro-mint: #6EE7B7;
+  --flevaro-background: #F3FBF7;
+}
+
 @keyframes slideUpFade {
   from {
     opacity: 0;

@@ -112,7 +112,7 @@ export const ActivityTimeline: React.FC<Props> = ({ activities, onSelect }) => {
             <div className="flex flex-col items-center flex-shrink-0">
               <div
                 className="rounded-full mt-1.5 flex-shrink-0"
-                style={{ backgroundColor: i === 1 ? '#2563EB' : '#1E293B', width: '8px', height: '8px' }}
+                style={{ backgroundColor: i === 1 ? '#059669' : '#1E293B', width: '8px', height: '8px' }}
               />
               {!isLast && (
                 <div className="w-px flex-1 mt-1.5 mb-1.5" style={{ backgroundColor: '#1E293B', minHeight: 40 }} />

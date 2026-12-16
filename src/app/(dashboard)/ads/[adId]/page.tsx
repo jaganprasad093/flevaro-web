@@ -91,16 +91,16 @@ export default function AdDetailsPage() {
 
   const leadCards = [
     { title: "All Leads", value: leadCounts?.allLeadsCount, color: COLORS.primary, bg: COLORS.primaryXlight },
-    { title: "New Leads", value: leadCounts?.newLeadCount, color: COLORS.success, bg: '#DCFCE7' },
+    { title: "New Leads", value: leadCounts?.newLeadCount, color: COLORS.success, bg: '#D1FAE5' },
     { title: "Follow Up", value: leadCounts?.followUpCount, color: COLORS.warning, bg: '#FEF3C7' },
     { title: "Hot Leads", value: leadCounts?.hotLeadCount, color: COLORS.dark_orange, bg: '#FFEDD5' },
     { title: "Closed", value: leadCounts?.closedLeadCount, color: COLORS.anccent_green, bg: '#CCFBF1' },
     { title: "Disqualified", value: leadCounts?.disqualifiedCount, color: COLORS.danger, bg: '#FEE2E2' },
-    { title: "Contacted", value: leadCounts?.contactedLeadCount, color: COLORS.info, bg: '#DBEAFE' },
+    { title: "Contacted", value: leadCounts?.contactedLeadCount, color: COLORS.info, bg: '#D1FAE5' },
     { title: "RNR", value: leadCounts?.rnrCount, color: COLORS.muted, bg: '#F1F5F9' },
     { title: "Not Interested", value: leadCounts?.notInterestCount, color: COLORS.subtle, bg: '#F8FAFC' },
     { title: "Busy", value: leadCounts?.busyCount, color: COLORS.brown, bg: '#FFEDD5' },
-    { title: "Switch Off", value: leadCounts?.switchOffCount, color: COLORS.violet, bg: '#F3E8FF' },
+    { title: "Switch Off", value: leadCounts?.switchOffCount, color: COLORS.violet, bg: '#D1FAE5' },
     { title: "Register", value: leadCounts?.registerCount, color: COLORS.light_green, bg: '#D1FAE5' },
   ];
 
@@ -131,7 +131,7 @@ export default function AdDetailsPage() {
 
         <div className="flex gap-4 p-4 rounded-2xl border" style={{ backgroundColor: COLORS.figma_bg_from, borderColor: COLORS.grey }}>
           <button type="button" className="flex-1 flex items-center gap-4 cursor-pointer text-left" onClick={() => openLeadsList("Closed")}>
-            <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#DCFCE7', color: COLORS.success }}>
+            <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#D1FAE5', color: COLORS.success }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>
             </div>
             <div className="flex flex-col">

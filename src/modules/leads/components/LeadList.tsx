@@ -372,7 +372,7 @@ export function LeadList() {
   return (
     <>
       <div className="flex flex-col space-y-2 sm:space-y-3 pb-6">
-        <div className="sticky top-[-16px] sm:top-[-24px] md:top-[-32px] -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 z-40 bg-[#DCE6F2] pt-0 pb-3">
+        <div className="sticky top-[-16px] sm:top-[-24px] md:top-[-32px] -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 z-40 bg-[#F3FBF7] pt-0 pb-3">
         <div className="flex items-center gap-2 flex-wrap mb-0.5 sm:mb-1">
           <BackButton onClick={() => router.back()} />
           <Text as="h1" weight="semibold" className="text-slate-800 text-[16px] sm:text-[18px] leading-tight">
@@ -511,7 +511,7 @@ export function LeadList() {
                 <>
                   <button
                     onClick={toggleSelectAll}
-                    className="text-[11px] sm:text-[12px] font-semibold text-primary px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors"
+                    className="text-[11px] sm:text-[12px] font-semibold text-primary px-3 py-1.5 rounded-lg bg-green-50 hover:bg-green-100 transition-colors"
                   >
                     {selectedLeadIds.length === leads.length ? "Deselect All" : "Select All"}
                   </button>
@@ -676,7 +676,7 @@ export function LeadList() {
               <select
                 value={staffToAssign}
                 onChange={(e) => setStaffToAssign(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-[14px] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#1C3A76]/20 focus:border-[#1C3A76] outline-none transition-all"
+                className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-[14px] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B] outline-none transition-all"
               >
                 <option value="">Select a staff member</option>
                 {staffMembers.map(staff => (

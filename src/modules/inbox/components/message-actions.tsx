@@ -84,14 +84,14 @@ export function MessageActions({
         return (
           <div
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white shadow-sm select-none"
-            style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #064E3B 0%, #059669 100%)' }}
             title="AI Auto Responder"
           >
             <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" />
               <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.15)" />
               <path d="M8 12.5C8 10.57 9.57 9 11.5 9S15 10.57 15 12.5 13.43 16 11.5 16 8 14.43 8 12.5z" fill="white" opacity="0.9"/>
-              <circle cx="11.5" cy="12.5" r="1.5" fill="#7c3aed"/>
+              <circle cx="11.5" cy="12.5" r="1.5" fill="#064E3B"/>
             </svg>
           </div>
         );
@@ -100,7 +100,7 @@ export function MessageActions({
       const initials = message.name ? message.name.charAt(0).toUpperCase() : "A";
       return (
         <div
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1E56A0] text-[10px] font-bold text-white shadow-sm select-none"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#064E3B] text-[10px] font-bold text-white shadow-sm select-none"
           title={message.name || "Agent"}
         >
           {initials}
@@ -111,7 +111,7 @@ export function MessageActions({
       const initials = displayName.charAt(0).toUpperCase();
       return (
         <div
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5A7190] text-[10px] font-bold text-white shadow-sm select-none"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3D6B59] text-[10px] font-bold text-white shadow-sm select-none"
           title={displayName}
         >
           {initials}

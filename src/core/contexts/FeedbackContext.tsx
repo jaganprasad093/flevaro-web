@@ -42,7 +42,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
       {toast && (
         <div className="fixed bottom-10 left-1/2 transform -translate-x-1/2 z-[9999] pointer-events-none transition-all duration-300 ease-in-out opacity-100 translate-y-0">
           <div className={`px-6 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] text-white font-medium text-[14px] flex items-center gap-3 transition-colors ${
-            toast.type === "success" ? "bg-black" : toast.type === "error" ? "bg-red-600" : "bg-blue-600"
+            toast.type === "success" ? "bg-black" : toast.type === "error" ? "bg-red-600" : "bg-green-600"
           }`}>
             {toast.type === "success" && (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>

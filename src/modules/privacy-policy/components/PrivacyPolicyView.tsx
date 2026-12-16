@@ -6,7 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { COLORS } from "@/core/components/theme/colors";
 import { Text } from "@/core/components/ui/Text";
 
-const PRIVACY_CONTENT = `This Privacy Policy describes how ANAD CRM ("we", "us", or "our") collects, uses, and shares information when you use our platform and services.
+const PRIVACY_CONTENT = `This Privacy Policy describes how Flevaro ("we", "us", or "our") collects, uses, and shares information when you use our platform and services.
 
 1. Information We Collect
 We collect information you provide directly to us, such as:
@@ -47,7 +47,7 @@ Depending on your jurisdiction, you may have the right to:
 - Request deletion of your data
 - Object to or restrict processing of your data
 
-To exercise these rights, contact us at anadsupport@gmail.com.
+To exercise these rights, contact us at support@flevaro.com.
 
 8. Cookies & Tracking
 Our web platform uses cookies and similar technologies to maintain session state and analyze usage. You can control cookie settings through your browser preferences.
@@ -59,7 +59,7 @@ Our services are not directed to individuals under the age of 18. We do not know
 We may update this Privacy Policy periodically. We will notify you of significant changes via email or an in-app notice. Continued use of the platform constitutes acceptance of the updated policy.
 
 11. Contact Us
-If you have any questions about this Privacy Policy, please reach out to us at anadsupport@gmail.com or call us at +92 345 678 765.`;
+If you have any questions about this Privacy Policy, please reach out to us at support@flevaro.com or call us at +92 345 678 765.`;
 
 export function PrivacyPolicyView() {
   const router = useRouter();
@@ -96,8 +96,8 @@ export function PrivacyPolicyView() {
 
         <div className="mt-8 pt-6 border-t flex flex-col gap-2" style={{ borderColor: COLORS.border }}>
           <Text size="custom" className="text-[13px]" style={{ color: COLORS.muted }}>For questions or concerns:</Text>
-          <a href="mailto:anadsupport@gmail.com" className="text-sm font-semibold underline" style={{ color: COLORS.primary }}>
-            anadsupport@gmail.com
+          <a href="mailto:support@flevaro.com" className="text-sm font-semibold underline" style={{ color: COLORS.primary }}>
+            support@flevaro.com
           </a>
           <a href="tel:+92345678765" className="text-sm font-semibold underline" style={{ color: COLORS.primary }}>
             +92 345 678 765

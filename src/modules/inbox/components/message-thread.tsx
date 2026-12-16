@@ -111,7 +111,7 @@ function groupMessagesByDate(messages: Message[]) {
 }
 
 const STATUS_OPTIONS: { label: string; value: ConversationStatus; color: string; dot: string }[] = [
-  { label: "Open", value: "open", color: "text-blue-600", dot: "bg-blue-500" },
+  { label: "Open", value: "open", color: "text-green-600", dot: "bg-green-500" },
   { label: "Pending", value: "pending", color: "text-amber-500", dot: "bg-amber-400" },
   { label: "Closed", value: "closed", color: "text-slate-400", dot: "bg-slate-400" },
 ];
@@ -139,7 +139,7 @@ function AvatarCircle({ name, size = "md" }: { name: string; size?: "sm" | "md" 
     <div
       className={cn(
         "flex shrink-0 items-center justify-center rounded-full font-semibold text-white shadow-md",
-        "bg-gradient-to-br from-[#1E56A0] to-[#2563EB]",
+        "bg-gradient-to-br from-[#064E3B] to-[#059669]",
         sizeClasses
       )}
     >
@@ -717,7 +717,7 @@ export function MessageThread({
                 type="button"
                 onClick={onOpenInInbox}
                 title="Open in Inbox"
-                className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-[#1E56A0] transition-colors"
+                className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-[#064E3B] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5 -rotate-[135deg]" />
               </button>
@@ -734,7 +734,7 @@ export function MessageThread({
         >
           {loading ? (
             <div className="flex h-full items-center justify-center">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#1E56A0] border-t-transparent" />
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#064E3B] border-t-transparent" />
             </div>
           ) : visibleMessages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-2">
@@ -830,7 +830,7 @@ export function MessageThread({
         )}
       >
         <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-xl ring-1 ring-black/5">
-          <MessageSquare className="h-10 w-10 text-[#1E56A0]" />
+          <MessageSquare className="h-10 w-10 text-[#064E3B]" />
         </div>
         <div className="text-center">
           <h3 className="text-base font-semibold text-slate-700">
@@ -925,8 +925,8 @@ export function MessageThread({
             className={cn(
               "inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[12px] font-semibold transition-all duration-200 border select-none",
               isAiEnabled
-                ? "bg-violet-600 border-violet-600 text-white shadow-[0_0_12px_3px_rgba(124,58,237,0.30)] hover:bg-violet-700"
-                : "bg-white border-slate-200 text-slate-500 hover:border-violet-300 hover:text-violet-600"
+                ? "bg-green-600 border-green-600 text-white shadow-[0_0_12px_3px_rgba(6,78,59,0.30)] hover:bg-green-700"
+                : "bg-white border-slate-200 text-slate-500 hover:border-green-300 hover:text-green-600"
             )}
           >
             {togglingAi ? (
@@ -988,7 +988,7 @@ export function MessageThread({
               className={cn(
                 "inline-flex items-center justify-center gap-1.5 h-8 px-2.5 text-[12px] font-medium rounded-lg border transition-colors hover:bg-slate-50",
                 assignedAgentId
-                  ? "text-blue-600 bg-blue-50 border-blue-200"
+                  ? "text-green-600 bg-green-50 border-green-200"
                   : "text-slate-500 border-slate-200"
               )}
             >
@@ -1010,14 +1010,14 @@ export function MessageThread({
                       onClick={() => handleAssignChange(p.user_id ?? null)}
                       className={cn(
                         "text-sm rounded-lg cursor-pointer",
-                        isSelected ? "text-blue-600 font-semibold bg-blue-50" : "text-slate-700 hover:bg-slate-50"
+                        isSelected ? "text-green-600 font-semibold bg-green-50" : "text-slate-700 hover:bg-slate-50"
                       )}
                     >
                       <span className="flex-1">
                         {p.full_name}
                         {p.user_id === user?.id ? " (me)" : ""}
                       </span>
-                      {isSelected && <Check className="ml-2 h-3.5 w-3.5 text-blue-600" />}
+                      {isSelected && <Check className="ml-2 h-3.5 w-3.5 text-green-600" />}
                     </DropdownMenuItem>
                   );
                 })
