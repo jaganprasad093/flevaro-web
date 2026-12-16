@@ -72,7 +72,7 @@ export function StepTemplate({
           placeholder="e.g. Summer Promo 2026"
           value={campaignName}
           onChange={(e) => onCampaignNameChange(e.target.value)}
-          className="rounded-xl border px-3.5 py-2.5 text-sm transition-all focus:border-blue-500 focus:outline-none"
+          className="rounded-xl border px-3.5 py-2.5 text-sm transition-all focus:border-green-500 focus:outline-none"
           style={{ borderColor: "#D1D5DB" }}
         />
       </div>
@@ -116,7 +116,7 @@ export function StepTemplate({
             className="flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all"
             style={{
               backgroundColor: activeTab === "custom" ? "white" : "transparent",
-              color: activeTab === "custom" ? "#7C3AED" : COLORS.muted,
+              color: activeTab === "custom" ? "#064E3B" : COLORS.muted,
               boxShadow: activeTab === "custom" ? "0 1px 3px rgba(0,0,0,0.08)" : "none",
             }}
           >
@@ -127,7 +127,7 @@ export function StepTemplate({
                 className="rounded-full px-1.5 py-0 text-[9px] font-bold"
                 style={{
                   backgroundColor: activeTab === "custom" ? "#F3F4F6" : "#E5E7EB",
-                  color: activeTab === "custom" ? "#7C3AED" : COLORS.muted,
+                  color: activeTab === "custom" ? "#064E3B" : COLORS.muted,
                 }}
               >
                 {customTemplates.length}
@@ -153,7 +153,7 @@ export function StepTemplate({
                 </p>
                 <p className="text-xs max-w-xs" style={{ color: COLORS.muted }}>
                   You need a connected WhatsApp Business account with approved templates. 
-                  Meanwhile, try <button type="button" onClick={() => setActiveTab("custom")} className="underline font-medium" style={{ color: "#7C3AED" }}>Custom Templates</button>.
+                  Meanwhile, try <button type="button" onClick={() => setActiveTab("custom")} className="underline font-medium" style={{ color: "#064E3B" }}>Custom Templates</button>.
                 </p>
               </div>
             ) : (
@@ -165,9 +165,9 @@ export function StepTemplate({
                   const categoryKey = (tpl.category || "").toUpperCase();
                   const categoryCfg = TEMPLATE_CATEGORY_CONFIG[categoryKey] || {
                     label: tpl.category || "Utility",
-                    bg: "#EFF6FF",
-                    text: "#1E40AF",
-                    border: "#BFDBFE",
+                    bg: "#F3FBF7",
+                    text: "#064E3B",
+                    border: "#A7F3D0",
                   };
 
                   const statusKey = (tpl.status || "APPROVED").toUpperCase();
@@ -280,7 +280,7 @@ export function StepTemplate({
                     placeholder="e.g. Welcome Message"
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
-                    className="rounded-lg border px-3 py-2 text-sm transition-all focus:border-blue-500 focus:outline-none bg-white"
+                    className="rounded-lg border px-3 py-2 text-sm transition-all focus:border-green-500 focus:outline-none bg-white"
                     style={{ borderColor: "#D1D5DB" }}
                   />
                 </div>
@@ -294,7 +294,7 @@ export function StepTemplate({
                     value={newBody}
                     onChange={(e) => setNewBody(e.target.value)}
                     rows={3}
-                    className="rounded-lg border px-3 py-2 text-sm transition-all focus:border-blue-500 focus:outline-none resize-none bg-white"
+                    className="rounded-lg border px-3 py-2 text-sm transition-all focus:border-green-500 focus:outline-none resize-none bg-white"
                     style={{ borderColor: "#D1D5DB" }}
                   />
                 </div>
@@ -341,8 +341,8 @@ export function StepTemplate({
                       key={tpl.id}
                       className="group flex items-start gap-2 rounded-xl border p-3.5 transition-all"
                       style={{
-                        borderColor: isSelected ? "#7C3AED" : "#E5E7EB",
-                        backgroundColor: isSelected ? "#F5F3FF" : "white",
+                        borderColor: isSelected ? "#064E3B" : "#E5E7EB",
+                        backgroundColor: isSelected ? "#F3FBF7" : "white",
                         outline: isSelected ? "2px solid #7C3AED30" : "none",
                       }}
                     >
@@ -361,13 +361,13 @@ export function StepTemplate({
                         <div className="flex items-center gap-2">
                           <span
                             className="text-sm font-semibold truncate"
-                            style={{ color: isSelected ? "#7C3AED" : COLORS.text }}
+                            style={{ color: isSelected ? "#064E3B" : COLORS.text }}
                           >
                             {tpl.title}
                           </span>
                           <span
                             className="rounded-full px-2 py-0.5 text-[9px] font-semibold border flex-shrink-0"
-                            style={{ backgroundColor: "#FAF5FF", color: "#6B21A8", borderColor: "#E9D5FF" }}
+                            style={{ backgroundColor: "#F3FBF7", color: "#6B21A8", borderColor: "#A7F3D0" }}
                           >
                             Custom
                           </span>

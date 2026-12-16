@@ -110,7 +110,7 @@ export default function OtpStep({ email, otp, setOtp, onNext }: OtpStepProps) {
                 if (error) setError(null);
               }}
               onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-              className="w-[40px] h-[48px] sm:w-[48px] sm:h-[58px] rounded-[10px] sm:rounded-[12px] bg-white text-[18px] sm:text-[20px] font-bold text-[#0D1B3E] text-center outline-none transition-all duration-200 shadow-sm focus:ring-2 border-none"
+              className="w-[40px] h-[48px] sm:w-[48px] sm:h-[58px] rounded-[10px] sm:rounded-[12px] bg-white text-[18px] sm:text-[20px] font-bold text-[#022C22] text-center outline-none transition-all duration-200 shadow-sm focus:ring-2 border-none"
               style={{ 
                 boxShadow: error ? `0px 0px 0px 2px ${COLORS.danger}` : '0px 4px 10px rgba(0,0,0,0.05)' 
               }}

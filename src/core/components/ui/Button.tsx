@@ -18,9 +18,9 @@ export default function Button({
   const baseStyles = "inline-flex items-center justify-center rounded-full font-bold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variants = {
-    primary: "bg-[#163172] text-white hover:bg-[#0D1B3E] focus:ring-[#163172]",
-    secondary: "bg-[#1E56A0] text-white hover:bg-[#163172] focus:ring-[#1E56A0]",
-    white: "bg-white text-[#1E56A0] hover:bg-gray-100 focus:ring-gray-200 shadow-lg",
+    primary: "bg-[#064E3B] text-white hover:bg-[#022C22] focus:ring-[#064E3B]",
+    secondary: "bg-[#059669] text-white hover:bg-[#064E3B] focus:ring-[#059669]",
+    white: "bg-white text-[#064E3B] hover:bg-[#F3FBF7] focus:ring-gray-200 shadow-lg",
     outline: "bg-transparent border-2 border-white text-white hover:bg-white/10 focus:ring-white",
   };
 

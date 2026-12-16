@@ -32,8 +32,8 @@ interface MessageBubbleProps {
 
 function StatusIcon({ status, isOutbound }: { status: Message["status"]; isOutbound?: boolean }) {
   const baseColor = isOutbound
-    ? status === "read" ? "text-blue-200" : "text-white/70"
-    : status === "read" ? "text-blue-500" : "text-slate-400";
+    ? status === "read" ? "text-green-200" : "text-white/70"
+    : status === "read" ? "text-green-500" : "text-slate-400";
 
   switch (status) {
     case "sending":
@@ -53,8 +53,8 @@ function StatusIcon({ status, isOutbound }: { status: Message["status"]; isOutbo
 
 function MediaUnavailable({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg bg-[#EEF4FB] border border-[#D6E4F0] px-3 py-2 text-xs text-[#5A7190]">
-      <ImageOff className="h-4 w-4 shrink-0 text-[#8BA5C0]" />
+    <div className="flex items-center gap-2 rounded-lg bg-[#F3FBF7] border border-[#D1FAE5] px-3 py-2 text-xs text-[#3D6B59]">
+      <ImageOff className="h-4 w-4 shrink-0 text-[#6B9484]" />
       <span>{label} unavailable</span>
     </div>
   );
@@ -129,8 +129,8 @@ function AudioPlayer({ url, isAgent }: { url: string; isAgent: boolean }) {
 
   if (error) return <MediaUnavailable label="Audio" />;
   if (!src) return (
-    <div className="flex h-[56px] w-[280px] items-center justify-center rounded-xl bg-[#EEF4FB] border border-[#D6E4F0]">
-      <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#1E56A0] border-t-transparent" />
+    <div className="flex h-[56px] w-[280px] items-center justify-center rounded-xl bg-[#F3FBF7] border border-[#D1FAE5]">
+      <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#064E3B] border-t-transparent" />
     </div>
   );
 
@@ -151,7 +151,7 @@ function AudioPlayer({ url, isAgent }: { url: string; isAgent: boolean }) {
         {isAgent ? "A" : "C"}
         <span className={cn(
           "absolute -bottom-0.5 -right-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-white shadow-sm",
-          isAgent ? "bg-[#1E56A0]" : "bg-[#25D366]"
+          isAgent ? "bg-[#064E3B]" : "bg-[#25D366]"
         )}>
           <Mic className="h-2.5 w-2.5 text-white" />
         </span>
@@ -160,12 +160,12 @@ function AudioPlayer({ url, isAgent }: { url: string; isAgent: boolean }) {
       {/* Play/Pause Button */}
       <button
         onClick={togglePlay}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1E56A0] bg-white transition-all duration-200 active:scale-90 shadow-sm border border-[#D6E4F0]/40 hover:bg-slate-50"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#064E3B] bg-white transition-all duration-200 active:scale-90 shadow-sm border border-[#D1FAE5]/40 hover:bg-slate-50"
       >
         {isPlaying ? (
-          <Pause className="h-4 w-4 fill-[#1E56A0] text-[#1E56A0]" />
+          <Pause className="h-4 w-4 fill-[#064E3B] text-[#064E3B]" />
         ) : (
-          <Play className="h-4 w-4 fill-[#1E56A0] text-[#1E56A0] ml-0.5" />
+          <Play className="h-4 w-4 fill-[#064E3B] text-[#064E3B] ml-0.5" />
         )}
       </button>
 
@@ -177,14 +177,14 @@ function AudioPlayer({ url, isAgent }: { url: string; isAgent: boolean }) {
           max={duration || 100}
           value={currentTime}
           onChange={handleSeek}
-          className="h-1 w-full cursor-pointer appearance-none rounded-lg bg-[#CBD5E1] accent-[#1E56A0] outline-none"
+          className="h-1 w-full cursor-pointer appearance-none rounded-lg bg-[#CBD5E1] accent-[#064E3B] outline-none"
           style={{
-            background: `linear-gradient(to right, #1E56A0 0%, #1E56A0 ${duration ? (currentTime / duration) * 100 : 0
+            background: `linear-gradient(to right, #064E3B 0%, #064E3B ${duration ? (currentTime / duration) * 100 : 0
               }%, #CBD5E1 ${duration ? (currentTime / duration) * 100 : 0
               }%, #CBD5E1 100%)`
           }}
         />
-        <div className="flex justify-between items-center text-[9px] text-[#5A7190] font-semibold px-0.5">
+        <div className="flex justify-between items-center text-[9px] text-[#3D6B59] font-semibold px-0.5">
           <span>{formatAudioTime(currentTime)}</span>
           <span>{formatAudioTime(duration)}</span>
         </div>
@@ -235,10 +235,10 @@ function MediaImage({ url, alt, isSticker }: { url: string; alt: string; isStick
   if (error) {
     return (
       <div className={cn(
-        "flex items-center justify-center rounded-lg bg-[#EEF4FB] border border-[#D6E4F0]",
+        "flex items-center justify-center rounded-lg bg-[#F3FBF7] border border-[#D1FAE5]",
         isSticker ? "h-28 w-28" : "h-40 w-60"
       )}>
-        <ImageOff className="h-8 w-8 text-[#8BA5C0]" />
+        <ImageOff className="h-8 w-8 text-[#6B9484]" />
       </div>
     );
   }
@@ -246,10 +246,10 @@ function MediaImage({ url, alt, isSticker }: { url: string; alt: string; isStick
   if (loading) {
     return (
       <div className={cn(
-        "flex items-center justify-center rounded-lg bg-[#EEF4FB] border border-[#D6E4F0]",
+        "flex items-center justify-center rounded-lg bg-[#F3FBF7] border border-[#D1FAE5]",
         isSticker ? "h-28 w-28" : "h-40 w-60"
       )}>
-        <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#1E56A0] border-t-transparent" />
+        <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#064E3B] border-t-transparent" />
       </div>
     );
   }
@@ -365,10 +365,10 @@ function MessageContent({ message, overlay, isOutbound }: { message: Message; ov
             "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
             isOutbound
               ? "bg-white/15 hover:bg-white/25 text-white"
-              : "bg-[#EEF4FB] hover:bg-[#D6E4F0] border border-[#D6E4F0] text-[#0D1B3E]"
+              : "bg-[#F3FBF7] hover:bg-[#D1FAE5] border border-[#D1FAE5] text-[#022C22]"
           )}
         >
-          <FileText className={cn("h-5 w-5 shrink-0", isOutbound ? "text-white/80" : "text-[#1E56A0]")} />
+          <FileText className={cn("h-5 w-5 shrink-0", isOutbound ? "text-white/80" : "text-[#064E3B]")} />
           <span className="truncate">
             {message.content_text || "Document"}
           </span>
@@ -380,7 +380,7 @@ function MessageContent({ message, overlay, isOutbound }: { message: Message; ov
         <div>
           <span className={cn(
             "mb-1 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold",
-            isOutbound ? "bg-white/20 text-white" : "bg-[#1E56A0]/10 text-[#1E56A0]"
+            isOutbound ? "bg-white/20 text-white" : "bg-[#064E3B]/10 text-[#064E3B]"
           )}>
             <LayoutTemplate className="h-3 w-3" />
             Template
@@ -396,7 +396,7 @@ function MessageContent({ message, overlay, isOutbound }: { message: Message; ov
     case "location":
       return (
         <div className={`flex items-center gap-2 text-sm ${textClass}`}>
-          <MapPin className={cn("h-4 w-4 shrink-0", isOutbound ? "text-white/70" : "text-[#5A7190]")} />
+          <MapPin className={cn("h-4 w-4 shrink-0", isOutbound ? "text-white/70" : "text-[#3D6B59]")} />
           <span>{message.content_text || "Location shared"}</span>
         </div>
       );
@@ -406,7 +406,7 @@ function MessageContent({ message, overlay, isOutbound }: { message: Message; ov
         <div className="flex flex-col gap-0.5">
           <span className={cn(
             "inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide",
-            isOutbound ? "text-white/70" : "text-[#1E56A0]"
+            isOutbound ? "text-white/70" : "text-[#064E3B]"
           )}>
             <CornerDownLeft className="h-3 w-3" />
             Button reply
@@ -495,7 +495,7 @@ export function MessageBubble({
             : isAgent
             ? cn(
                 "rounded-2xl rounded-tr-sm shadow-md",
-                "bg-gradient-to-br from-[#1E56A0] to-[#2563EB]",
+                "bg-gradient-to-br from-[#064E3B] to-[#059669]",
                 isImageOnly ? "p-1" : "px-3.5 py-2.5"
               )
             : cn(

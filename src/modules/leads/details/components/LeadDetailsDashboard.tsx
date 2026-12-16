@@ -110,7 +110,7 @@ export const LeadDetailsDashboard: React.FC = () => {
         {/* <div className="flex items-center gap-4 mb-8">
           <button
             onClick={() => router.back()}
-            className="w-10 h-10 rounded-full bg-[#1C3A76] flex items-center justify-center text-white hover:bg-[#11234D] transition-colors shadow-md flex-shrink-0"
+            className="w-10 h-10 rounded-full bg-[#064E3B] flex items-center justify-center text-white hover:bg-[#11234D] transition-colors shadow-md flex-shrink-0"
           >
             <ArrowLeft className="w-6 h-6" />
           </button>
@@ -120,7 +120,7 @@ export const LeadDetailsDashboard: React.FC = () => {
         <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
           <button
             onClick={() => router.back()}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1C3A76] flex items-center justify-center text-white hover:bg-[#11234D] transition-colors shadow-md flex-shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#064E3B] flex items-center justify-center text-white hover:bg-[#11234D] transition-colors shadow-md flex-shrink-0"
           >
             <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
@@ -129,7 +129,7 @@ export const LeadDetailsDashboard: React.FC = () => {
 
         {isLoading ? (
           <div className="flex items-center justify-center h-[50vh]">
-            <Loader2 className="w-8 h-8 text-[#1C3A76] animate-spin" />
+            <Loader2 className="w-8 h-8 text-[#064E3B] animate-spin" />
           </div>
         ) : !lead ? (
           <div className="flex items-center justify-center h-[50vh] text-slate-500 font-medium">

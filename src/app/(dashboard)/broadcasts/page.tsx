@@ -161,7 +161,7 @@ export default function BroadcastsPage() {
               return (
                 <li
                   key={bc.id}
-                  className="grid grid-cols-[1fr_auto_auto_auto_auto] cursor-pointer items-center gap-4 px-5 py-4 transition-colors hover:bg-blue-50/40"
+                  className="grid grid-cols-[1fr_auto_auto_auto_auto] cursor-pointer items-center gap-4 px-5 py-4 transition-colors hover:bg-green-50/40"
                   onClick={() => router.push(`/broadcasts/${bc.id}`)}
                 >
                   {/* Name + template */}

@@ -24,7 +24,7 @@ export const AutoAssignSettingsCard: React.FC<Props> = ({
           </div>
           <button 
             onClick={onToggleAutoAssign}
-            className={`w-9 h-5 rounded-full flex items-center p-[2px] transition-colors flex-shrink-0 ${autoAssign ? 'bg-[#1C3A76]' : 'bg-black'}`}
+            className={`w-9 h-5 rounded-full flex items-center p-[2px] transition-colors flex-shrink-0 ${autoAssign ? 'bg-[#064E3B]' : 'bg-black'}`}
           >
              <div className={`w-4 h-4 bg-white rounded-full shadow-sm transition-transform ${autoAssign ? 'translate-x-4' : 'translate-x-0'}`} />
           </button>
@@ -37,7 +37,7 @@ export const AutoAssignSettingsCard: React.FC<Props> = ({
           </div>
           <button 
              onClick={onToggleAttendance}
-             className={`w-9 h-5 rounded-full flex items-center p-[2px] transition-colors flex-shrink-0 ${attendanceReq ? 'bg-[#1C3A76]' : 'bg-black'}`}
+             className={`w-9 h-5 rounded-full flex items-center p-[2px] transition-colors flex-shrink-0 ${attendanceReq ? 'bg-[#064E3B]' : 'bg-black'}`}
           >
              <div className={`w-4 h-4 bg-white rounded-full shadow-sm transition-transform ${attendanceReq ? 'translate-x-4' : 'translate-x-0'}`} />
           </button>

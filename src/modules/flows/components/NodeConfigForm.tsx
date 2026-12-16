@@ -197,7 +197,7 @@ function SendButtonsForm({ node, allNodes, onUpdateConfig }: Props) {
         {buttons.length < 3 && (
           <button
             onClick={addButton}
-            style={{ alignSelf: "flex-start", background: "#e0e7ff", color: "#4f46e5", border: "none", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+            style={{ alignSelf: "flex-start", background: "#D1FAE5", color: "#059669", border: "none", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
           >
             + Add button
           </button>
@@ -286,10 +286,10 @@ function SendListForm({ node, allNodes, onUpdateConfig }: Props) {
               </Field>
             </div>
           ))}
-          <button onClick={() => addRow(si)} style={{ alignSelf: "flex-start", background: "#e0e7ff", color: "#4f46e5", border: "none", borderRadius: 6, padding: "5px 12px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>+ Add row</button>
+          <button onClick={() => addRow(si)} style={{ alignSelf: "flex-start", background: "#D1FAE5", color: "#059669", border: "none", borderRadius: 6, padding: "5px 12px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>+ Add row</button>
         </div>
       ))}
-      <button onClick={addSection} style={{ alignSelf: "flex-start", background: "#e0e7ff", color: "#4f46e5", border: "none", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+      <button onClick={addSection} style={{ alignSelf: "flex-start", background: "#D1FAE5", color: "#059669", border: "none", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
         + Add section
       </button>
     </>

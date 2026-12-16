@@ -319,13 +319,13 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
 
           {fetchingData && (
             <div className="flex items-center gap-2 text-xs text-gray-500 bg-gray-50 p-2 rounded-lg">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1C3A76]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#064E3B]" />
               <span>Loading campaigns and staff members...</span>
             </div>
           )}
 
           <div>
-            <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Full Name *</label>
+            <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Full Name *</label>
             <TextField
               type="text"
               value={formData.userName}
@@ -339,7 +339,7 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
           </div>
 
           <div>
-            <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Email Address</label>
+            <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Email Address</label>
             <TextField
               type="email"
               value={formData.email}
@@ -353,7 +353,7 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
           </div>
 
           <div className="relative z-30">
-            <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Mobile Number *</label>
+            <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Mobile Number *</label>
             <div
               className="relative w-full h-[48px] bg-white rounded-[14px] flex items-center transition-all duration-200 border border-gray-200"
               style={{ boxShadow: errors.mobileNumber ? '0 0 0 2px #ef4444' : undefined }}
@@ -381,12 +381,12 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Status</label>
+              <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Status</label>
               <div className="relative w-full h-[48px] bg-white rounded-[14px] border border-gray-200">
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as LeadStatus })}
-                  className="w-full h-full bg-transparent text-[#0D1B3E] appearance-none rounded-[14px] px-3.5 text-[14px] focus:outline-none transition-all"
+                  className="w-full h-full bg-transparent text-[#022C22] appearance-none rounded-[14px] px-3.5 text-[14px] focus:outline-none transition-all"
                 >
                   {LEAD_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -399,12 +399,12 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Lead Source *</label>
+              <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Lead Source *</label>
               <div className="relative w-full h-[48px] bg-white rounded-[14px] border border-gray-200">
                 <select
                   value={formData.leadSource}
                   onChange={(e) => setFormData({ ...formData, leadSource: e.target.value })}
-                  className="w-full h-full bg-transparent text-[#0D1B3E] appearance-none rounded-[14px] px-3.5 text-[14px] focus:outline-none transition-all"
+                  className="w-full h-full bg-transparent text-[#022C22] appearance-none rounded-[14px] px-3.5 text-[14px] focus:outline-none transition-all"
                 >
                   {LEAD_SOURCES.map((src) => (
                     <option key={src} value={src}>
@@ -419,12 +419,12 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Lead Type</label>
+              <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Lead Type</label>
               <div className="relative w-full h-[48px] bg-white rounded-[14px] border border-gray-200">
                 <select
                   value={formData.type}
                   onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                  className="w-full h-full bg-transparent text-[#0D1B3E] appearance-none rounded-[14px] px-3.5 text-[14px] focus:outline-none transition-all"
+                  className="w-full h-full bg-transparent text-[#022C22] appearance-none rounded-[14px] px-3.5 text-[14px] focus:outline-none transition-all"
                 >
                   <option value="">Select Type</option>
                   <option value="Individual">Individual</option>
@@ -467,7 +467,7 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddField(true)}
-                  className="flex items-center gap-1 text-[12px] font-semibold text-[#1C3A76] hover:underline"
+                  className="flex items-center gap-1 text-[12px] font-semibold text-[#064E3B] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Field
@@ -487,7 +487,7 @@ export const EditLeadModal: React.FC<EditLeadModalProps> = ({
                   return (
                     <div key={key} className="flex items-end gap-2">
                       <div className="flex-1">
-                        <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">{label}</label>
+                        <label className="text-[12px] font-medium text-[#022C22] mb-1 block">{label}</label>
                         <TextField
                           type="text"
                           value={val}

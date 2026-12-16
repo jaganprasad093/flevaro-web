@@ -26,7 +26,7 @@ export function AuthImage({ src, fallbackSrc, alt, ...rest }: AuthImageProps) {
           onError={() => setErrored(true)}
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#EEF4FB] text-[#1E56A0]">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#F3FBF7] text-[#064E3B]">
           <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
             <circle cx="12" cy="7" r="4" />

@@ -127,9 +127,9 @@ export function groupNodeTypesByCategory(
 
 const NODE_COLORS: Record<NodeType, { bg: string; text: string; border: string; ring: string }> = {
   start:         { bg: "rgba(16,185,129,0.12)", text: "#10b981", border: "#10b981", ring: "rgba(16,185,129,0.35)" },
-  send_message:  { bg: "rgba(139,92,246,0.12)", text: "#8b5cf6", border: "#8b5cf6", ring: "rgba(139,92,246,0.35)" },
-  send_buttons:  { bg: "rgba(99,102,241,0.12)",  text: "#6366f1", border: "#6366f1", ring: "rgba(99,102,241,0.35)" },
-  send_list:     { bg: "rgba(79,70,229,0.12)",   text: "#4f46e5", border: "#4f46e5", ring: "rgba(79,70,229,0.35)" },
+  send_message:  { bg: "rgba(139,92,246,0.12)", text: "#10B981", border: "#10B981", ring: "rgba(139,92,246,0.35)" },
+  send_buttons:  { bg: "rgba(99,102,241,0.12)",  text: "#059669", border: "#059669", ring: "rgba(99,102,241,0.35)" },
+  send_list:     { bg: "rgba(79,70,229,0.12)",   text: "#059669", border: "#059669", ring: "rgba(79,70,229,0.35)" },
   send_media:    { bg: "rgba(14,165,233,0.12)",  text: "#0ea5e9", border: "#0ea5e9", ring: "rgba(14,165,233,0.35)" },
   collect_input: { bg: "rgba(20,184,166,0.12)",  text: "#14b8a6", border: "#14b8a6", ring: "rgba(20,184,166,0.35)" },
   condition:     { bg: "rgba(245,158,11,0.12)",  text: "#f59e0b", border: "#f59e0b", ring: "rgba(245,158,11,0.35)" },

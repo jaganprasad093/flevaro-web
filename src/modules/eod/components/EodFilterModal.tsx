@@ -147,7 +147,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
         {/* Header */}
         <div className="px-4 sm:px-8 py-5 sm:py-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50 flex-shrink-0">
           <div>
-            <Text as="h2" size="xl" weight="bold" className="text-[#163172]">Filter Options</Text>
+            <Text as="h2" size="xl" weight="bold" className="text-[#022C22]">Filter Options</Text>
             <Text as="p" size="sm" className="text-gray-500 mt-0.5">Refine EOD reports and analytics</Text>
           </div>
           <button 
@@ -164,7 +164,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
           {/* Date Range */}
           <section>
             <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-              <Calendar size={14} className="text-[#163172]" />
+              <Calendar size={14} className="text-[#022C22]" />
               Date Range
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -174,7 +174,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
                   onClick={() => handleFilterTypeChange(option)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all border ${
                     tempFilters.filterType === option
-                      ? "bg-[#163172] text-white border-[#163172] shadow-lg shadow-[#163172]/20"
+                      ? "bg-[#022C22] text-white border-[#022C22] shadow-lg shadow-[#022C22]/20"
                       : "bg-white text-gray-600 border-gray-100 hover:border-gray-300"
                   }`}
                 >
@@ -191,7 +191,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
                     type="date" 
                     value={tempFilters.startDate || ""} 
                     onChange={(e) => setTempFilters({ ...tempFilters, startDate: e.target.value })}
-                    className="w-full p-3.5 bg-gray-50 rounded-xl text-sm border border-transparent focus:border-[#163172] focus:bg-white outline-none transition-all"
+                    className="w-full p-3.5 bg-gray-50 rounded-xl text-sm border border-transparent focus:border-[#022C22] focus:bg-white outline-none transition-all"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -200,7 +200,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
                     type="date" 
                     value={tempFilters.endDate || ""} 
                     onChange={(e) => setTempFilters({ ...tempFilters, endDate: e.target.value })}
-                    className="w-full p-3.5 bg-gray-50 rounded-xl text-sm border border-transparent focus:border-[#163172] focus:bg-white outline-none transition-all"
+                    className="w-full p-3.5 bg-gray-50 rounded-xl text-sm border border-transparent focus:border-[#022C22] focus:bg-white outline-none transition-all"
                   />
                 </div>
               </div>
@@ -211,12 +211,12 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
           <section>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
-                <div className="w-1 h-3 bg-[#163172] rounded-full" />
+                <div className="w-1 h-3 bg-[#022C22] rounded-full" />
                 Teams
               </h3>
               <button 
                 onClick={() => setTempFilters({ ...tempFilters, teamIds: tempFilters.teamIds.length === teams.length ? [] : teams.map(t => t.id) })}
-                className="text-[11px] font-bold text-[#163172] hover:bg-[#163172]/5 px-2 py-1 rounded-md transition-colors"
+                className="text-[11px] font-bold text-[#022C22] hover:bg-[#022C22]/5 px-2 py-1 rounded-md transition-colors"
               >
                 {tempFilters.teamIds.length === teams.length ? "Deselect All" : "Select All"}
               </button>
@@ -228,7 +228,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
                 placeholder="Search teams by name..."
                 value={teamSearch}
                 onChange={(e) => setTeamSearch(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-2xl text-sm border border-transparent focus:border-[#163172] focus:bg-white outline-none transition-all"
+                className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-2xl text-sm border border-transparent focus:border-[#022C22] focus:bg-white outline-none transition-all"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
@@ -239,15 +239,15 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
                     key={team.id}
                     onClick={() => toggleSelection(team.id, "teamIds")}
                     className={`flex items-center gap-3 p-3.5 rounded-2xl transition-all text-left border ${
-                      isSelected ? "border-[#163172] bg-[#163172]/5 shadow-sm" : "border-gray-50 bg-gray-50/50 hover:bg-gray-100/50 hover:border-gray-200"
+                      isSelected ? "border-[#022C22] bg-[#022C22]/5 shadow-sm" : "border-gray-50 bg-gray-50/50 hover:bg-gray-100/50 hover:border-gray-200"
                     }`}
                   >
                     <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
-                      isSelected ? "bg-[#163172] border-[#163172]" : "bg-white border-gray-300"
+                      isSelected ? "bg-[#022C22] border-[#022C22]" : "bg-white border-gray-300"
                     }`}>
                       {isSelected && <Check size={12} className="text-white" strokeWidth={3} />}
                     </div>
-                    <span className={`text-[13px] font-bold truncate ${isSelected ? 'text-[#163172]' : 'text-gray-700'}`}>{team.name}</span>
+                    <span className={`text-[13px] font-bold truncate ${isSelected ? 'text-[#022C22]' : 'text-gray-700'}`}>{team.name}</span>
                   </button>
                 );
               })}
@@ -263,12 +263,12 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
           <section>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
-                <div className="w-1 h-3 bg-[#163172] rounded-full" />
+                <div className="w-1 h-3 bg-[#022C22] rounded-full" />
                 Staff Members
               </h3>
               <button 
                 onClick={() => setTempFilters({ ...tempFilters, staffIds: tempFilters.staffIds.length === staff.length ? [] : staff.map(s => String(s.id)) })}
-                className="text-[11px] font-bold text-[#163172] hover:bg-[#163172]/5 px-2 py-1 rounded-md transition-colors"
+                className="text-[11px] font-bold text-[#022C22] hover:bg-[#022C22]/5 px-2 py-1 rounded-md transition-colors"
               >
                 {tempFilters.staffIds.length === staff.length ? "Deselect All" : "Select All"}
               </button>
@@ -280,7 +280,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
                 placeholder="Search staff members..."
                 value={staffSearch}
                 onChange={(e) => setStaffSearch(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-2xl text-sm border border-transparent focus:border-[#163172] focus:bg-white outline-none transition-all"
+                className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-2xl text-sm border border-transparent focus:border-[#022C22] focus:bg-white outline-none transition-all"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
@@ -292,15 +292,15 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
                     key={sId}
                     onClick={() => toggleSelection(sId, "staffIds")}
                     className={`flex items-center gap-3 p-3.5 rounded-2xl transition-all text-left border ${
-                      isSelected ? "border-[#163172] bg-[#163172]/5 shadow-sm" : "border-gray-50 bg-gray-50/50 hover:bg-gray-100/50 hover:border-gray-200"
+                      isSelected ? "border-[#022C22] bg-[#022C22]/5 shadow-sm" : "border-gray-50 bg-gray-50/50 hover:bg-gray-100/50 hover:border-gray-200"
                     }`}
                   >
                     <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
-                      isSelected ? "bg-[#163172] border-[#163172]" : "bg-white border-gray-300"
+                      isSelected ? "bg-[#022C22] border-[#022C22]" : "bg-white border-gray-300"
                     }`}>
                       {isSelected && <Check size={12} className="text-white" strokeWidth={3} />}
                     </div>
-                    <span className={`text-[13px] font-bold truncate ${isSelected ? 'text-[#163172]' : 'text-gray-700'}`}>{s.userName}</span>
+                    <span className={`text-[13px] font-bold truncate ${isSelected ? 'text-[#022C22]' : 'text-gray-700'}`}>{s.userName}</span>
                   </button>
                 );
               })}
@@ -331,7 +331,7 @@ export const EodFilterModal = ({ isOpen, onClose, onApply, initialFilters }: Eod
           <Button
             variant="primary"
             onClick={handleApply}
-            className="flex-[2] h-14 rounded-2xl shadow-xl shadow-[#163172]/20"
+            className="flex-[2] h-14 rounded-2xl shadow-xl shadow-[#022C22]/20"
           >
             Apply Filters
           </Button>

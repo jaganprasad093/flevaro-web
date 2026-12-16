@@ -33,7 +33,7 @@ export default function TextField({
         )}
         <input
           className={clsx(
-            "w-full h-[48px] rounded-[14px] bg-white text-[15px] text-[#0D1B3E] outline-none transition-all duration-200 placeholder:text-gray-400",
+            "w-full h-[48px] rounded-[14px] bg-white text-[15px] text-[#022C22] outline-none transition-all duration-200 placeholder:text-gray-400",
             icon ? "pl-18 pr-4" : "px-4",
             className
           )}

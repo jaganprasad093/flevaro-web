@@ -113,7 +113,7 @@ export const SingleLeadForm: React.FC = () => {
   if (fetchingData) {
     return (
       <div className="flex justify-center items-center h-[300px]">
-        <div className="w-8 h-8 border-4 border-[#163172] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-[#022C22] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -137,7 +137,7 @@ export const SingleLeadForm: React.FC = () => {
 
       <div className="flex flex-col gap-4 mb-6">
         <div>
-          <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Full Name *</label>
+          <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Full Name *</label>
           <TextField
             type="text"
             value={formData.userName}
@@ -151,7 +151,7 @@ export const SingleLeadForm: React.FC = () => {
         </div>
 
         <div>
-          <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Email Address</label>
+          <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Email Address</label>
           <TextField
             type="email"
             value={formData.email}
@@ -165,7 +165,7 @@ export const SingleLeadForm: React.FC = () => {
         </div>
 
         <div className="relative z-20">
-          <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 block">Mobile Number *</label>
+          <label className="text-[12px] font-medium text-[#022C22] mb-1 block">Mobile Number *</label>
           <div className="relative w-full h-[48px] bg-white rounded-[14px] flex items-center transition-all duration-200" style={{ boxShadow: errors.mobileNumber ? '0 0 0 2px #ef4444' : undefined }}>
             <PhoneInput
               country={"in"}
@@ -201,7 +201,7 @@ export const SingleLeadForm: React.FC = () => {
               border-radius: 14px !important;
               font-family: inherit !important;
               font-size: 15px !important;
-              color: #0D1B3E !important;
+              color: #022C22 !important;
               padding-left: 55px !important;
             }
             .phone-input-lead-custom::placeholder {
@@ -220,7 +220,7 @@ export const SingleLeadForm: React.FC = () => {
             .phone-dropdown-lead-custom {
               width: 250px !important;
               border-radius: 12px !important;
-              color: #0D1B3E !important;
+              color: #022C22 !important;
               margin-top: 5px !important;
               z-index: 200 !important;
               box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
@@ -233,12 +233,12 @@ export const SingleLeadForm: React.FC = () => {
 
       <div className="flex flex-col gap-5 mb-8">
         <div>
-          <label className="text-[12px] font-medium text-[#0D1B3E] mb-1 px-1 block">Lead Source *</label>
+          <label className="text-[12px] font-medium text-[#022C22] mb-1 px-1 block">Lead Source *</label>
           <div className="relative w-full h-[48px] bg-white rounded-[14px]">
             <select
               value={formData.leadSource}
               onChange={(e) => setFormData({ ...formData, leadSource: e.target.value })}
-              className="w-full h-full bg-transparent text-[#0D1B3E] appearance-none rounded-[14px] px-4 text-[15px] focus:outline-none transition-all duration-200"
+              className="w-full h-full bg-transparent text-[#022C22] appearance-none rounded-[14px] px-4 text-[15px] focus:outline-none transition-all duration-200"
             >
               <option value="Manual">Manual</option>
               <option value="Facebook">Facebook</option>

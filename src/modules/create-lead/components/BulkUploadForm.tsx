@@ -65,9 +65,9 @@ export const BulkUploadForm: React.FC = () => {
 
       <div
         onClick={() => fileInputRef.current?.click()}
-        className={`bg-[#163172] rounded-[24px] w-full h-[160px] flex flex-col items-center justify-center shadow-sm cursor-pointer hover:bg-[#0D1B3E] transition-colors relative mb-6 group ${file ? 'border-2 border-green-400' : ''}`}
+        className={`bg-[#022C22] rounded-[24px] w-full h-[160px] flex flex-col items-center justify-center shadow-sm cursor-pointer hover:bg-[#022C22] transition-colors relative mb-6 group ${file ? 'border-2 border-green-400' : ''}`}
       >
-        <div className="bg-[#0D1B3E] w-[54px] h-[40px] rounded-xl flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+        <div className="bg-[#022C22] w-[54px] h-[40px] rounded-xl flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
           {file ? <FileText className="text-green-400 w-5 h-5" /> : <CloudUpload className="text-white w-5 h-5" />}
         </div>
         <p className="text-white text-[16px] font-light tracking-wide">
@@ -88,7 +88,7 @@ export const BulkUploadForm: React.FC = () => {
           <label className="flex items-center gap-3 cursor-pointer group">
             <div
               onClick={() => setSkipDuplicates(!skipDuplicates)}
-              className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${skipDuplicates ? 'bg-[#163172] border-[#163172]' : 'border-gray-300 group-hover:border-[#163172]'}`}
+              className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${skipDuplicates ? 'bg-[#022C22] border-[#022C22]' : 'border-gray-300 group-hover:border-[#022C22]'}`}
             >
               {skipDuplicates && <CheckCircle className="w-3.5 h-3.5 text-white" />}
             </div>
@@ -120,7 +120,7 @@ export const BulkUploadForm: React.FC = () => {
         </div>
       )}
 
-      <div className="bg-[#D9E4F2] rounded-3xl p-6 flex flex-col shadow-sm">
+      <div className="bg-[#D1FAE5] rounded-3xl p-6 flex flex-col shadow-sm">
         <div className="flex items-center gap-3 mb-4">
           <AlertCircle className="w-5 h-5 text-black" strokeWidth={1.5} />
           <h3 className="text-[16px] font-semibold text-black tracking-wide">CSV Template Format</h3>

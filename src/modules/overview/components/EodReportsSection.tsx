@@ -41,7 +41,7 @@ export default function EodReportsSection({ eodData }: { eodData: StaffEodSummar
           </Text>
           <p className="text-[12px] text-slate-400 mt-0.5">Today&apos;s end-of-day activity</p>
         </div>
-        <button className="flex items-center gap-2 text-[13px] font-semibold text-[#1C3A76] hover:underline transition-colors">
+        <button className="flex items-center gap-2 text-[13px] font-semibold text-[#064E3B] hover:underline transition-colors">
           View All <ArrowRight size={14} />
         </button>
       </div>
@@ -49,7 +49,7 @@ export default function EodReportsSection({ eodData }: { eodData: StaffEodSummar
       {/* ── Card ── */}
       <div
         className="rounded-3xl overflow-hidden shadow-lg"
-        style={{ background: "linear-gradient(160deg, #1C3A76 0%, #163172 60%, #0f2558 100%)" }}
+        style={{ background: "linear-gradient(160deg, #064E3B 0%, #022C22 60%, #022C22 100%)" }}
       >
         {/* Card inner header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-white/10">

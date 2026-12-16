@@ -22,7 +22,7 @@ export default function AuthPanel({
     <div 
       className={`relative rounded-[10px] ${allowOverflow ? "" : "overflow-hidden"} flex items-center justify-center transform transition-all duration-300 shadow-2xl ${sizeClasses}`}
       style={{
-        background: 'linear-gradient(90deg, #1E56A0 0%, #D6E4F0 100%)',
+        background: 'linear-gradient(90deg, #064E3B 0%, #D1FAE5 100%)',
         boxShadow: '0px 13px 43px 0px #78787838'
       }}
     >
@@ -30,7 +30,7 @@ export default function AuthPanel({
         <DecorativeSphere 
           size="132px" 
           className="top-[-66px] left-[-66px] hidden sm:block" 
-          color="linear-gradient(0deg, rgba(94, 94, 94, 0.1), rgba(94, 94, 94, 0.1)), linear-gradient(90deg, #D6E4F0 0%, #1E56A0 100%)"
+          color="linear-gradient(0deg, rgba(94, 94, 94, 0.1), rgba(94, 94, 94, 0.1)), linear-gradient(90deg, #D1FAE5 0%, #064E3B 100%)"
           backdropBlur="7px"
         />
       )}

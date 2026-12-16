@@ -31,7 +31,7 @@ export const StaffList = ({ staff, selectedId, onSelect }: StaffListProps) => {
               onClick={() => onSelect(member)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all text-left flex-shrink-0 ${
                 isSelected
-                  ? "bg-[#163172] text-white shadow-md"
+                  ? "bg-[#022C22] text-white shadow-md"
                   : "bg-gray-100 text-gray-900 hover:bg-gray-200"
               }`}
             >
@@ -52,7 +52,7 @@ export const StaffList = ({ staff, selectedId, onSelect }: StaffListProps) => {
                 ) : (
                   <div
                     className={`w-full h-full flex items-center justify-center text-[13px] font-bold ${
-                      isSelected ? "text-[#163172]" : "text-gray-400"
+                      isSelected ? "text-[#022C22]" : "text-gray-400"
                     }`}
                   >
                     {member.userName?.charAt(0) || "U"}
@@ -77,7 +77,7 @@ export const StaffList = ({ staff, selectedId, onSelect }: StaffListProps) => {
         })}
       </div>
 
-      <button className="mt-4 self-center bg-[#163172] text-white px-6 py-2 rounded-full font-bold text-[12px] shadow-sm hover:bg-[#0D1B3E] transition-colors flex-shrink-0">
+      <button className="mt-4 self-center bg-[#022C22] text-white px-6 py-2 rounded-full font-bold text-[12px] shadow-sm hover:bg-[#022C22] transition-colors flex-shrink-0">
         View more
       </button>
 

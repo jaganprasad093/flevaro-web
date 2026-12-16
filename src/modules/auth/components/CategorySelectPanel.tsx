@@ -67,12 +67,12 @@ export default function CategorySelectPanel({
                 w-full max-w-[360px] flex items-center gap-[16px] px-[20px] sm:px-[24px] py-[14px] 
                 rounded-[14px] transition-all duration-200 cursor-pointer text-left 
                 shadow-[0_4px_12px_rgba(0,0,0,0.06)] 
-                hover:shadow-[0_6px_20px_rgba(30,86,160,0.12)]
+                hover:shadow-[0_6px_20px_rgba(6,78,59,0.12)]
                 active:scale-[0.98]
                 border-2
                 ${isSelected 
-                  ? "border-[#1E56A0] bg-[#EEF4FB]" 
-                  : "border-transparent hover:border-[#1E56A0] hover:bg-[#EEF4FB]/50"}
+                  ? "border-[#064E3B] bg-[#F3FBF7]" 
+                  : "border-transparent hover:border-[#064E3B] hover:bg-[#F3FBF7]/50"}
               `}
               style={{ 
                 backgroundColor: isSelected ? COLORS.primaryXlight : COLORS.surface,
@@ -80,7 +80,7 @@ export default function CategorySelectPanel({
             >
               <div 
                 className={`flex items-center justify-center flex-shrink-0 p-2 rounded-xl transition-colors duration-200
-                  ${isSelected ? "bg-[#1E56A0]/10" : "bg-gray-50"}
+                  ${isSelected ? "bg-[#064E3B]/10" : "bg-gray-50"}
                 `}
               >
                 {React.cloneElement(cat.icon as React.ReactElement<{ color?: string }>, {

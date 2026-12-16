@@ -1,5 +1,5 @@
-const TOKEN_KEY = "anad_token";
-const USER_KEY = "anad_user";
+const TOKEN_KEY = "flevaro_token";
+const USER_KEY = "flevaro_user";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -34,8 +34,8 @@ export function isAuthenticated(): boolean {
   return !!getToken();
 }
 
-const REMEMBER_ME_KEY = "anad_remember_me";
-const SAVED_ACCOUNTS_KEY = "anad_saved_accounts";
+const REMEMBER_ME_KEY = "flevaro_remember_me";
+const SAVED_ACCOUNTS_KEY = "flevaro_saved_accounts";
 
 export function setRememberMe(value: boolean): void {
   localStorage.setItem(REMEMBER_ME_KEY, String(value));

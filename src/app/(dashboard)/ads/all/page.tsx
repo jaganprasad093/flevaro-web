@@ -119,7 +119,7 @@ function AdCard({ ad, onClick }: { ad: AdCampaign; onClick: () => void }) {
             <div
               className="px-2.5 py-0.5 rounded-full"
               style={{
-                backgroundColor: ad.isLive ? "#DCFCE7" : COLORS.primaryXlight,
+                backgroundColor: ad.isLive ? "#D1FAE5" : COLORS.primaryXlight,
                 color: ad.isLive ? COLORS.success : COLORS.muted,
               }}
             >

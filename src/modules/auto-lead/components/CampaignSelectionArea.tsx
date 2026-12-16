@@ -82,15 +82,15 @@ export const CampaignSelectionArea: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="bg-[#1C3A76]/5 border border-[#1C3A76]/10 rounded-2xl p-3 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-[#1C3A76]/10 flex items-center justify-center text-[#1C3A76] shrink-0">
+        <div className="bg-[#064E3B]/5 border border-[#064E3B]/10 rounded-2xl p-3 flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-[#064E3B]/10 flex items-center justify-center text-[#064E3B] shrink-0">
             <CheckCircle2 className="w-4 h-4" />
           </div>
           <div>
-            <Text className="text-[#1C3A76]/75 block uppercase tracking-wider" style={{ fontSize: '10px' }}>
+            <Text className="text-[#064E3B]/75 block uppercase tracking-wider" style={{ fontSize: '10px' }}>
               Selected
             </Text>
-            <Text weight="bold" className="text-[#1C3A76] block" style={{ fontSize: '13px' }}>
+            <Text weight="bold" className="text-[#064E3B] block" style={{ fontSize: '13px' }}>
               {selectedCount} Ads Included
             </Text>
           </div>
@@ -124,8 +124,8 @@ export const CampaignSelectionArea: React.FC<Props> = ({
             <div
               className={`w-5 h-5 rounded-[6px] flex-shrink-0 flex items-center justify-center transition-all ${
                 isAllFilteredSelected
-                  ? 'bg-[#1C3A76]'
-                  : 'border-2 border-gray-300 bg-white hover:border-[#1C3A76]/50'
+                  ? 'bg-[#064E3B]'
+                  : 'border-2 border-gray-300 bg-white hover:border-[#064E3B]/50'
               } ${filteredCampaigns.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}`}
             >
               {isAllFilteredSelected && (
@@ -159,14 +159,14 @@ export const CampaignSelectionArea: React.FC<Props> = ({
             <button
               onClick={() => setActiveFilter('selected')}
               className={`px-3 py-1 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeFilter === 'selected' ? 'bg-white text-[#1C3A76] shadow-xs' : 'text-gray-500 hover:text-gray-800'
+                activeFilter === 'selected' ? 'bg-white text-[#064E3B] shadow-xs' : 'text-gray-500 hover:text-gray-800'
               }`}
             >
               Selected
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
                   activeFilter === 'selected'
-                    ? 'bg-[#1C3A76]/10 text-[#1C3A76]'
+                    ? 'bg-[#064E3B]/10 text-[#064E3B]'
                     : 'bg-gray-200/60 text-gray-500'
                 }`}
               >
@@ -199,7 +199,7 @@ export const CampaignSelectionArea: React.FC<Props> = ({
               placeholder="Search active ads..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded-xl py-2 pl-8 pr-4 text-[12.5px] focus:outline-none focus:border-[#1C3A76] text-black shadow-xs focus:ring-1 focus:ring-[#1C3A76]"
+              className="w-full bg-white border border-gray-200 rounded-xl py-2 pl-8 pr-4 text-[12.5px] focus:outline-none focus:border-[#064E3B] text-black shadow-xs focus:ring-1 focus:ring-[#064E3B]"
             />
             <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
           </div>
@@ -261,8 +261,8 @@ export const CampaignSelectionArea: React.FC<Props> = ({
 
       {!compact && showScrollHint && filteredCampaigns.length > 4 && (
         <div className="flex justify-center shrink-0 mt-2 animate-bounce opacity-70">
-          <button className="w-6 h-6 bg-[#E8EEF5] rounded-full flex items-center justify-center hover:bg-[#D4E0F0] transition-colors pointer-events-none">
-            <ArrowDown className="w-3.5 h-3.5 text-[#1C3A76]" strokeWidth={3} />
+          <button className="w-6 h-6 bg-[#F3FBF7] rounded-full flex items-center justify-center hover:bg-[#D1FAE5] transition-colors pointer-events-none">
+            <ArrowDown className="w-3.5 h-3.5 text-[#064E3B]" strokeWidth={3} />
           </button>
         </div>
       )}

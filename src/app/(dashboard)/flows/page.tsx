@@ -155,7 +155,7 @@ export default function FlowsPage() {
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
-                <h3 className="mt-3 font-semibold text-slate-900 leading-tight group-hover:text-indigo-600 transition-colors">
+                <h3 className="mt-3 font-semibold text-slate-900 leading-tight group-hover:text-green-600 transition-colors">
                   {flow.name}
                 </h3>
                 <p className="mt-1.5 text-xs text-slate-500 line-clamp-2">
@@ -209,7 +209,7 @@ export default function FlowsPage() {
                       onClick={() => setSelectedTemplate(tpl.slug)}
                       className={`flex flex-col justify-between rounded-xl border p-4 cursor-pointer transition-all ${
                         selectedTemplate === tpl.slug
-                          ? "border-indigo-600 bg-indigo-50/30 ring-2 ring-indigo-500/20"
+                          ? "border-green-600 bg-green-50/30 ring-2 ring-green-500/20"
                           : "border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
                       }`}
                     >
@@ -228,7 +228,7 @@ export default function FlowsPage() {
                     onClick={() => setSelectedTemplate(null)}
                     className={`flex flex-col justify-between rounded-xl border p-4 cursor-pointer transition-all ${
                       selectedTemplate === null
-                        ? "border-indigo-600 bg-indigo-50/30 ring-2 ring-indigo-500/20"
+                        ? "border-green-600 bg-green-50/30 ring-2 ring-green-500/20"
                         : "border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
                     }`}
                   >

@@ -232,11 +232,11 @@ export default function TeamsPage() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="bg-slate-50 rounded-[16px] p-4 flex flex-col gap-1 transition-colors group-hover:bg-blue-50/30" style={{ border: `1px solid ${COLORS.primaryXlight}` }}>
+                    <div className="bg-slate-50 rounded-[16px] p-4 flex flex-col gap-1 transition-colors group-hover:bg-green-50/30" style={{ border: `1px solid ${COLORS.primaryXlight}` }}>
                       <Text size="xs" weight="medium" style={{ color: COLORS.muted }}>Manager</Text>
                       <Text size="sm" weight="bold" className="line-clamp-1" style={{ color: COLORS.text }}>{team.manager?.userName || 'Unassigned'}</Text>
                     </div>
-                    <div className="bg-slate-50 rounded-[16px] p-4 flex flex-col gap-1 transition-colors group-hover:bg-blue-50/30" style={{ border: `1px solid ${COLORS.primaryXlight}` }}>
+                    <div className="bg-slate-50 rounded-[16px] p-4 flex flex-col gap-1 transition-colors group-hover:bg-green-50/30" style={{ border: `1px solid ${COLORS.primaryXlight}` }}>
                       <Text size="xs" weight="medium" style={{ color: COLORS.muted }}>Team Leader</Text>
                       <Text size="sm" weight="bold" className="line-clamp-1" style={{ color: COLORS.text }}>
                         {team.teamLeaders && team.teamLeaders.length > 0

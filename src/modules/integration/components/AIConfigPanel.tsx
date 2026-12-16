@@ -252,7 +252,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
   // ── Render ─────────────────────────────────────────────────────────
   return (
     <div
-      className={`flex h-full w-full flex-col gap-4 p-4 shadow-[0_18px_34px_rgba(35,58,120,0.18)] lg:p-5 xl:pl-[40px] animate-slide-up-fade ${roundedClass}`}
+      className={`flex h-full w-full flex-col gap-4 p-4 shadow-[0_18px_34px_rgba(2,44,34,0.18)] lg:p-5 xl:pl-[40px] animate-slide-up-fade ${roundedClass}`}
       style={{
         backgroundColor: COLORS.primary,
         transition: 'background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -262,13 +262,13 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
       <div className="rounded-[24px] bg-[#E2E8F0] px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
         <div className="flex items-center gap-4">
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_8px_18px_rgba(35,58,120,0.25)]"
-            style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)' }}
+            className="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_8px_18px_rgba(2,44,34,0.25)]"
+            style={{ background: 'linear-gradient(135deg, #064E3B 0%, #059669 100%)' }}
           >
             <Bot className="h-6 w-6 text-white" />
           </div>
           <div className="flex-1">
-            <Text as="h2" weight="bold" style={{ fontSize: '17px', lineHeight: '1.25' }} className="text-[#0D1B3E]">
+            <Text as="h2" weight="bold" style={{ fontSize: '17px', lineHeight: '1.25' }} className="text-[#022C22]">
               AI Auto Responder
             </Text>
             <Text className="text-[#64748B]" size="xs" weight="medium">
@@ -300,7 +300,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                 }
               }}
               title={isEnabled ? 'Disable AI Responder' : 'Enable AI Responder'}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isEnabled ? 'bg-violet-600' : 'bg-[#CBD5E1]'
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isEnabled ? 'bg-green-600' : 'bg-[#CBD5E1]'
                 }`}
             >
               <span
@@ -324,7 +324,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
         <div className="mt-3 flex items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${isConnected
-              ? 'bg-violet-100 text-violet-700'
+              ? 'bg-green-100 text-green-700'
               : 'bg-[#F1F5F9] text-[#94A3B8]'
               }`}
           >
@@ -351,7 +351,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
 
           {/* Active model badge */}
           {isConnected && model && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-semibold text-indigo-600">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-[11px] font-semibold text-green-600">
               <Cpu className="h-3 w-3" />
               {model}
             </span>
@@ -361,14 +361,14 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
 
       {loading ? (
         <div className="flex items-center justify-center rounded-[22px] bg-[#E2E8F0] px-4 py-8">
-          <Loader2 className="h-5 w-5 animate-spin text-violet-600" />
+          <Loader2 className="h-5 w-5 animate-spin text-green-600" />
           <Text size="sm" className="ml-2 text-[#64748B]">Loading configuration...</Text>
         </div>
       ) : (
         <>
           {/* ── Provider selector ─────────────────────────────────── */}
           <div className="rounded-[22px] bg-[#E2E8F0] px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
-            <Text size="xs" weight="semibold" className="text-[#0D1B3E] mb-3 ml-1 flex items-center gap-1.5">
+            <Text size="xs" weight="semibold" className="text-[#022C22] mb-3 ml-1 flex items-center gap-1.5">
               <Brain className="h-3.5 w-3.5" />
               AI Provider
             </Text>
@@ -379,8 +379,8 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                   key={p}
                   onClick={() => handleProviderChange(p)}
                   className={`rounded-[14px] px-3 py-2.5 text-[12px] font-semibold transition-all border-2 ${provider === p
-                    ? 'border-violet-500 bg-white text-violet-700 shadow-[0_4px_12px_rgba(124,58,237,0.18)]'
-                    : 'border-transparent bg-white/60 text-[#64748B] hover:bg-white hover:text-[#0D1B3E]'
+                    ? 'border-green-500 bg-white text-green-700 shadow-[0_4px_12px_rgba(6,78,59,0.18)]'
+                    : 'border-transparent bg-white/60 text-[#64748B] hover:bg-white hover:text-[#022C22]'
                     }`}
                 >
                   {p === 'none' ? '🚫 None' : p === 'gemini' ? '✨ Gemini' : '🤖 OpenAI'}
@@ -398,7 +398,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
           {/* ── Model selector ────────────────────────────────────── */}
           {provider !== 'none' && (
             <div className="rounded-[22px] bg-[#E2E8F0] px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
-              <Text size="xs" weight="semibold" className="text-[#0D1B3E] mb-3 ml-1 flex items-center gap-1.5">
+              <Text size="xs" weight="semibold" className="text-[#022C22] mb-3 ml-1 flex items-center gap-1.5">
                 <Cpu className="h-3.5 w-3.5" />
                 Model
               </Text>
@@ -410,12 +410,12 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                     id={`ai-model-${m.value}`}
                     onClick={() => setModel(m.value)}
                     className={`relative rounded-[14px] px-3 py-2.5 text-left transition-all border-2 ${model === m.value
-                        ? 'border-violet-500 bg-white shadow-[0_4px_12px_rgba(124,58,237,0.18)]'
+                        ? 'border-green-500 bg-white shadow-[0_4px_12px_rgba(6,78,59,0.18)]'
                         : 'border-transparent bg-white/60 hover:bg-white'
                       }`}
                   >
                     <span
-                      className={`block text-[12px] font-semibold leading-tight ${model === m.value ? 'text-violet-700' : 'text-[#374151]'
+                      className={`block text-[12px] font-semibold leading-tight ${model === m.value ? 'text-green-700' : 'text-[#374151]'
                         }`}
                     >
                       {m.label}
@@ -423,7 +423,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                     {m.badge && (
                       <span
                         className={`mt-1 inline-block rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${model === m.value
-                            ? 'bg-violet-100 text-violet-600'
+                            ? 'bg-green-100 text-green-600'
                             : 'bg-[#E2E8F0] text-[#94A3B8]'
                           }`}
                       >
@@ -439,11 +439,11 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
           {/* ── API Key input ─────────────────────────────────────── */}
           {provider !== 'none' && (
             <div className="rounded-[22px] bg-[#E2E8F0] px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
-              <Text size="xs" weight="semibold" className="text-[#0D1B3E] mb-2 ml-1 flex items-center gap-1.5">
+              <Text size="xs" weight="semibold" className="text-[#022C22] mb-2 ml-1 flex items-center gap-1.5">
                 <Key className="h-3.5 w-3.5" />
                 {PROVIDER_INFO[provider].label} API Key
               </Text>
-              <div className="relative rounded-[14px] bg-white border border-transparent focus-within:border-violet-300 transition-all">
+              <div className="relative rounded-[14px] bg-white border border-transparent focus-within:border-green-300 transition-all">
                 <input
                   id="ai-api-key"
                   type={showKey ? 'text' : 'password'}
@@ -468,8 +468,8 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
             {/* Mode selection: Same vs Separate prompts */}
             <div className="flex items-center justify-between mb-3 border-b border-[#CBD5E1] pb-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-violet-600" />
-                <Text size="xs" weight="semibold" className="text-[#0D1B3E]">
+                <Sparkles className="h-4 w-4 text-green-600" />
+                <Text size="xs" weight="semibold" className="text-[#022C22]">
                   System Prompt Mode
                 </Text>
               </div>
@@ -480,7 +480,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                   onClick={() => setUseSamePrompt(true)}
                   className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all ${
                     useSamePrompt
-                      ? 'bg-violet-600 text-white shadow-sm'
+                      ? 'bg-green-600 text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -491,7 +491,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                   onClick={() => setUseSamePrompt(false)}
                   className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all ${
                     !useSamePrompt
-                      ? 'bg-violet-600 text-white shadow-sm'
+                      ? 'bg-green-600 text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -511,7 +511,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                     {systemPrompt.length}/{MAX_PROMPT_CHARS}
                   </span>
                 </div>
-                <div className="rounded-[14px] bg-white border border-transparent focus-within:border-violet-300 transition-all">
+                <div className="rounded-[14px] bg-white border border-transparent focus-within:border-green-300 transition-all">
                   <textarea
                     id="ai-system-prompt"
                     value={systemPrompt}
@@ -544,7 +544,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                       onClick={() => setPromptTab('instagram')}
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                         promptTab === 'instagram'
-                          ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-sm'
+                          ? 'bg-gradient-to-r from-green-600 to-pink-600 text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -570,7 +570,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                     />
                   </div>
                 ) : (
-                  <div className="rounded-[14px] bg-white border border-transparent focus-within:border-purple-400 transition-all">
+                  <div className="rounded-[14px] bg-white border border-transparent focus-within:border-green-400 transition-all">
                     <textarea
                       id="ai-system-prompt-ig"
                       value={instagramSystemPrompt}
@@ -588,7 +588,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
             {/* Ask for contact number on Instagram option */}
             <div className="mt-3 pt-3 border-t border-slate-300/60 flex items-center justify-between">
               <div>
-                <Text size="xs" weight="semibold" className="text-[#0D1B3E]">
+                <Text size="xs" weight="semibold" className="text-[#022C22]">
                   Ask for Contact/WhatsApp Number on Instagram
                 </Text>
                 <p className="text-[11px] text-[#64748B]">
@@ -599,7 +599,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                 type="button"
                 onClick={() => setAskContactNumber(v => !v)}
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                  askContactNumber ? 'bg-purple-600' : 'bg-[#CBD5E1]'
+                  askContactNumber ? 'bg-green-600' : 'bg-[#CBD5E1]'
                 }`}
               >
                 <span
@@ -618,7 +618,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
               onClick={handleSave}
               disabled={saving || systemPrompt.length > MAX_PROMPT_CHARS}
               className="flex-1 h-[44px] rounded-full text-[14px] font-bold transition-all disabled:opacity-70"
-              style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #064E3B 0%, #059669 100%)' }}
             >
               {saving ? (
                 <div className="flex items-center gap-2">
@@ -669,7 +669,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                 <div className="flex flex-col gap-2 px-4 py-3 max-h-[260px] overflow-y-auto">
                   {chatHistory.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-6 gap-2 text-center">
-                      <Bot className="h-8 w-8 text-violet-300" />
+                      <Bot className="h-8 w-8 text-green-300" />
                       <Text size="xs" className="text-[#94A3B8]">
                         Type a message to test how your AI will respond
                       </Text>
@@ -682,7 +682,7 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                       >
                         <div
                           className={`max-w-[80%] rounded-[14px] px-3 py-2 text-[12px] leading-relaxed ${msg.role === 'user'
-                            ? 'bg-violet-600 text-white rounded-br-[4px]'
+                            ? 'bg-green-600 text-white rounded-br-[4px]'
                             : 'bg-white text-[#374151] shadow-sm rounded-bl-[4px]'
                             }`}
                         >
@@ -696,9 +696,9 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                     <div className="flex justify-start">
                       <div className="rounded-[14px] rounded-bl-[4px] bg-white px-4 py-3 shadow-sm">
                         <div className="flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-violet-400 animate-bounce" style={{ animationDelay: '0ms' }} />
-                          <span className="h-2 w-2 rounded-full bg-violet-400 animate-bounce" style={{ animationDelay: '150ms' }} />
-                          <span className="h-2 w-2 rounded-full bg-violet-400 animate-bounce" style={{ animationDelay: '300ms' }} />
+                          <span className="h-2 w-2 rounded-full bg-green-400 animate-bounce" style={{ animationDelay: '0ms' }} />
+                          <span className="h-2 w-2 rounded-full bg-green-400 animate-bounce" style={{ animationDelay: '150ms' }} />
+                          <span className="h-2 w-2 rounded-full bg-green-400 animate-bounce" style={{ animationDelay: '300ms' }} />
                         </div>
                       </div>
                     </div>
@@ -716,12 +716,12 @@ export const AIConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
                     onKeyDown={handleTestKeyDown}
                     placeholder="Type a test message…"
                     disabled={testLoading}
-                    className="flex-1 rounded-[12px] bg-white px-3 py-2 text-[12px] text-[#374151] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-violet-300 disabled:opacity-50"
+                    className="flex-1 rounded-[12px] bg-white px-3 py-2 text-[12px] text-[#374151] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-green-300 disabled:opacity-50"
                   />
                   <button
                     onClick={handleTestSend}
                     disabled={testLoading || !testInput.trim()}
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-white transition-all hover:bg-violet-700 disabled:opacity-50"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-green-600 text-white transition-all hover:bg-green-700 disabled:opacity-50"
                   >
                     {testLoading ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />

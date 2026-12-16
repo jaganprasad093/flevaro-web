@@ -110,7 +110,7 @@ export default function OverviewPage() {
             <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white flex-shrink-0 group-hover:scale-105 transition-transform" style={{ backgroundColor: COLORS.primaryDark }}>
               {role.icon}
             </div>
-            <Text as="span" size="sm" weight="semibold" className="truncate transition-colors group-hover:text-[#1C3A76]" style={{ color: COLORS.text }}>
+            <Text as="span" size="sm" weight="semibold" className="truncate transition-colors group-hover:text-[#064E3B]" style={{ color: COLORS.text }}>
               {role.name}
             </Text>
           </Link>

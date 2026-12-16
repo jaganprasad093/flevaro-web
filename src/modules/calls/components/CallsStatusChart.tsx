@@ -42,8 +42,8 @@ export const CallsStatusChart = ({ analytics }: { analytics: CallAnalyticsRespon
       <div
         className="relative w-full rounded-[28px] overflow-hidden mb-6 flex-1 flex flex-col pt-8 pb-4"
         style={{
-          background: "linear-gradient(145deg, #e8f2fb 0%, #d0e4f6 40%, #c4d9f0 100%)",
-          boxShadow: "inset 0 2px 8px rgba(30,86,160,0.08), 0 4px 24px rgba(30,86,160,0.10)",
+          background: "linear-gradient(145deg, #F3FBF7 0%, #D1FAE5 40%, #A7F3D0 100%)",
+          boxShadow: "inset 0 2px 8px rgba(6,78,59,0.08), 0 4px 24px rgba(6,78,59,0.10)",
           minHeight: "280px"
         }}
       >
@@ -60,11 +60,11 @@ export const CallsStatusChart = ({ analytics }: { analytics: CallAnalyticsRespon
           <div className="absolute inset-0 flex flex-col justify-between pt-2 pb-8 pointer-events-none px-4 sm:px-8">
             {gridLines.map((percent, i) => (
               <div key={i} className="w-full flex items-center h-0">
-                <div className="w-full border-t border-dashed" style={{ borderColor: "rgba(30,86,160,0.15)" }} />
+                <div className="w-full border-t border-dashed" style={{ borderColor: "rgba(6,78,59,0.15)" }} />
               </div>
             ))}
             {/* Baseline */}
-            <div className="w-full border-t" style={{ borderColor: "rgba(30,86,160,0.3)" }} />
+            <div className="w-full border-t" style={{ borderColor: "rgba(6,78,59,0.3)" }} />
           </div>
 
           {/* Columns */}
@@ -84,11 +84,11 @@ export const CallsStatusChart = ({ analytics }: { analytics: CallAnalyticsRespon
                   className={`absolute bottom-full mb-2 flex flex-col items-center transition-all duration-200 pointer-events-none z-20 ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
                   style={{ left: "50%", transform: "translateX(-50%)" }}
                 >
-                  <div className="bg-[#163172] text-white text-[10px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-lg">
+                  <div className="bg-[#022C22] text-white text-[10px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-lg">
                     {stat.count} calls
                   </div>
                   {/* Tooltip arrow */}
-                  <div className="w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent" style={{ borderTopColor: "#163172" }} />
+                  <div className="w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent" style={{ borderTopColor: "#022C22" }} />
                 </div>
 
                 {/* Bar */}
@@ -139,7 +139,7 @@ export const CallsStatusChart = ({ analytics }: { analytics: CallAnalyticsRespon
           <div 
             key={idx} 
             className="flex items-center gap-2.5 p-1.5 rounded-lg transition-colors cursor-default"
-            style={{ backgroundColor: hoveredIdx === idx ? 'rgba(30,86,160,0.06)' : 'transparent' }}
+            style={{ backgroundColor: hoveredIdx === idx ? 'rgba(6,78,59,0.06)' : 'transparent' }}
             onMouseEnter={() => setHoveredIdx(idx)}
             onMouseLeave={() => setHoveredIdx(null)}
           >

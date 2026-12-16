@@ -35,8 +35,8 @@ function ActionLink({
     "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition-all duration-200";
   const styles =
     variant === "primary"
-      ? "bg-[#163172] text-white hover:bg-[#0D1B3E]"
-      : "bg-[#1E56A0] text-white hover:bg-[#163172]";
+      ? "bg-[#022C22] text-white hover:bg-[#022C22]"
+      : "bg-[#064E3B] text-white hover:bg-[#022C22]";
 
   return (
     <Link href={href} className={`${base} ${styles}`}>
@@ -96,7 +96,7 @@ export default function ProfileMenu() {
   const isTeamLeader = role === "Team Leader";
   const isStaff = role === "Staff Member";
 
-  const avatarSrc = user?.avatar ? `${user.avatar}` : "/login/login.png";
+  const avatarSrc = user?.avatar ? `${user.avatar}` : "/login/03-app-icon.svg";
   const orgName = user?.organization?.organizationName;
 
   const generalLinks: QuickLink[] = [
@@ -210,7 +210,7 @@ export default function ProfileMenu() {
           >
             <AuthImage
               src={avatarSrc}
-              fallbackSrc="/login/login.png"
+              fallbackSrc="/login/03-app-icon.svg"
               alt={user?.userName || "Profile image"}
               className="h-full w-full object-cover"
             />

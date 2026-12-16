@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { api } from "@/core/api/axios";
-import type { AnadMessageTemplate } from "../types";
+import type { FlevaroMessageTemplate } from "../types";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -25,7 +25,7 @@ interface TemplatePickerProps {
 }
 
 export function TemplatePicker({ open, onOpenChange, onSelect }: TemplatePickerProps) {
-  const [templates, setTemplates] = useState<AnadMessageTemplate[]>([]);
+  const [templates, setTemplates] = useState<FlevaroMessageTemplate[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
   const [newTitle, setNewTitle] = useState("");
@@ -89,7 +89,7 @@ export function TemplatePicker({ open, onOpenChange, onSelect }: TemplatePickerP
     }
   };
 
-  const handleSelect = (template: AnadMessageTemplate) => {
+  const handleSelect = (template: FlevaroMessageTemplate) => {
     onSelect(template.message);
     onOpenChange(false);
   };

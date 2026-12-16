@@ -220,7 +220,7 @@ export const LeadSummaryCard: React.FC<{ lead: Lead; onRefresh?: () => void }> =
             label="Status"
             value={leadStatus}
             icon={<Flag className="w-5 h-5 " />}
-            valueColor={leadStatus.toLowerCase() === 'enrolled' || leadStatus.toLowerCase() === 'closed' ? '#16A34A' : '#1C3A76'}
+            valueColor={leadStatus.toLowerCase() === 'enrolled' || leadStatus.toLowerCase() === 'closed' ? '#059669' : '#064E3B'}
           />
           <InfoItem
             label="Phone"
@@ -282,7 +282,7 @@ export const LeadSummaryCard: React.FC<{ lead: Lead; onRefresh?: () => void }> =
               <select
                 value={staffToAssign}
                 onChange={(e) => setStaffToAssign(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-[14px] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#1C3A76]/20 focus:border-[#1C3A76] outline-none transition-all"
+                className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-[14px] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B] outline-none transition-all"
               >
                 <option value="">Select a staff member</option>
                 {staffMembers.map(staff => (
@@ -338,7 +338,7 @@ export const LeadSummaryCard: React.FC<{ lead: Lead; onRefresh?: () => void }> =
             </div>
 
             <div className="p-5 space-y-4">
-              <p className="text-[13px] text-[#5A7190] leading-relaxed">
+              <p className="text-[13px] text-[#3D6B59] leading-relaxed">
                 Are you sure you want to delete <span className="font-semibold text-gray-900">{leadName}</span>? This action cannot be undone and will permanently remove all associated activities and follow-ups.
               </p>
 
@@ -351,10 +351,10 @@ export const LeadSummaryCard: React.FC<{ lead: Lead; onRefresh?: () => void }> =
                   className="mt-0.5 h-4 w-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500 accent-rose-600 cursor-pointer disabled:cursor-not-allowed"
                 />
                 <div className="text-xs">
-                  <span className="font-semibold text-[#0D1B3E] block">
+                  <span className="font-semibold text-[#022C22] block">
                     Delete duplicate leads also
                   </span>
-                  <span className="text-[#5A7190] leading-normal block mt-0.5">
+                  <span className="text-[#3D6B59] leading-normal block mt-0.5">
                     Also remove all duplicate records linked to this lead across your organization.
                   </span>
                 </div>

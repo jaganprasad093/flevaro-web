@@ -30,7 +30,7 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { step: "01", text: "Download the ANAD Call Monitor APK on your Android device." },
+  { step: "01", text: "Download the Flevaro Call Monitor APK on your Android device." },
   { step: "02", text: "Open the app and sign in with your CRM credentials." },
   { step: "03", text: "Grant the required permissions for call recording and microphone." },
   { step: "04", text: "The app will run in the background and auto-sync all call data." },
@@ -55,7 +55,7 @@ export function CallMonitorView() {
             Install Call Monitor
           </Text>
           <Text size="custom" className="text-[14px] mt-1" style={{ color: COLORS.muted }}>
-            Auto-record and sync your calls with ANAD CRM
+            Auto-record and sync your calls with Flevaro
           </Text>
         </div>
       </div>
@@ -67,7 +67,7 @@ export function CallMonitorView() {
       >
         <div className="flex-1 text-white flex flex-col gap-3">
           <Text as="h2" size="custom" weight="bold" className="text-[22px] md:text-[26px] leading-snug text-white">
-            ANAD Call Monitor
+            Flevaro Call Monitor
           </Text>
           <Text size="custom" className="text-[14px] text-white/80 leading-relaxed max-w-sm">
             The companion Android app that keeps all your team&apos;s call records perfectly synced with the CRM — automatically.

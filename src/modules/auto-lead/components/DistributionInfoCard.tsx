@@ -2,7 +2,7 @@ import React from "react";
 
 export const DistributionInfoCard: React.FC = () => {
   return (
-    <div className="bg-[#2B5299] rounded-2xl w-full h-[180px] flex flex-col overflow-hidden shadow-sm relative">
+    <div className="bg-[#064E3B] rounded-2xl w-full h-[180px] flex flex-col overflow-hidden shadow-sm relative">
       <div className="p-5 flex-1 pr-10">
         <h3 className="text-white text-[15px] font-medium mb-4 tracking-wide">How The Smart Distribution Works</h3>
         <ul className="space-y-4">

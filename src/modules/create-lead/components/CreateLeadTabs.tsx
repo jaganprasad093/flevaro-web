@@ -13,8 +13,8 @@ export const CreateLeadTabs: React.FC<Props> = ({ activeTab, onTabChange }) => {
         onClick={() => onTabChange('single')}
         className={`flex items-center gap-2 px-6 py-3 rounded-2xl text-[15px] font-medium transition-colors shadow-sm ${
           activeTab === 'single' 
-            ? 'bg-[#163172] text-white' 
-            : 'bg-[#2B5299] text-white/90 hover:bg-[#163172]'
+            ? 'bg-[#022C22] text-white' 
+            : 'bg-[#064E3B] text-white/90 hover:bg-[#022C22]'
         }`}
       >
         <UserPlus className="w-5 h-5" />
@@ -25,8 +25,8 @@ export const CreateLeadTabs: React.FC<Props> = ({ activeTab, onTabChange }) => {
         onClick={() => onTabChange('bulk')}
         className={`flex items-center gap-2 px-6 py-3 rounded-2xl text-[15px] font-medium transition-colors shadow-sm ${
           activeTab === 'bulk' 
-            ? 'bg-[#163172] text-white' 
-            : 'bg-[#2B5299] text-white/90 hover:bg-[#163172]'
+            ? 'bg-[#022C22] text-white' 
+            : 'bg-[#064E3B] text-white/90 hover:bg-[#022C22]'
         }`}
       >
         <CloudUpload className="w-5 h-5" />

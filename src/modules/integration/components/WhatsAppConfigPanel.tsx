@@ -195,7 +195,7 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
 
   return (
     <div
-      className={`flex h-full w-full flex-col gap-4 p-4 shadow-[0_18px_34px_rgba(35,58,120,0.18)] lg:p-5 xl:pl-[40px] animate-slide-up-fade ${roundedClass}`}
+      className={`flex h-full w-full flex-col gap-4 p-4 shadow-[0_18px_34px_rgba(2,44,34,0.18)] lg:p-5 xl:pl-[40px] animate-slide-up-fade ${roundedClass}`}
       style={{
         backgroundColor: COLORS.primary,
         transition: 'background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -205,13 +205,13 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
       <div className="rounded-[24px] bg-[#E2E8F0] px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
         <div className="flex items-center gap-4">
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_8px_18px_rgba(35,58,120,0.25)]"
+            className="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_8px_18px_rgba(2,44,34,0.25)]"
             style={{ backgroundColor: COLORS.primary }}
           >
             <img src="/whatsapp.png" alt="WhatsApp" className="h-7 w-7 object-contain" />
           </div>
           <div className="flex-1">
-            <Text as="h2" weight="bold" style={{ fontSize: '17px', lineHeight: '1.25' }} className="text-[#0D1B3E]">
+            <Text as="h2" weight="bold" style={{ fontSize: '17px', lineHeight: '1.25' }} className="text-[#022C22]">
               WhatsApp Business
             </Text>
             <Text className="text-[#64748B]" size="xs" weight="medium">
@@ -231,14 +231,14 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
       {/* Connected Accounts */}
       {fetchingAccounts ? (
         <div className="flex items-center justify-center rounded-[22px] bg-[#E2E8F0] px-4 py-6">
-          <Loader2 className="h-5 w-5 animate-spin text-[#0D1B3E]" />
+          <Loader2 className="h-5 w-5 animate-spin text-[#022C22]" />
           <Text size="sm" className="ml-2 text-[#64748B]">Loading accounts...</Text>
         </div>
       ) : accounts.length > 0 ? (
         <div className="rounded-[22px] bg-[#E2E8F0] px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
           <div className="flex items-center gap-2 mb-3">
             <Wifi className="h-4 w-4 text-green-600" />
-            <Text weight="bold" className="text-[#0D1B3E]" style={{ fontSize: '14px' }}>
+            <Text weight="bold" className="text-[#022C22]" style={{ fontSize: '14px' }}>
               Connected Accounts ({accounts.length})
             </Text>
           </div>
@@ -254,11 +254,11 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <Text weight="semibold" className="text-[#0D1B3E]" size="sm">
+                      <Text weight="semibold" className="text-[#022C22]" size="sm">
                         {account.displayPhoneNumber}
                       </Text>
                       {account.tokenType === 'embedded_signup' && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700">
                           <ShieldCheck className="h-3 w-3" /> Verified
                         </span>
                       )}
@@ -293,7 +293,7 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
           <button
             onClick={handleConnect}
             disabled={loading || !sdkReady}
-            className="mt-3 w-full flex items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-[#CBD5E1] bg-transparent py-2.5 text-[13px] font-semibold text-[#64748B] transition-all hover:border-[#0D1B3E] hover:text-[#0D1B3E] disabled:opacity-50"
+            className="mt-3 w-full flex items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-[#CBD5E1] bg-transparent py-2.5 text-[13px] font-semibold text-[#64748B] transition-all hover:border-[#022C22] hover:text-[#022C22] disabled:opacity-50"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
             Add Another Account
@@ -307,7 +307,7 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
               <WifiOff className="h-7 w-7 text-green-600" />
             </div>
             <div>
-              <Text weight="bold" className="text-[#0D1B3E]" style={{ fontSize: '15px' }}>
+              <Text weight="bold" className="text-[#022C22]" style={{ fontSize: '15px' }}>
                 Not connected yet
               </Text>
               <Text size="xs" className="text-[#64748B] mt-0.5">
@@ -369,7 +369,7 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
               { label: 'Permanent Access Token', value: manualToken, set: setManualToken, placeholder: 'EAA...', isPassword: true },
             ].map(({ label, value, set, placeholder, isPassword }) => (
               <div key={label}>
-                <Text size="xs" weight="semibold" className="text-[#0D1B3E] mb-1 ml-1">{label}</Text>
+                <Text size="xs" weight="semibold" className="text-[#022C22] mb-1 ml-1">{label}</Text>
                 <div className="rounded-[12px] bg-white px-4 py-1.5 border border-transparent focus-within:border-gray-200 transition-all">
                   <input
                     type={isPassword ? 'password' : 'text'}
@@ -404,10 +404,10 @@ export const WhatsAppConfigPanel: React.FC<Props> = ({ activeIndex, total }) => 
             className="flex items-center justify-between rounded-[16px] bg-[#E2E8F0] px-4 py-3 text-left shadow-[0_8px_18px_rgba(15,23,42,0.06)] transition-all hover:bg-[#D4DEE9] group"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0D1B3E] group-hover:scale-110 transition-transform">
+              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#022C22] group-hover:scale-110 transition-transform">
                 <Text weight="bold" className="text-white" size="custom" style={{ fontSize: '10px' }}>?</Text>
               </div>
-              <Text weight="semibold" className="text-[#0D1B3E]" size="xs">{topic.label}</Text>
+              <Text weight="semibold" className="text-[#022C22]" size="xs">{topic.label}</Text>
             </div>
             <ExternalLink className="h-3.5 w-3.5 text-[#64748B]" />
           </a>

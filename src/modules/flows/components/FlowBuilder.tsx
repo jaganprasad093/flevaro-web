@@ -108,7 +108,7 @@ export function FlowBuilder() {
         <button
           onClick={() => setShowAddMenu((v) => !v)}
           style={{
-            background: "#4f46e5",
+            background: "#059669",
             color: "#fff",
             border: "none",
             borderRadius: 10,
@@ -209,7 +209,7 @@ const NodeCard = ({
             {!isEntry && (
               <button
                 onClick={onSetEntry}
-                style={{ fontSize: 12, color: "#4f46e5", background: "#eef2ff", border: "none", borderRadius: 6, padding: "5px 12px", cursor: "pointer", fontWeight: 600 }}
+                style={{ fontSize: 12, color: "#059669", background: "#F3FBF7", border: "none", borderRadius: 6, padding: "5px 12px", cursor: "pointer", fontWeight: 600 }}
               >
                 Set as entry
               </button>
@@ -283,15 +283,15 @@ function TriggerPanel() {
               placeholder="Type a keyword and press Enter"
               style={{ ...inputStyle, flex: 1 }}
             />
-            <button onClick={addKeyword} style={{ background: "#4f46e5", color: "#fff", border: "none", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+            <button onClick={addKeyword} style={{ background: "#059669", color: "#fff", border: "none", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
               Add
             </button>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {keywords.map((k) => (
-              <span key={k} style={{ background: "#eef2ff", color: "#4f46e5", borderRadius: 6, padding: "3px 10px", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 4 }}>
+              <span key={k} style={{ background: "#F3FBF7", color: "#059669", borderRadius: 6, padding: "3px 10px", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 4 }}>
                 {k}
-                <button onClick={() => removeKeyword(k)} style={{ background: "none", border: "none", cursor: "pointer", color: "#818cf8", fontSize: 14, lineHeight: 1, padding: 0 }}>×</button>
+                <button onClick={() => removeKeyword(k)} style={{ background: "none", border: "none", cursor: "pointer", color: "#10B981", fontSize: 14, lineHeight: 1, padding: 0 }}>×</button>
               </span>
             ))}
           </div>

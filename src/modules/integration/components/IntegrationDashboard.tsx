@@ -56,7 +56,7 @@ export const IntegrationDashboard: React.FC = () => {
                         onClick={() => setShowBroadcast(v => !v)}
                         className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-all ${
                           showBroadcast
-                            ? 'bg-[#0D1B3E] text-white'
+                            ? 'bg-[#022C22] text-white'
                             : 'bg-[#E2E8F0] text-[#64748B] hover:bg-[#CBD5E1]'
                         }`}
                       >

@@ -71,7 +71,7 @@ export default function TeamDetailsPage() {
         
         <div className="flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-8 w-full xl:w-auto min-w-0">
           <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-            <div className="text-white w-16 h-16 rounded-[22px] flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-900/20" style={{ background: `linear-gradient(135deg, ${COLORS.primaryDark}, ${COLORS.primary})` }}>
+            <div className="text-white w-16 h-16 rounded-[22px] flex items-center justify-center flex-shrink-0 shadow-lg shadow-green-900/20" style={{ background: `linear-gradient(135deg, ${COLORS.primaryDark}, ${COLORS.primary})` }}>
               <Users size={28} />
             </div>
             <div className="min-w-0">

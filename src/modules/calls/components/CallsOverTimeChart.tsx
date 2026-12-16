@@ -138,21 +138,21 @@ export const CallsOverTimeChart: React.FC<CallsOverTimeChartProps> = ({
       <div
         className="relative w-full flex-1 rounded-[28px] overflow-hidden"
         style={{
-          background: "linear-gradient(145deg, #e8f2fb 0%, #d0e4f6 40%, #c4d9f0 100%)",
-          boxShadow: "inset 0 2px 8px rgba(30,86,160,0.08), 0 4px 24px rgba(30,86,160,0.10)",
+          background: "linear-gradient(145deg, #F3FBF7 0%, #D1FAE5 40%, #A7F3D0 100%)",
+          boxShadow: "inset 0 2px 8px rgba(6,78,59,0.08), 0 4px 24px rgba(6,78,59,0.10)",
           minHeight: 280,
         }}
       >
         {/* Decorative blobs */}
         <div className="absolute top-[-40px] right-[-30px] w-40 h-40 rounded-full opacity-20 pointer-events-none"
-          style={{ background: "radial-gradient(circle, #1E56A0 0%, transparent 70%)" }} />
+          style={{ background: "radial-gradient(circle, #064E3B 0%, transparent 70%)" }} />
         <div className="absolute bottom-[-20px] left-[10%] w-28 h-28 rounded-full opacity-10 pointer-events-none"
           style={{ background: "radial-gradient(circle, #3B82F6 0%, transparent 70%)" }} />
 
         {isLoading ? (
           <div className="flex h-full min-h-[240px] flex-col items-center justify-center gap-4">
             <div className="relative h-10 w-10">
-              <div className="absolute inset-0 rounded-full border-[3px] border-blue-200 opacity-40" />
+              <div className="absolute inset-0 rounded-full border-[3px] border-green-200 opacity-40" />
               <div
                 className="absolute inset-0 rounded-full border-[3px] border-t-transparent animate-spin"
                 style={{ borderColor: `${COLORS.primary}33`, borderTopColor: COLORS.primary }}
@@ -230,7 +230,7 @@ export const CallsOverTimeChart: React.FC<CallsOverTimeChartProps> = ({
                     key={i}
                     x1={0} y1={tick.y}
                     x2={W} y2={tick.y}
-                    stroke="rgba(30,86,160,0.10)"
+                    stroke="rgba(6,78,59,0.10)"
                     strokeWidth="1"
                     strokeDasharray="4 6"
                   />
@@ -243,7 +243,7 @@ export const CallsOverTimeChart: React.FC<CallsOverTimeChartProps> = ({
                     y1={0}
                     x2={padX + hoveredIndex * stepX}
                     y2={H}
-                    stroke="rgba(30,86,160,0.20)"
+                    stroke="rgba(6,78,59,0.20)"
                     strokeWidth="1.5"
                     strokeDasharray="4 4"
                   />
@@ -342,7 +342,7 @@ export const CallsOverTimeChart: React.FC<CallsOverTimeChartProps> = ({
                               fill="white" fontSize="9" fontWeight="700">
                               In: {series.incomingValues[index]}
                             </text>
-                            <circle cx={tooltipX + 55} cy={Math.max(tooltipY, 2) + 28} r="3.5" fill="#93c5fd" />
+                            <circle cx={tooltipX + 55} cy={Math.max(tooltipY, 2) + 28} r="3.5" fill="#6EE7B7" />
                             <text x={tooltipX + 63} y={Math.max(tooltipY, 2) + 32}
                               fill="white" fontSize="9" fontWeight="700">
                               Out: {series.outgoingValues[index]}

@@ -338,7 +338,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
 
   return (
     <div
-      className={`flex h-full w-full flex-col gap-4 p-4 shadow-[0_18px_34px_rgba(35,58,120,0.18)] lg:p-5 xl:pl-[40px] animate-slide-up-fade ${roundedClass}`}
+      className={`flex h-full w-full flex-col gap-4 p-4 shadow-[0_18px_34px_rgba(2,44,34,0.18)] lg:p-5 xl:pl-[40px] animate-slide-up-fade ${roundedClass}`}
       style={{
         backgroundColor: COLORS.primary,
         transition: 'background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -354,7 +354,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
             <img src="/instagram.png" alt="Instagram" className="h-7 w-7 object-contain brightness-0 invert" />
           </div>
           <div className="flex-1">
-            <Text as="h2" weight="bold" style={{ fontSize: '17px', lineHeight: '1.25' }} className="text-[#0D1B3E]">
+            <Text as="h2" weight="bold" style={{ fontSize: '17px', lineHeight: '1.25' }} className="text-[#022C22]">
               Instagram DM
             </Text>
             <Text className="text-[#64748B]" size="xs" weight="medium">
@@ -382,14 +382,14 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
       {/* Connected Accounts */}
       {fetchingAccounts ? (
         <div className="flex items-center justify-center rounded-[22px] bg-[#E2E8F0] px-4 py-6">
-          <Loader2 className="h-5 w-5 animate-spin text-[#0D1B3E]" />
+          <Loader2 className="h-5 w-5 animate-spin text-[#022C22]" />
           <Text size="sm" className="ml-2 text-[#64748B]">Loading accounts...</Text>
         </div>
       ) : accounts.length > 0 ? (
         <div className="rounded-[22px] bg-[#E2E8F0] px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
           <div className="flex items-center gap-2 mb-3">
             <Wifi className="h-4 w-4 text-pink-500" />
-            <Text weight="bold" className="text-[#0D1B3E]" style={{ fontSize: '14px' }}>
+            <Text weight="bold" className="text-[#022C22]" style={{ fontSize: '14px' }}>
               Connected Accounts ({accounts.length})
             </Text>
           </div>
@@ -408,7 +408,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <Text weight="semibold" className="text-[#0D1B3E]" size="sm">
+                      <Text weight="semibold" className="text-[#022C22]" size="sm">
                         {account.igUsername ? `@${account.igUsername}` : account.igUserId}
                       </Text>
                     </div>
@@ -459,7 +459,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
               <WifiOff className="h-7 w-7 text-white" />
             </div>
             <div>
-              <Text weight="bold" className="text-[#0D1B3E]" style={{ fontSize: '15px' }}>
+              <Text weight="bold" className="text-[#022C22]" style={{ fontSize: '15px' }}>
                 Not connected yet
               </Text>
               <Text size="xs" className="text-[#64748B] mt-0.5">
@@ -500,13 +500,13 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
       <div className="rounded-[22px] bg-[#E2E8F0] px-4 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.08)] space-y-3">
         <div className="flex items-center justify-between border-b border-[#CBD5E1] pb-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-purple-600" />
-            <Text weight="bold" className="text-[#0D1B3E]" style={{ fontSize: '14px' }}>
+            <Sparkles className="h-4 w-4 text-green-600" />
+            <Text weight="bold" className="text-[#022C22]" style={{ fontSize: '14px' }}>
               Instagram AI System Prompt &amp; Lead Settings
             </Text>
           </div>
           <span className={`text-[11px] font-semibold rounded-full px-2.5 py-0.5 ${
-            aiConfig?.isEnabled ? 'bg-purple-100 text-purple-700' : 'bg-slate-200 text-slate-600'
+            aiConfig?.isEnabled ? 'bg-green-100 text-green-700' : 'bg-slate-200 text-slate-600'
           }`}>
             {aiConfig?.isEnabled ? 'AI Active' : 'AI Inactive'}
           </span>
@@ -514,7 +514,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
 
         {/* Prompt Mode Toggle */}
         <div className="flex items-center justify-between bg-white/70 p-2 rounded-xl border border-slate-200">
-          <Text size="xs" weight="semibold" className="text-[#0D1B3E]">
+          <Text size="xs" weight="semibold" className="text-[#022C22]">
             Instagram Prompt Mode
           </Text>
           <div className="flex items-center gap-1">
@@ -523,7 +523,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
               onClick={() => setUseCustomIgPrompt(false)}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all ${
                 !useCustomIgPrompt
-                  ? 'bg-purple-600 text-white shadow-sm'
+                  ? 'bg-green-600 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -534,7 +534,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
               onClick={() => setUseCustomIgPrompt(true)}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all ${
                 useCustomIgPrompt
-                  ? 'bg-purple-600 text-white shadow-sm'
+                  ? 'bg-green-600 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -549,7 +549,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
             <Text size="xs" weight="medium" className="text-[#64748B] mb-1 ml-1">
               Custom Instagram System Prompt
             </Text>
-            <div className="rounded-[14px] bg-white border border-transparent focus-within:border-purple-300 transition-all">
+            <div className="rounded-[14px] bg-white border border-transparent focus-within:border-green-300 transition-all">
               <textarea
                 value={igSystemPrompt}
                 onChange={e => setIgSystemPrompt(e.target.value)}
@@ -568,7 +568,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
         {/* Ask for contact number option */}
         <div className="pt-2 flex items-center justify-between border-t border-slate-300/60">
           <div>
-            <Text size="xs" weight="semibold" className="text-[#0D1B3E]">
+            <Text size="xs" weight="semibold" className="text-[#022C22]">
               Ask for Contact/WhatsApp Number in Instagram Chat
             </Text>
             <p className="text-[11px] text-[#64748B]">
@@ -579,7 +579,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
             type="button"
             onClick={() => setAskContactNumber(v => !v)}
             className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-              askContactNumber ? 'bg-purple-600' : 'bg-[#CBD5E1]'
+              askContactNumber ? 'bg-green-600' : 'bg-[#CBD5E1]'
             }`}
           >
             <span
@@ -631,11 +631,11 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
             {[
               { label: 'Facebook Page ID', value: manualPageId, set: setManualPageId, placeholder: 'e.g. 123456789012345' },
               { label: 'Instagram User ID (igUserId)', value: manualIgUserId, set: setManualIgUserId, placeholder: 'e.g. 987654321098765' },
-              { label: 'Instagram Username (optional)', value: manualIgUsername, set: setManualIgUsername, placeholder: 'e.g. anad_crm' },
+              { label: 'Instagram Username (optional)', value: manualIgUsername, set: setManualIgUsername, placeholder: 'e.g. flevaro' },
               { label: 'Page Access Token', value: manualToken, set: setManualToken, placeholder: 'EAA...', isPassword: true },
             ].map(({ label, value, set, placeholder, isPassword }) => (
               <div key={label}>
-                <Text size="xs" weight="semibold" className="text-[#0D1B3E] mb-1 ml-1">{label}</Text>
+                <Text size="xs" weight="semibold" className="text-[#022C22] mb-1 ml-1">{label}</Text>
                 <div className="rounded-[12px] bg-white px-4 py-1.5 border border-transparent focus-within:border-gray-200 transition-all">
                   <input
                     type={isPassword ? 'password' : 'text'}
@@ -677,7 +677,7 @@ export const InstagramConfigPanel: React.FC<Props> = ({ activeIndex, total }) =>
               >
                 <Text weight="bold" className="text-white" size="custom" style={{ fontSize: '10px' }}>?</Text>
               </div>
-              <Text weight="semibold" className="text-[#0D1B3E]" size="xs">{topic.label}</Text>
+              <Text weight="semibold" className="text-[#022C22]" size="xs">{topic.label}</Text>
             </div>
             <ExternalLink className="h-3.5 w-3.5 text-[#64748B]" />
           </a>

@@ -149,7 +149,7 @@ export const TeamPerformance = ({ teamMembers = [] }: TeamPerformanceProps) => {
                   <div
                     className="flex-shrink-0 px-3 py-1.5 rounded-xl"
                     style={{
-                      backgroundColor: isHigh ? "#DCFCE7" : "#DBEAFE",
+                      backgroundColor: isHigh ? "#D1FAE5" : "#D1FAE5",
                     }}
                   >
                     <Text weight="bold" style={{ fontSize: '12px', color: isHigh ? COLORS.success : COLORS.info }}>

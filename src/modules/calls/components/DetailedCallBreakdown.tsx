@@ -11,7 +11,7 @@ export const DetailedCallBreakdown = ({ data, isLoading }: { data: CallTeamRow[]
       
       <div className="w-full overflow-x-auto">
          
-         <div className="min-w-[860px] bg-[#1E3A8A] text-white rounded-full px-6 sm:px-10 py-4 mb-6 grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] items-center text-center shadow-lg tracking-wide uppercase">
+         <div className="min-w-[860px] bg-[#022C22] text-white rounded-full px-6 sm:px-10 py-4 mb-6 grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] items-center text-center shadow-lg tracking-wide uppercase">
             <Text weight="bold" className="text-left" style={{ fontSize: '14px' }}>Sales Team</Text>
             <Text weight="bold" style={{ fontSize: '14px' }}>Call made</Text>
             <Text weight="bold" style={{ fontSize: '14px' }}>Received</Text>
@@ -30,7 +30,7 @@ export const DetailedCallBreakdown = ({ data, isLoading }: { data: CallTeamRow[]
               </div>
             ) : (
               [...data].sort((a, b) => b.callsMade - a.callsMade).map((row) => (
-                  <div key={row.id} className="bg-[#3561A5] text-white rounded-[24px] p-4 px-6 sm:px-10 grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] items-center text-center transition-all hover:translate-x-1 hover:shadow-md active:scale-[0.99] group">
+                  <div key={row.id} className="bg-[#064E3B] text-white rounded-[24px] p-4 px-6 sm:px-10 grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] items-center text-center transition-all hover:translate-x-1 hover:shadow-md active:scale-[0.99] group">
                       
                       <div className="flex items-center gap-5 text-left">
                           <div className="w-[48px] h-[48px] min-w-[48px] bg-white rounded-full overflow-hidden shadow-inner flex items-center justify-center p-0.5">
@@ -42,7 +42,7 @@ export const DetailedCallBreakdown = ({ data, isLoading }: { data: CallTeamRow[]
                                 </div>
                               )}
                           </div>
-                          <Text weight="semibold" className="tracking-wide group-hover:text-blue-100 transition-colors" style={{ fontSize: '18px', color: COLORS.bg }}>{row.name}</Text>
+                          <Text weight="semibold" className="tracking-wide group-hover:text-green-100 transition-colors" style={{ fontSize: '18px', color: COLORS.bg }}>{row.name}</Text>
                       </div>
 
                       <Text weight="bold" style={{ fontSize: '18px', color: COLORS.bg }}>{row.callsMade}</Text>

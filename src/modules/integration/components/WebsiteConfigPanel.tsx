@@ -162,10 +162,10 @@ export const WebsiteConfigPanel: React.FC<Props> = ({ activeIndex, total }) => {
             className="flex items-center justify-between rounded-[16px] bg-[#E2E8F0] px-4 py-3 text-left shadow-[0_8px_18px_rgba(15,23,42,0.06)] transition-all hover:bg-[#D4DEE9] group"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0D1B3E] group-hover:scale-110 transition-transform">
+              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#022C22] group-hover:scale-110 transition-transform">
                  <Text weight="bold" className="text-white" size="custom" style={{ fontSize: '10px' }}>?</Text>
               </div>
-              <Text weight="semibold" className="text-[#0D1B3E]" size="xs">{topic}</Text>
+              <Text weight="semibold" className="text-[#022C22]" size="xs">{topic}</Text>
             </div>
             <ChevronDown className="h-4 w-4 text-gray-500 transition-transform group-hover:translate-y-0.5" strokeWidth={2.5} />
           </button>

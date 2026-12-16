@@ -72,13 +72,13 @@ export const RecordingCard: React.FC<{ activity: Activity }> = ({ activity }) =>
             e.stopPropagation();
             setPlayingRecordingUrl(getRecordingUrl(activity.fileName!));
           }}
-          className="mt-3 flex items-center gap-2 px-3 py-2 bg-blue-50/40 hover:bg-blue-50 transition-colors rounded-xl border border-blue-100/50 w-full sm:w-auto active:scale-[0.98]"
+          className="mt-3 flex items-center gap-2 px-3 py-2 bg-green-50/40 hover:bg-green-50 transition-colors rounded-xl border border-green-100/50 w-full sm:w-auto active:scale-[0.98]"
         >
-          <div className="w-6 h-6 rounded-full bg-blue-100/50 flex items-center justify-center flex-shrink-0">
-            <PlayCircle size={14} className="text-[#1E40AF]" />
+          <div className="w-6 h-6 rounded-full bg-green-100/50 flex items-center justify-center flex-shrink-0">
+            <PlayCircle size={14} className="text-[#064E3B]" />
           </div>
           <div className="flex flex-col items-start min-w-0">
-            <span className="font-semibold text-[#1E40AF] text-left truncate w-full" style={{ fontSize: '11px' }}>Play Recording</span>
+            <span className="font-semibold text-[#064E3B] text-left truncate w-full" style={{ fontSize: '11px' }}>Play Recording</span>
           </div>
         </button>
       )}

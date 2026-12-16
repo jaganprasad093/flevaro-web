@@ -10,7 +10,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "ANAD CRM — Dashboard",
+  title: "Flevaro — Dashboard",
   description:
     "All-in-one CRM dashboard: leads, calls, teams, EOD reports, and integrations.",
 };

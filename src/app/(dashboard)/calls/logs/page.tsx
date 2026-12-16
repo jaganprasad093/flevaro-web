@@ -115,7 +115,7 @@ const LogsPage = () => {
           <BackButton />
           <div className="min-w-0">
             <div className="mb-1 flex flex-wrap items-center gap-2">
-              <Text weight="bold" size="custom" className="rounded-full bg-[#1C3A76] px-2.5 py-0.5 uppercase tracking-widest text-white" style={{ fontSize: '10px' }}>Module</Text>
+              <Text weight="bold" size="custom" className="rounded-full bg-[#064E3B] px-2.5 py-0.5 uppercase tracking-widest text-white" style={{ fontSize: '10px' }}>Module</Text>
               <Text weight="semibold" size="xs" className="text-slate-400">/ Call Analytics</Text>
             </div>
             <Text as="h1" className="flex flex-wrap items-baseline gap-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
@@ -133,14 +133,14 @@ const LogsPage = () => {
         <div className="rounded-[28px] border border-slate-100 bg-white/80 p-5 shadow-sm backdrop-blur-md sm:p-6">
           <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-blue-50 text-[#1C3A76]">
+              <span className="p-1.5 rounded-lg bg-green-50 text-[#064E3B]">
                 <SlidersHorizontal size={18} />
               </span>
               <Text weight="bold" size="base" className="text-slate-800">Advanced Filters</Text>
             </div>
             <button
               onClick={handleResetFilters}
-              className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#1C3A76] transition-colors"
+              className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#064E3B] transition-colors"
             >
               <RefreshCw size={14} className="animate-spin-slow" />
               Reset Filters
@@ -154,7 +154,7 @@ const LogsPage = () => {
               <select
                 value={selectedCallType}
                 onChange={(e) => handleCallTypeChange(e.target.value)}
-                className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1C3A76]/20 focus:border-[#1C3A76] transition-all"
+                className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B] transition-all"
               >
                 <option value="Total">Total Calls</option>
                 <option value="Incoming">Incoming Calls</option>
@@ -174,7 +174,7 @@ const LogsPage = () => {
               <select
                 value={recordingFilter}
                 onChange={(e) => setRecordingFilter(e.target.value as "all" | "with" | "without")}
-                className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1C3A76]/20 focus:border-[#1C3A76] transition-all"
+                className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B] transition-all"
               >
                 <option value="all">All Recordings</option>
                 <option value="with">With Recording Only</option>
@@ -191,7 +191,7 @@ const LogsPage = () => {
                   placeholder="Min (sec)"
                   value={durationMin}
                   onChange={(e) => setDurationMin(e.target.value)}
-                  className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1C3A76]/20 focus:border-[#1C3A76] transition-all"
+                  className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B] transition-all"
                 />
                 <span className="text-slate-300 font-semibold">-</span>
                 <input
@@ -199,7 +199,7 @@ const LogsPage = () => {
                   placeholder="Max (sec)"
                   value={durationMax}
                   onChange={(e) => setDurationMax(e.target.value)}
-                  className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1C3A76]/20 focus:border-[#1C3A76] transition-all"
+                  className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B] transition-all"
                 />
               </div>
             </div>
@@ -226,7 +226,7 @@ const LogsPage = () => {
       <div className="mx-auto w-full max-w-5xl">
         {loading ? (
           <div className="flex flex-col items-center justify-center rounded-[28px] border border-slate-100 bg-white py-24 shadow-sm sm:rounded-[40px] sm:py-32">
-            <div className="mb-4 h-14 w-14 rounded-full border-4 border-[#233A78]/20 border-t-[#233A78] animate-spin sm:h-16 sm:w-16"></div>
+            <div className="mb-4 h-14 w-14 rounded-full border-4 border-[#022C22]/20 border-t-[#022C22] animate-spin sm:h-16 sm:w-16"></div>
             <Text weight="bold" size="lg" className="text-slate-500 animate-pulse">Loading all call records...</Text>
           </div>
         ) : logs.length === 0 ? (
@@ -245,11 +245,11 @@ const LogsPage = () => {
                 className="group relative overflow-hidden rounded-[24px] border border-slate-100 bg-white p-4 shadow-sm transition-all duration-300 hover:border-slate-200 hover:shadow-md sm:rounded-[28px] sm:p-5"
               >
                 {/* Visual Accent */}
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-[#1C3A76] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="absolute top-0 left-0 w-1.5 h-full bg-[#064E3B] opacity-0 group-hover:opacity-100 transition-opacity"></div>
 
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5 lg:items-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-100 bg-slate-50 text-[#1C3A76] shadow-sm transition-all duration-500 group-hover:bg-[#1C3A76] group-hover:text-white sm:h-14 sm:w-14">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-100 bg-slate-50 text-[#064E3B] shadow-sm transition-all duration-500 group-hover:bg-[#064E3B] group-hover:text-white sm:h-14 sm:w-14">
                       <User size={28} strokeWidth={1.5} />
                     </div>
 
@@ -258,7 +258,7 @@ const LogsPage = () => {
                         {call.name}
                       </Text>
                       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 sm:justify-start">
-                        <div className="flex min-w-0 items-center gap-2 text-[#1E40AF]">
+                        <div className="flex min-w-0 items-center gap-2 text-[#064E3B]">
                           <Phone size={14} className="opacity-40" />
                           <Text weight="bold" size="sm" className="break-all tracking-tight">{call.number}</Text>
                         </div>
@@ -277,9 +277,9 @@ const LogsPage = () => {
                         {call.timestamp ? new Date(call.timestamp as string).toLocaleTimeString("en-US", { hour: '2-digit', minute: '2-digit', hour12: true }) : "--:--"}
                       </Text>
                     </div>
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-blue-50/50 rounded-xl border border-blue-100/30">
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></div>
-                      <Text weight="bold" className="text-[#1E40AF] uppercase tracking-wide" style={{ fontSize: '10px' }}>{call.duration}</Text>
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-green-50/50 rounded-xl border border-green-100/30">
+                      <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                      <Text weight="bold" className="text-[#064E3B] uppercase tracking-wide" style={{ fontSize: '10px' }}>{call.duration}</Text>
                     </div>
                   </div>
                 </div>
@@ -291,7 +291,7 @@ const LogsPage = () => {
                       <div className="flex items-center gap-3">
                         <button
                           onClick={() => setPlayingRecordingUrl(getRecordingUrl(call.recordingFile!))}
-                          className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1C3A76] hover:bg-[#152e5d] active:scale-95 shadow-md shadow-[#1C3A76]/20 text-white transition-all"
+                          className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#064E3B] hover:bg-[#022C22] active:scale-95 shadow-md shadow-[#064E3B]/20 text-white transition-all"
                           title="Play Call Recording"
                         >
                           <PlayCircle size={22} className="text-white" />

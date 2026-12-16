@@ -40,7 +40,7 @@ export function LeaderboardModal({ open, title, leaderboard, onClose }: Leaderbo
 
         <div className="flex items-center justify-between mb-5 flex-shrink-0">
           <div className="flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-[#1C3A76]" />
+            <Trophy className="w-5 h-5 text-[#064E3B]" />
             <span className="text-[18px] font-extrabold text-[#1E293B]">{title}</span>
           </div>
           <button onClick={onClose} className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
@@ -107,7 +107,7 @@ export function LeaderboardModal({ open, title, leaderboard, onClose }: Leaderbo
                     {/* Score */}
                     <div
                       className="flex-shrink-0 px-3 py-1.5 rounded-xl"
-                      style={{ backgroundColor: "#EEF4FB" }}
+                      style={{ backgroundColor: "#F3FBF7" }}
                     >
                       <Text weight="bold" style={{ fontSize: '13px', color: COLORS.primary }}>
                         {member.closedCount} {member.closedCount === 1 ? 'Lead' : 'Leads'}

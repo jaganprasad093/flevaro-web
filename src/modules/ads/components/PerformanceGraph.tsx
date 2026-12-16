@@ -25,7 +25,7 @@ export const PerformanceGraph = ({ adId, adRecordId }: { adId?: string; adRecord
     { label: "New", count: statusData?.newLeadCount || 0, color1: COLORS.info, color2: COLORS.primaryDark },
     { label: "Hot", count: statusData?.hotLeadCount || 0, color1: COLORS.warning, color2: COLORS.dark_orange },
     { label: "Closed", count: statusData?.closedLeadCount || 0, color1: COLORS.light_green, color2: COLORS.success },
-    { label: "FollowUp", count: statusData?.followUpLeadCount || 0, color1: COLORS.violet, color2: "#3b336b" },
+    { label: "FollowUp", count: statusData?.followUpLeadCount || 0, color1: COLORS.violet, color2: "#022C22" },
   ];
 
   const maxCount = Math.max(...stats.map(s => s.count), 1);
@@ -45,7 +45,7 @@ export const PerformanceGraph = ({ adId, adRecordId }: { adId?: string; adRecord
       >
         {isLoading ? (
           <div className="flex flex-col items-center justify-center h-full animate-pulse gap-3" style={{ color: COLORS.subtle }}>
-            <div className="w-8 h-8 border-4 border-gray-200 border-t-blue-500 rounded-full animate-spin" style={{ borderTopColor: COLORS.primary }}></div>
+            <div className="w-8 h-8 border-4 border-gray-200 border-t-green-500 rounded-full animate-spin" style={{ borderTopColor: COLORS.primary }}></div>
             <Text size="sm">Analyzing performance...</Text>
           </div>
         ) : !adId ? (

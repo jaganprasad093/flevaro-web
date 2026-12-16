@@ -17,15 +17,15 @@ export const GlobalMetrics = ({ data }: { data?: GlobalAdMetrics }) => {
       label: "Total Closed",
       value: data?.totalClosed || "0",
       icon: <CheckCircle2 className="w-5 h-5" style={{ color: COLORS.success }} />,
-      bg: "#F0FDF4", // Lighter success bg
-      borderColor: "#DCFCE7",
+      bg: "#F3FBF7", // Lighter success bg
+      borderColor: "#D1FAE5",
     },
     {
       label: "Success Rate",
       value: data?.successRate || "0%",
       icon: <TrendingUp className="w-5 h-5" style={{ color: COLORS.info }} />,
-      bg: "#EFF6FF", // Lighter info bg
-      borderColor: "#DBEAFE",
+      bg: "#F3FBF7", // Lighter info bg
+      borderColor: "#D1FAE5",
     },
   ];
 
