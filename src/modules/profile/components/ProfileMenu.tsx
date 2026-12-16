@@ -96,7 +96,7 @@ export default function ProfileMenu() {
   const isTeamLeader = role === "Team Leader";
   const isStaff = role === "Staff Member";
 
-  const avatarSrc = user?.avatar ? `${user.avatar}` : "/login/login.png";
+  const avatarSrc = user?.avatar ? `${user.avatar}` : "/login/03-app-icon.svg";
   const orgName = user?.organization?.organizationName;
 
   const generalLinks: QuickLink[] = [
@@ -210,7 +210,7 @@ export default function ProfileMenu() {
           >
             <AuthImage
               src={avatarSrc}
-              fallbackSrc="/login/login.png"
+              fallbackSrc="/login/03-app-icon.svg"
               alt={user?.userName || "Profile image"}
               className="h-full w-full object-cover"
             />
