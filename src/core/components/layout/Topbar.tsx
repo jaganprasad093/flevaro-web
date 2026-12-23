@@ -15,7 +15,7 @@ export default function Topbar() {
   const { user, logout } = useAuth();
   const { toggleSidebar } = useSidebar();
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-  const avatarSrc = user?.avatar ? `${user.avatar}` : "/login/03-app-icon.svg";
+  const avatarSrc = user?.avatar ? `${user.avatar}` : "/login/minimalist.jpg";
   const hour = new Date().getHours();
   let greeting = "Good evening";
   if (hour < 12) greeting = "Good morning";
@@ -39,7 +39,7 @@ export default function Topbar() {
           <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border flex-shrink-0 overflow-hidden" style={{ borderColor: COLORS.border }}>
             <AuthImage
               src={avatarSrc}
-              fallbackSrc="/login/03-app-icon.svg"
+              fallbackSrc="/login/minimalist.jpg"
               alt={user?.userName || "Profile image"}
               className="w-full h-full object-cover"
             />
