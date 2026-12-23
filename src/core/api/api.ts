@@ -147,4 +147,12 @@ export const API_ENDPOINTS = {
     CONFIG: "/ai/config",
     TEST_PROMPT: "/ai/test-prompt",
   },
+  FLEVARO_AI: {
+    CONFIG: "/flevaro-ai/config",
+    SNAPSHOT: "/flevaro-ai/snapshot",
+    SEARCH: "/flevaro-ai/search",
+    SESSIONS: "/flevaro-ai/sessions",
+    DELETE_SESSION: (id: string) => `/flevaro-ai/sessions/${id}`,
+    CHAT: "/flevaro-ai/chat",
+  },
 };

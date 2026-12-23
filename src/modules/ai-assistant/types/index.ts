@@ -168,6 +168,24 @@ export interface SearchResultItem {
   queryPrompt: string;
 }
 
+export type FlevaroAiProvider = 'auto' | 'gemini' | 'openai' | 'none';
+
+export interface FlevaroAiConfigData {
+  id?: string | null;
+  provider: FlevaroAiProvider;
+  model?: string | null;
+  apiKey?: string;
+  hasApiKey?: boolean;
+  systemPrompt?: string;
+  enabledSources: AssistantSourceKey[];
+  voiceEnabled: boolean;
+  autoSpeak: boolean;
+  isEnabled: boolean;
+  effectiveProvider?: string;
+  effectiveModel?: string | null;
+  effectiveSource?: string;
+}
+
 export const DATA_SOURCE_OPTIONS: Array<{
   key: DataSourceKey;
   label: string;

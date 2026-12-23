@@ -1,4 +1,5 @@
 import { api } from '@/core/api/axios';
+import { API_ENDPOINTS } from '@/core/api/api';
 import { getUser } from '@/core/utils/auth';
 import { getLeadSummary, getTopPerformers } from '@/modules/overview/api/overviewApi';
 import { leadsApi } from '@/modules/leads/api/leadsApi';
@@ -12,9 +13,11 @@ import { getAiConfig, testAiPrompt, type AiConfigResponse } from '@/modules/inte
 import type {
   AssistantSourceKey,
   ChatMessage,
+  ChatSession,
   CrmDataSnapshot,
   DataCard,
   DataSourceKey,
+  FlevaroAiConfigData,
   SearchResultItem,
   SourceStatus,
 } from '../types';
@@ -1226,4 +1229,137 @@ export async function askAiAssistant(params: {
     ...localResult,
     model: 'Flevaro Data AI',
   };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Backend /flevaro-ai/* API Connectors (MySQL-backed models & live DB queries)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export async function getFlevaroAiConfig(): Promise<FlevaroAiConfigData | null> {
+  try {
+    const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.CONFIG);
+    return (resp.data?.data as FlevaroAiConfigData) || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveFlevaroAiConfig(
+  payload: Partial<FlevaroAiConfigData>
+): Promise<FlevaroAiConfigData> {
+  const resp = await api.post(API_ENDPOINTS.FLEVARO_AI.CONFIG, payload);
+  return resp.data?.data as FlevaroAiConfigData;
+}
+
+export async function deleteFlevaroAiConfig(): Promise<void> {
+  await api.delete(API_ENDPOINTS.FLEVARO_AI.CONFIG);
+}
+
+export async function fetchBackendCrmSnapshot(): Promise<CrmDataSnapshot | null> {
+  try {
+    const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SNAPSHOT);
+    if (resp.data?.status === 'success' && resp.data?.data) {
+      return resp.data.data as CrmDataSnapshot;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function searchBackendCrm(query: string): Promise<SearchResultItem[] | null> {
+  try {
+    const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SEARCH, { params: { q: query } });
+    if (resp.data?.status === 'success' && Array.isArray(resp.data?.data)) {
+      return resp.data.data as SearchResultItem[];
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function listBackendSessions(q?: string): Promise<ChatSession[] | null> {
+  try {
+    const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SESSIONS, {
+      params: q ? { q } : undefined,
+    });
+    if (resp.data?.status === 'success' && Array.isArray(resp.data?.data)) {
+      return resp.data.data as ChatSession[];
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function createBackendSession(
+  title = 'New Chat',
+  scope: DataSourceKey = 'all'
+): Promise<ChatSession | null> {
+  try {
+    const resp = await api.post(API_ENDPOINTS.FLEVARO_AI.SESSIONS, { title, scope });
+    if (resp.data?.status === 'success' && resp.data?.data) {
+      return resp.data.data as ChatSession;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteBackendSession(id: string): Promise<boolean> {
+  try {
+    await api.delete(API_ENDPOINTS.FLEVARO_AI.DELETE_SESSION(id));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export interface BackendChatResponse {
+  reply: ChatMessage;
+  userMessage: ChatMessage;
+  session: ChatSession | null;
+  model: string;
+  sources: AssistantSourceKey[];
+  dataCards: DataCard[];
+  snapshotMeta?: {
+    fetchedAt: string;
+    sourceStatuses: Record<AssistantSourceKey, SourceStatus>;
+    effectiveProvider?: string;
+    effectiveModel?: string | null;
+  };
+}
+
+export async function sendBackendChat(params: {
+  query: string;
+  sessionId?: string;
+  scope: DataSourceKey;
+  history: ChatMessage[];
+  preferLocalEngine?: boolean;
+}): Promise<BackendChatResponse | null> {
+  try {
+    const isUuid =
+      typeof params.sessionId === 'string' &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.sessionId);
+
+    const resp = await api.post(API_ENDPOINTS.FLEVARO_AI.CHAT, {
+      query: params.query,
+      sessionId: isUuid ? params.sessionId : undefined,
+      scope: params.scope,
+      history: params.history.slice(-8).map((m) => ({
+        role: m.role,
+        content: m.content,
+      })),
+      preferLocalEngine: params.preferLocalEngine,
+    });
+
+    if (resp.data?.status === 'success' && resp.data?.data) {
+      return resp.data.data as BackendChatResponse;
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
