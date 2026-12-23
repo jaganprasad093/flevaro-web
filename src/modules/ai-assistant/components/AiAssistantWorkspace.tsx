@@ -190,6 +190,9 @@ export function AiAssistantWorkspace() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const voice = useVoice();
+  const { setAutoSpeak } = voice;
+  const isRefreshingRef = useRef(false);
+  const hasFetchedInitialRef = useRef(false);
 
   // Hydrate persisted chat history (prefer backend MySQL sessions, fallback to localStorage)
   useEffect(() => {
@@ -228,6 +231,8 @@ export function AiAssistantWorkspace() {
 
   // Fetch all CRM data and AI config (prefer dedicated /flevaro-ai/* backend)
   const refreshAllData = useCallback(async () => {
+    if (isRefreshingRef.current) return;
+    isRefreshingRef.current = true;
     setIsSyncingData(true);
     setSnapshot((prev) => {
       const nextStatuses = { ...prev.sourceStatuses };
@@ -237,34 +242,48 @@ export function AiAssistantWorkspace() {
       return { ...prev, sourceStatuses: nextStatuses };
     });
 
-    const [backendSnapshot, backendCfg] = await Promise.all([
-      fetchBackendCrmSnapshot(),
-      getFlevaroAiConfig(),
-    ]);
+    try {
+      const [backendResult, backendCfg] = await Promise.all([
+        fetchBackendCrmSnapshot(),
+        getFlevaroAiConfig(),
+      ]);
 
-    if (backendSnapshot) {
-      setSnapshot(backendSnapshot);
-      setBackendConnected(true);
-    } else {
-      const clientSnapshot = await fetchAllCrmData();
-      setSnapshot(clientSnapshot);
-      setBackendConnected(false);
-    }
-
-    if (backendCfg) {
-      setFlevaroConfig(backendCfg);
-      if (backendCfg.autoSpeak) {
-        voice.setAutoSpeak(true);
+      if (backendResult.snapshot) {
+        setSnapshot(backendResult.snapshot);
+        setBackendConnected(true);
+      } else if (backendResult.shouldFallback) {
+        const clientSnapshot = await fetchAllCrmData();
+        setSnapshot(clientSnapshot);
+        setBackendConnected(false);
+      } else {
+        setSnapshot((prev) => {
+          const nextStatuses = { ...prev.sourceStatuses };
+          (Object.keys(nextStatuses) as AssistantSourceKey[]).forEach((k) => {
+            nextStatuses[k] = { ...nextStatuses[k], status: 'error', error: 'Server unreachable' };
+          });
+          return { ...prev, sourceStatuses: nextStatuses };
+        });
+        setBackendConnected(false);
       }
-    } else {
-      const fallbackCfg = await fetchAiProviderConfig();
-      setAiConfig(fallbackCfg);
-    }
 
-    setIsSyncingData(false);
-}, [voice]);
+          if (backendCfg) {
+            setFlevaroConfig(backendCfg);
+            if (backendCfg.autoSpeak) {
+              setAutoSpeak(true);
+            }
+          } else if (backendResult.shouldFallback) {
+            const fallbackCfg = await fetchAiProviderConfig();
+            setAiConfig(fallbackCfg);
+          }
+        } finally {
+          isRefreshingRef.current = false;
+          setIsSyncingData(false);
+        }
+      }, [setAutoSpeak]);
 
 useEffect(() => {
+  if (hasFetchedInitialRef.current) return;
+  hasFetchedInitialRef.current = true;
   refreshAllData();
 }, [refreshAllData]);
 
@@ -321,14 +340,14 @@ const searchResults = useMemo(
   [snapshot, globalSearch]
 );
 
-  const handleNewChat = useCallback(async () => {
-    voice.stopSpeaking();
-    const backendSession = await createBackendSession('New Chat', selectedScope);
-    const created = backendSession || createNewSession();
-    setSessions((prev) => [created, ...prev]);
-    setActiveSessionId(created.id);
-    setInput('');
-    textareaRef.current?.focus();
+const handleNewChat = useCallback(async () => {
+  voice.stopSpeaking();
+  const backendSession = await createBackendSession('New Chat', selectedScope);
+  const created = backendSession || createNewSession();
+  setSessions((prev) => [created, ...prev]);
+  setActiveSessionId(created.id);
+  setInput('');
+  textareaRef.current?.focus();
 }, [voice, selectedScope]);
 
 const handleDeleteSession = useCallback(
@@ -388,109 +407,109 @@ const handleSend = useCallback(
 
     setIsSending(true);
     try {
-        // Primary path: call dedicated backend /flevaro-ai/chat (persists session in MySQL)
-        const backendResult = await sendBackendChat({
+      // Primary path: call dedicated backend /flevaro-ai/chat (persists session in MySQL)
+      const backendResult = await sendBackendChat({
+        query: text,
+        sessionId: targetSessionId,
+        scope: scopeToUse,
+        history: previousHistory,
+        preferLocalEngine,
+      });
+
+      let assistantMsg: ChatMessage;
+
+      if (backendResult?.reply) {
+        setBackendConnected(true);
+        assistantMsg = backendResult.reply;
+
+        if (backendResult.snapshotMeta) {
+          setSnapshot((prev) => ({
+            ...prev,
+            fetchedAt: backendResult.snapshotMeta?.fetchedAt || prev.fetchedAt,
+            sourceStatuses: backendResult.snapshotMeta?.sourceStatuses || prev.sourceStatuses,
+          }));
+        }
+
+        if (backendResult.session) {
+          const savedSession = backendResult.session;
+          setSessions((prev) => {
+            const exists = prev.some((s) => s.id === savedSession.id || s.id === targetSessionId);
+            if (!exists) return [savedSession, ...prev];
+            return prev.map((s) =>
+              s.id === targetSessionId || s.id === savedSession.id ? savedSession : s
+            );
+          });
+          setActiveSessionId(savedSession.id);
+        } else {
+          setSessions((prev) =>
+            prev.map((s) =>
+              s.id === targetSessionId
+                ? { ...s, updatedAt: assistantMsg.timestamp, messages: [...s.messages, assistantMsg] }
+                : s
+            )
+          );
+        }
+      } else {
+        // Fallback path: client-side snapshot + smart engine
+        let activeSnapshot = snapshot;
+        if (!snapshot.fetchedAt && !isSyncingData) {
+          activeSnapshot = await fetchAllCrmData();
+          setSnapshot(activeSnapshot);
+        }
+
+        const reply = await askAiAssistant({
           query: text,
-          sessionId: targetSessionId,
+          history: [...previousHistory, userMsg],
+          snapshot: activeSnapshot,
           scope: scopeToUse,
-          history: previousHistory,
+          aiConfig,
           preferLocalEngine,
         });
 
-        let assistantMsg: ChatMessage;
+        assistantMsg = {
+          id: `msg-a-${Date.now()}`,
+          role: 'assistant',
+          content: reply.content,
+          timestamp: new Date().toISOString(),
+          model: reply.model,
+          sources: reply.sources,
+          dataCards: reply.dataCards,
+        };
 
-if (backendResult?.reply) {
-  setBackendConnected(true);
-  assistantMsg = backendResult.reply;
+        setSessions((prev) =>
+          prev.map((s) =>
+            s.id === targetSessionId
+              ? { ...s, updatedAt: assistantMsg.timestamp, messages: [...s.messages, assistantMsg] }
+              : s
+          )
+        );
+      }
 
-  if (backendResult.snapshotMeta) {
-    setSnapshot((prev) => ({
-      ...prev,
-      fetchedAt: backendResult.snapshotMeta?.fetchedAt || prev.fetchedAt,
-      sourceStatuses: backendResult.snapshotMeta?.sourceStatuses || prev.sourceStatuses,
-    }));
-  }
-
-  if (backendResult.session) {
-    const savedSession = backendResult.session;
-    setSessions((prev) => {
-      const exists = prev.some((s) => s.id === savedSession.id || s.id === targetSessionId);
-      if (!exists) return [savedSession, ...prev];
-      return prev.map((s) =>
-        s.id === targetSessionId || s.id === savedSession.id ? savedSession : s
+      // Auto Voice-Over if enabled
+      if (voice.autoSpeak) {
+        voice.speak(assistantMsg.content, assistantMsg.id);
+      }
+    } catch (err) {
+      const errorMsg: ChatMessage = {
+        id: `msg-err-${Date.now()}`,
+        role: 'assistant',
+        content: `Sorry, I couldn't complete that request. ${err instanceof Error ? err.message : 'Please try again.'}`,
+        timestamp: new Date().toISOString(),
+        isError: true,
+      };
+      setSessions((prev) =>
+        prev.map((s) =>
+          s.id === targetSessionId
+            ? { ...s, updatedAt: errorMsg.timestamp, messages: [...s.messages, errorMsg] }
+            : s
+        )
       );
-    });
-    setActiveSessionId(savedSession.id);
-  } else {
-    setSessions((prev) =>
-      prev.map((s) =>
-        s.id === targetSessionId
-          ? { ...s, updatedAt: assistantMsg.timestamp, messages: [...s.messages, assistantMsg] }
-          : s
-      )
-    );
-  }
-} else {
-  // Fallback path: client-side snapshot + smart engine
-  let activeSnapshot = snapshot;
-  if (!snapshot.fetchedAt && !isSyncingData) {
-    activeSnapshot = await fetchAllCrmData();
-    setSnapshot(activeSnapshot);
-  }
-
-  const reply = await askAiAssistant({
-    query: text,
-    history: [...previousHistory, userMsg],
-    snapshot: activeSnapshot,
-    scope: scopeToUse,
-    aiConfig,
-    preferLocalEngine,
-  });
-
-  assistantMsg = {
-    id: `msg-a-${Date.now()}`,
-    role: 'assistant',
-    content: reply.content,
-    timestamp: new Date().toISOString(),
-    model: reply.model,
-    sources: reply.sources,
-    dataCards: reply.dataCards,
-  };
-
-  setSessions((prev) =>
-    prev.map((s) =>
-      s.id === targetSessionId
-        ? { ...s, updatedAt: assistantMsg.timestamp, messages: [...s.messages, assistantMsg] }
-        : s
-    )
-  );
-}
-
-// Auto Voice-Over if enabled
-if (voice.autoSpeak) {
-  voice.speak(assistantMsg.content, assistantMsg.id);
-}
-      } catch (err) {
-  const errorMsg: ChatMessage = {
-    id: `msg-err-${Date.now()}`,
-    role: 'assistant',
-    content: `Sorry, I couldn't complete that request. ${err instanceof Error ? err.message : 'Please try again.'}`,
-    timestamp: new Date().toISOString(),
-    isError: true,
-  };
-  setSessions((prev) =>
-    prev.map((s) =>
-      s.id === targetSessionId
-        ? { ...s, updatedAt: errorMsg.timestamp, messages: [...s.messages, errorMsg] }
-        : s
-    )
-  );
-} finally {
-  setIsSending(false);
-}
-    },
-[input, isSending, activeSession, voice, selectedScope, snapshot, isSyncingData, aiConfig, preferLocalEngine]
-  );
+    } finally {
+      setIsSending(false);
+    }
+  },
+  [input, isSending, activeSession, voice, selectedScope, snapshot, isSyncingData, aiConfig, preferLocalEngine]
+);
 
 const handleRegenerate = useCallback(
   (assistantIndex: number) => {
@@ -538,7 +557,7 @@ const currentModelLabel = useMemo(() => {
     return aiConfig.model || (aiConfig.provider === 'gemini' ? 'Gemini AI' : 'OpenAI GPT');
   }
   return 'Flevaro Data AI';
-  }, [flevaroConfig, aiConfig, preferLocalEngine]);
+}, [flevaroConfig, aiConfig, preferLocalEngine]);
 
 const activeScopeMeta = DATA_SOURCE_OPTIONS.find((o) => o.key === selectedScope) || DATA_SOURCE_OPTIONS[0];
 const hasMessages = (activeSession?.messages.length || 0) > 0;

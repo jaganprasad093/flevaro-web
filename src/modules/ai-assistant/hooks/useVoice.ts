@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
 interface SpeechRecognitionResultItem {
   transcript: string;
@@ -70,7 +70,7 @@ function cleanTextForSpeech(text: string): string {
     .trim();
 }
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 export function useVoice() {
   const isSpeechInputSupported = useSyncExternalStore(
@@ -262,21 +262,38 @@ export function useVoice() {
     [isSpeaking, speakingMessageId, stopSpeaking]
   );
 
-  return {
-    isSpeechInputSupported,
-    isSpeechOutputSupported,
-    isListening,
-    interimTranscript,
-    speechError,
-    setSpeechError,
-    startListening,
-    stopListening,
-    toggleListening,
-    isSpeaking,
-    speakingMessageId,
-    autoSpeak,
-    setAutoSpeak,
-    speak,
-    stopSpeaking,
-  };
+  return useMemo(
+    () => ({
+      isSpeechInputSupported,
+      isSpeechOutputSupported,
+      isListening,
+      interimTranscript,
+      speechError,
+      setSpeechError,
+      startListening,
+      stopListening,
+      toggleListening,
+      isSpeaking,
+      speakingMessageId,
+      autoSpeak,
+      setAutoSpeak,
+      speak,
+      stopSpeaking,
+    }),
+    [
+      isSpeechInputSupported,
+      isSpeechOutputSupported,
+      isListening,
+      interimTranscript,
+      speechError,
+      startListening,
+      stopListening,
+      toggleListening,
+      isSpeaking,
+      speakingMessageId,
+      autoSpeak,
+      speak,
+      stopSpeaking,
+    ]
+  );
 }

@@ -540,10 +540,10 @@ function buildCrmContextPrompt(snapshot: CrmDataSnapshot, scope: DataSourceKey):
     if (snapshot.leads.length) {
       sections.push(
         `Recent leads (${snapshot.leads.length}):\n` +
-          snapshot.leads
-            .slice(0, 20)
-            .map((l) => `- ${l.name} | ${l.status} | ${l.mobileNumber || 'no phone'} | ${l.source || 'no source'} | ${l.assignedTo || 'unassigned'}`)
-            .join('\n')
+        snapshot.leads
+          .slice(0, 20)
+          .map((l) => `- ${l.name} | ${l.status} | ${l.mobileNumber || 'no phone'} | ${l.source || 'no source'} | ${l.assignedTo || 'unassigned'}`)
+          .join('\n')
       );
     }
   }
@@ -558,10 +558,10 @@ function buildCrmContextPrompt(snapshot: CrmDataSnapshot, scope: DataSourceKey):
     if (snapshot.staffCallBreakdown.length) {
       sections.push(
         `Staff Call Breakdown:\n` +
-          snapshot.staffCallBreakdown
-            .slice(0, 15)
-            .map((s) => `- ${s.name}: made ${s.callsMade}, received ${s.received}, missed ${s.missed}, avg ${s.avgDuration}`)
-            .join('\n')
+        snapshot.staffCallBreakdown
+          .slice(0, 15)
+          .map((s) => `- ${s.name}: made ${s.callsMade}, received ${s.received}, missed ${s.missed}, avg ${s.avgDuration}`)
+          .join('\n')
       );
     }
   }
@@ -573,10 +573,10 @@ function buildCrmContextPrompt(snapshot: CrmDataSnapshot, scope: DataSourceKey):
     if (snapshot.followUps.length) {
       sections.push(
         `Recent follow-ups (${snapshot.followUps.length}):\n` +
-          snapshot.followUps
-            .slice(0, 15)
-            .map((f) => `- ${f.leadName} | ${f.status} | ${f.type} | ${formatDateShort(f.scheduledDate)} | ${f.staffName || 'unassigned'}`)
-            .join('\n')
+        snapshot.followUps
+          .slice(0, 15)
+          .map((f) => `- ${f.leadName} | ${f.status} | ${f.type} | ${formatDateShort(f.scheduledDate)} | ${f.staffName || 'unassigned'}`)
+          .join('\n')
       );
     }
   }
@@ -584,30 +584,30 @@ function buildCrmContextPrompt(snapshot: CrmDataSnapshot, scope: DataSourceKey):
   if (include('teams') && snapshot.teams.length) {
     sections.push(
       `## Teams (${snapshot.teams.length})\n` +
-        snapshot.teams
-          .slice(0, 20)
-          .map((t) => `- ${t.name} | ${t.category || 'General'} | ${t.memberCount || 0} members | ${t.isActive ? 'Active' : 'Inactive'}`)
-          .join('\n')
+      snapshot.teams
+        .slice(0, 20)
+        .map((t) => `- ${t.name} | ${t.category || 'General'} | ${t.memberCount || 0} members | ${t.isActive ? 'Active' : 'Inactive'}`)
+        .join('\n')
     );
   }
 
   if (include('staff') && snapshot.staff.length) {
     sections.push(
       `## Staff (${snapshot.staff.length})\n` +
-        snapshot.staff
-          .slice(0, 25)
-          .map((s) => `- ${s.name} | ${s.role} | ${s.teamName || 'No team'} | ${s.status || '—'}`)
-          .join('\n')
+      snapshot.staff
+        .slice(0, 25)
+        .map((s) => `- ${s.name} | ${s.role} | ${s.teamName || 'No team'} | ${s.status || '—'}`)
+        .join('\n')
     );
   }
 
   if (include('ads') && snapshot.ads.length) {
     sections.push(
       `## Ads (${snapshot.ads.length})\n` +
-        snapshot.ads
-          .slice(0, 20)
-          .map((a) => `- ${a.name} | ${a.platform} | ${a.status} | ${a.leadCount || 0} leads`)
-          .join('\n')
+      snapshot.ads
+        .slice(0, 20)
+        .map((a) => `- ${a.name} | ${a.platform} | ${a.status} | ${a.leadCount || 0} leads`)
+        .join('\n')
     );
   }
 
@@ -615,10 +615,10 @@ function buildCrmContextPrompt(snapshot: CrmDataSnapshot, scope: DataSourceKey):
     const submitted = snapshot.eodReports.filter((r) => r.submitted).length;
     sections.push(
       `## EOD Reports\nTotal staff: ${snapshot.eodReports.length}, Submitted: ${submitted}, Pending: ${snapshot.eodReports.length - submitted}.\n` +
-        snapshot.eodReports
-          .slice(0, 15)
-          .map((r) => `- ${r.userName} (${r.role || 'Staff'}): ${r.submitted ? 'Submitted' : 'Pending'}`)
-          .join('\n')
+      snapshot.eodReports
+        .slice(0, 15)
+        .map((r) => `- ${r.userName} (${r.role || 'Staff'}): ${r.submitted ? 'Submitted' : 'Pending'}`)
+        .join('\n')
     );
   }
 
@@ -626,10 +626,10 @@ function buildCrmContextPrompt(snapshot: CrmDataSnapshot, scope: DataSourceKey):
     const unread = snapshot.conversations.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
     sections.push(
       `## Inbox Conversations (${snapshot.conversations.length}, ${unread} unread)\n` +
-        snapshot.conversations
-          .slice(0, 15)
-          .map((c) => `- ${c.name} [${c.channel}]${c.unreadCount ? ` (${c.unreadCount} unread)` : ''}: ${c.lastMessage || 'No preview'}`)
-          .join('\n')
+      snapshot.conversations
+        .slice(0, 15)
+        .map((c) => `- ${c.name} [${c.channel}]${c.unreadCount ? ` (${c.unreadCount} unread)` : ''}: ${c.lastMessage || 'No preview'}`)
+        .join('\n')
     );
   }
 
@@ -1255,111 +1255,116 @@ export async function deleteFlevaroAiConfig(): Promise<void> {
   await api.delete(API_ENDPOINTS.FLEVARO_AI.CONFIG);
 }
 
-export async function fetchBackendCrmSnapshot(): Promise<CrmDataSnapshot | null> {
-  try {
-    const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SNAPSHOT);
-    if (resp.data?.status === 'success' && resp.data?.data) {
-      return resp.data.data as CrmDataSnapshot;
+  export async function fetchBackendCrmSnapshot(): Promise<{
+    snapshot: CrmDataSnapshot | null;
+    shouldFallback: boolean;
+  }> {
+    try {
+      const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SNAPSHOT);
+      if (resp.data?.status === 'success' && resp.data?.data) {
+        return { snapshot: resp.data.data as CrmDataSnapshot, shouldFallback: false };
+      }
+      return { snapshot: null, shouldFallback: true };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      const isNetworkError = /cannot reach server|network error/i.test(msg);
+      return { snapshot: null, shouldFallback: !isNetworkError };
     }
-    return null;
-  } catch {
-    return null;
   }
-}
 
-export async function searchBackendCrm(query: string): Promise<SearchResultItem[] | null> {
-  try {
-    const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SEARCH, { params: { q: query } });
-    if (resp.data?.status === 'success' && Array.isArray(resp.data?.data)) {
-      return resp.data.data as SearchResultItem[];
+  export async function searchBackendCrm(query: string): Promise<SearchResultItem[] | null> {
+    try {
+      const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SEARCH, { params: { q: query } });
+      if (resp.data?.status === 'success' && Array.isArray(resp.data?.data)) {
+        return resp.data.data as SearchResultItem[];
+      }
+      return null;
+    } catch {
+      return null;
     }
-    return null;
-  } catch {
-    return null;
   }
-}
 
-export async function listBackendSessions(q?: string): Promise<ChatSession[] | null> {
-  try {
-    const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SESSIONS, {
-      params: q ? { q } : undefined,
-    });
-    if (resp.data?.status === 'success' && Array.isArray(resp.data?.data)) {
-      return resp.data.data as ChatSession[];
+  export async function listBackendSessions(q?: string): Promise<ChatSession[] | null> {
+    try {
+      const resp = await api.get(API_ENDPOINTS.FLEVARO_AI.SESSIONS, {
+        params: q ? { q } : undefined,
+      });
+      if (resp.data?.status === 'success' && Array.isArray(resp.data?.data)) {
+        return resp.data.data as ChatSession[];
+      }
+      return null;
+    } catch {
+      return null;
     }
-    return null;
-  } catch {
-    return null;
   }
-}
 
-export async function createBackendSession(
-  title = 'New Chat',
-  scope: DataSourceKey = 'all'
-): Promise<ChatSession | null> {
-  try {
-    const resp = await api.post(API_ENDPOINTS.FLEVARO_AI.SESSIONS, { title, scope });
-    if (resp.data?.status === 'success' && resp.data?.data) {
-      return resp.data.data as ChatSession;
+  export async function createBackendSession(
+    title = 'New Chat',
+    scope: DataSourceKey = 'all'
+  ): Promise<ChatSession | null> {
+    try {
+      const resp = await api.post(API_ENDPOINTS.FLEVARO_AI.SESSIONS, { title, scope });
+      if (resp.data?.status === 'success' && resp.data?.data) {
+        return resp.data.data as ChatSession;
+      }
+      return null;
+    } catch {
+      return null;
     }
-    return null;
-  } catch {
-    return null;
   }
-}
 
-export async function deleteBackendSession(id: string): Promise<boolean> {
-  try {
-    await api.delete(API_ENDPOINTS.FLEVARO_AI.DELETE_SESSION(id));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export interface BackendChatResponse {
-  reply: ChatMessage;
-  userMessage: ChatMessage;
-  session: ChatSession | null;
-  model: string;
-  sources: AssistantSourceKey[];
-  dataCards: DataCard[];
-  snapshotMeta?: {
-    fetchedAt: string;
-    sourceStatuses: Record<AssistantSourceKey, SourceStatus>;
-    effectiveProvider?: string;
-    effectiveModel?: string | null;
-  };
-}
-
-export async function sendBackendChat(params: {
-  query: string;
-  sessionId?: string;
-  scope: DataSourceKey;
-  history: ChatMessage[];
-  preferLocalEngine?: boolean;
-}): Promise<BackendChatResponse | null> {
-  try {
-    const isUuid =
-      typeof params.sessionId === 'string' &&
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.sessionId);
-
-    const resp = await api.post(API_ENDPOINTS.FLEVARO_AI.CHAT, {
-      query: params.query,
-      sessionId: isUuid ? params.sessionId : undefined,
-      scope: params.scope,
-      history: params.history.slice(-8).map((m) => ({
-        role: m.role,
-        content: m.content,
-      })),
-      preferLocalEngine: params.preferLocalEngine,
-    });
-
-    if (resp.data?.status === 'success' && resp.data?.data) {
-      return resp.data.data as BackendChatResponse;
+  export async function deleteBackendSession(id: string): Promise<boolean> {
+    try {
+      await api.delete(API_ENDPOINTS.FLEVARO_AI.DELETE_SESSION(id));
+      return true;
+    } catch {
+      return false;
     }
-    return null;
-  } catch {
-    return null;
   }
-}
+
+  export interface BackendChatResponse {
+    reply: ChatMessage;
+    userMessage: ChatMessage;
+    session: ChatSession | null;
+    model: string;
+    sources: AssistantSourceKey[];
+    dataCards: DataCard[];
+    snapshotMeta?: {
+      fetchedAt: string;
+      sourceStatuses: Record<AssistantSourceKey, SourceStatus>;
+      effectiveProvider?: string;
+      effectiveModel?: string | null;
+    };
+  }
+
+  export async function sendBackendChat(params: {
+    query: string;
+    sessionId?: string;
+    scope: DataSourceKey;
+    history: ChatMessage[];
+    preferLocalEngine?: boolean;
+  }): Promise<BackendChatResponse | null> {
+    try {
+      const isUuid =
+        typeof params.sessionId === 'string' &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.sessionId);
+
+      const resp = await api.post(API_ENDPOINTS.FLEVARO_AI.CHAT, {
+        query: params.query,
+        sessionId: isUuid ? params.sessionId : undefined,
+        scope: params.scope,
+        history: params.history.slice(-8).map((m) => ({
+          role: m.role,
+          content: m.content,
+        })),
+        preferLocalEngine: params.preferLocalEngine,
+      });
+
+      if (resp.data?.status === 'success' && resp.data?.data) {
+        return resp.data.data as BackendChatResponse;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
